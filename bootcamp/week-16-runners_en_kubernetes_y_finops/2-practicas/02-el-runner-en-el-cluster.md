@@ -11,7 +11,7 @@
 
 | Paso | Qué deja hecho | Comprobación |
 |---|---|---|
-| 1 | La versión del chart para `19.2.2` | — |
+| 1 | La versión del chart para `19.5.4` | — |
 | 2 | El runner `k8s-app` en GitLab, en pausa | — |
 | 3 | Su token en el `Secret` `runner-token` | — |
 | 4 | El archivo de valores, y el chart instalado | `runner-kubernetes-en-version-fijada` |
@@ -29,10 +29,10 @@ Desde la terminal de la práctica 01, o repitiendo su paso 0.
 ```bash
 helm repo add gitlab https://charts.gitlab.io
 helm repo update gitlab
-helm search repo gitlab/gitlab-runner --versions | awk 'NR == 1 || $3 == "19.2.2"'
+helm search repo gitlab/gitlab-runner --versions | awk 'NR == 1 || $3 == "19.5.4"'
 ```
 
-**Verifica**: una fila, `gitlab/gitlab-runner 0.91.2 19.2.2`. Es la misma serie que `RUNNER_VERSION` en tu `.env`.
+**Verifica**: una fila, `gitlab/gitlab-runner 0.94.4 19.5.4`. Es la misma serie que `RUNNER_VERSION` en tu `.env`.
 
 ---
 
@@ -85,7 +85,7 @@ kubectl -n gitlab-runner get secret runner-token -o jsonpath='{.data.runner-toke
 
 ```bash
 cat > ~/bc-s16/k8s-app.values.yaml <<'EOF'
-# Runner k8s-app de app: chart gitlab/gitlab-runner 0.91.2 (runner 19.2.2).
+# Runner k8s-app de app: chart gitlab/gitlab-runner 0.94.4 (runner 19.5.4).
 # Sin secretos: el token está en el Secret runner-token y la clave S3 en cache-s3.
 gitlabUrl: http://gitlab:8888
 concurrent: 6
@@ -126,7 +126,7 @@ runners:
           BucketName = "runner-cache"
           Insecure = true
 EOF
-helm install k8s-app gitlab/gitlab-runner --version 0.91.2 -n gitlab-runner -f ~/bc-s16/k8s-app.values.yaml
+helm install k8s-app gitlab/gitlab-runner --version 0.94.4 -n gitlab-runner -f ~/bc-s16/k8s-app.values.yaml
 kubectl -n gitlab-runner rollout status deploy/k8s-app-gitlab-runner --timeout=180s
 ```
 
@@ -137,7 +137,7 @@ kubectl -n gitlab-runner logs deploy/k8s-app-gitlab-runner | grep -m1 'is valid'
 curl -s -H "$H" "$API/runners/$RID_K8S/managers" | jq -c '.[] | {system_id, version, status}'
 ```
 
-`Verifying runner... is valid … runner_name=k8s-app`, y un gestor `online` con `version` `19.2.2`. Su `system_id` empieza por `r_`, distinto del de `docker-app` y `dind-app`: es otro proceso, en otra máquina.
+`Verifying runner... is valid … runner_name=k8s-app`, y un gestor `online` con `version` `19.5.4`. Su `system_id` empieza por `r_`, distinto del de `docker-app` y `dind-app`: es otro proceso, en otra máquina.
 
 ---
 
@@ -182,7 +182,7 @@ EOF
 - [ ] `k8s-app` creado en `app` con `docker` y `run_untagged`, en pausa, con `RID_K8S` guardado
 - [ ] El token en el `Secret` `runner-token`, y en ninguna variable ni archivo
 - [ ] `~/bc-s16/k8s-app.values.yaml` sin secretos
-- [ ] El chart `0.91.2` instalado, con un gestor `online` en `19.2.2`
+- [ ] El chart `0.94.4` instalado, con un gestor `online` en `19.5.4`
 - [ ] GraphQL enseña `kubernetes` para `k8s-app` y `docker` para los otros dos
 - [ ] La cuenta de servicio no puede tocar `configmaps`, `deployments` ni otros namespaces
 
@@ -195,7 +195,7 @@ EOF
 | El pod del gestor en `CrashLoopBackOff` con `is not valid` o `403 Forbidden` | El token del `Secret` está mal o lleva un salto de línea | `kubectl -n gitlab-runner delete secret runner-token`; `RT=$(curl -s --request POST "$API/runners/$RID_K8S/reset_authentication_token" -H "$H" \| jq -r .token)`, sin imprimirlo; el paso 3 con él, y `kubectl -n gitlab-runner rollout restart deploy/k8s-app-gitlab-runner` |
 | `CreateContainerConfigError` en el pod del gestor | El `Secret` no tiene alguna de las dos claves | `kubectl -n gitlab-runner get secret runner-token -o jsonpath='{.data}' \| jq keys` debe dar `runner-registration-token` y `runner-token` |
 | El gestor arranca pero no sale en `/managers` | `gitlabUrl` no llega desde el clúster | El paso 5 de la práctica 01 |
-| `version` distinta de `19.2.2` | Instalaste sin `--version` | `helm upgrade … --version 0.91.2 -f …` |
+| `version` distinta de `19.5.4` | Instalaste sin `--version` | `helm upgrade … --version 0.94.4 -f …` |
 | `helm install` dice `cannot re-use a name that is still in use` | Ya hay una instalación `k8s-app` | `helm upgrade` con los mismos argumentos |
 
 ---

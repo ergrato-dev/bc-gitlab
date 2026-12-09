@@ -14,7 +14,7 @@ El glosario acumulado de toda la plataforma está en [glosario-global](../../../
 
 ## C
 
-**Chart** — Un paquete de Helm: plantillas de recursos de Kubernetes más sus valores por defecto. `gitlab/gitlab-runner` `0.91.2` instala el runner `19.2.2`.
+**Chart** — Un paquete de Helm: plantillas de recursos de Kubernetes más sus valores por defecto. `gitlab/gitlab-runner` `0.94.4` instala el runner `19.5.4`.
 
 **Compute quota** — Premium. Límite de minutos de cómputo por grupo o proyecto en los runners de instancia. Sustituto en CE: la suma de `duration` de los jobs por API.
 

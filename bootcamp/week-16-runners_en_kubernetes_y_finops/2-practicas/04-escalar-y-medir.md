@@ -29,7 +29,7 @@ Desde la terminal de la práctica 03, o repitiendo el paso 0 de la práctica 01.
 ```bash
 cd ~/bc-s16
 sed -i 's/^concurrent: 6$/concurrent: 2/' k8s-app.values.yaml
-helm upgrade k8s-app gitlab/gitlab-runner --version 0.91.2 -n gitlab-runner -f k8s-app.values.yaml
+helm upgrade k8s-app gitlab/gitlab-runner --version 0.94.4 -n gitlab-runner -f k8s-app.values.yaml
 kubectl -n gitlab-runner rollout status deploy/k8s-app-gitlab-runner --timeout=120s
 kubectl -n gitlab-runner get cm k8s-app-gitlab-runner -o jsonpath='{.data.config\.toml}' | grep concurrent
 ```
@@ -52,7 +52,7 @@ curl -s -H "$H" "$API/projects/$P/pipelines/$PIPE/jobs" | jq -r '.[] | "\(.name)
 
 ```bash
 sed -i 's/^concurrent: 2$/concurrent: 6/' k8s-app.values.yaml
-helm upgrade k8s-app gitlab/gitlab-runner --version 0.91.2 -n gitlab-runner -f k8s-app.values.yaml
+helm upgrade k8s-app gitlab/gitlab-runner --version 0.94.4 -n gitlab-runner -f k8s-app.values.yaml
 kubectl -n gitlab-runner rollout status deploy/k8s-app-gitlab-runner --timeout=120s
 kubectl -n gitlab-runner create quota ci --hard=pods=3
 PIPE=$(curl -s --request POST "$API/projects/$P/pipeline" -H "$H" --data-urlencode ref=main | jq -r .id)
@@ -126,7 +126,7 @@ Un ejemplo: 3000 MB disponibles, `memory_limit = 1Gi` y un `build` que gasta 300
 
 ```bash
 sed -i 's/^concurrent: [0-9]*$/concurrent: <tu cifra>/' k8s-app.values.yaml
-helm upgrade k8s-app gitlab/gitlab-runner --version 0.91.2 -n gitlab-runner -f k8s-app.values.yaml
+helm upgrade k8s-app gitlab/gitlab-runner --version 0.94.4 -n gitlab-runner -f k8s-app.values.yaml
 kubectl -n gitlab-runner rollout status deploy/k8s-app-gitlab-runner --timeout=120s
 ```
 
@@ -151,7 +151,7 @@ git push origin main
 
 ```bash
 helm get manifest k8s-app -n gitlab-runner > ~/bc-s16/aplicado.yaml
-helm template k8s-app gitlab/gitlab-runner --version 0.91.2 -n gitlab-runner \
+helm template k8s-app gitlab/gitlab-runner --version 0.94.4 -n gitlab-runner \
   -f runners/k8s-app.values.yaml > ~/bc-s16/versionado.yaml
 diff -B ~/bc-s16/aplicado.yaml ~/bc-s16/versionado.yaml && echo "lo versionado es lo que corre"
 ```

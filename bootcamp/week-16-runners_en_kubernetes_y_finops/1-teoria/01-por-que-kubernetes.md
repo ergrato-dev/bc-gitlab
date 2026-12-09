@@ -40,7 +40,7 @@ Con el ejecutor Kubernetes, el runner pide al clúster **un pod por job**. El cl
 
 ![El gestor de k8s-app, en el clúster, crea un pod por job que llega a los servicios del laboratorio](../0-assets/01-un-pod-por-job.svg)
 
-El gestor es el mismo binario que el contenedor `gitlab-runner` del compose, la misma versión (`19.2.2`) y el mismo `config.toml`. Cambia `executor = "kubernetes"` y la sección `[runners.kubernetes]` en vez de `[runners.docker]`.
+El gestor es el mismo binario que el contenedor `gitlab-runner` del compose, la misma versión (`19.5.4`) y el mismo `config.toml`. Cambia `executor = "kubernetes"` y la sección `[runners.kubernetes]` en vez de `[runners.docker]`.
 
 ### 2.2 Lo que el `.gitlab-ci.yml` no nota
 

@@ -30,7 +30,7 @@ Lo que esta semana deja a medias, a propósito: los nodos no crecen con la cola.
 Los comprueba `./scripts/verificar-semana.sh 16` contra la API de tu instancia.
 
 1. app tiene en linea un runner de proyecto con la etiqueta docker y ejecutor kubernetes
-2. El runner de Kubernetes corre la version fijada del runner, 19.2.2
+2. El runner de Kubernetes corre la version fijada del runner, 19.5.4
 3. docker-app sigue registrado, en pausa, como vuelta atras
 4. Solo un runner de app sin pausar tiene la etiqueta docker
 5. El runner dind de la Semana 15 sigue en linea y sin pausar

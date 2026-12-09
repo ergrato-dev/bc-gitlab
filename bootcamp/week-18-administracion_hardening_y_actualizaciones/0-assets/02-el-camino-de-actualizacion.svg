@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-labelledby="titulo desc">
   <title id="titulo">El camino de actualización</title>
-  <desc id="desc">Una línea de versiones de la serie 19: 19.1.10, de donde parte el ensayo; las paradas obligatorias 19.2, 19.5, 19.8 y 19.11; el laboratorio está en 19.2.4. Entre la partida y la parada, cuatro pasos: backup con gitlab-backup create y copia de gitlab-secrets.json; salto cambiando la versión de la imagen; reconfigure con migraciones y la lista Deprecations; esperar a que todas las migraciones en segundo plano estén en finished antes del siguiente salto. La flecha de vuelta atrás desde 19.2.4 a 19.1.10 solo existe restaurando el backup.</desc>
+  <desc id="desc">Una línea de versiones de la serie 19: 19.1.10, de donde parte el ensayo; las paradas obligatorias 19.2, 19.5, 19.8 y 19.11; el ensayo llega a 19.2.4 y el laboratorio está en 19.5.9. Entre la partida y la parada, cuatro pasos: backup con gitlab-backup create y copia de gitlab-secrets.json; salto cambiando la versión de la imagen; reconfigure con migraciones y la lista Deprecations; esperar a que todas las migraciones en segundo plano estén en finished antes del siguiente salto. La flecha de vuelta atrás desde 19.2.4 a 19.1.10 solo existe restaurando el backup.</desc>
   <rect width="900" height="380" fill="#1F1F1F"/>
   <defs>
     <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -22,11 +22,11 @@
 
     <circle cx="290" cy="110" r="11" fill="#FC6D26"/>
     <text x="290" y="85" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">19.2.4</text>
-    <text x="290" y="140" fill="#FC6D26" font-size="12" text-anchor="middle">parada · laboratorio</text>
+    <text x="290" y="140" fill="#FC6D26" font-size="12" text-anchor="middle">parada · fin del ensayo</text>
 
     <circle cx="470" cy="110" r="11" fill="none" stroke="#FC6D26" stroke-width="2"/>
-    <text x="470" y="85" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">19.5</text>
-    <text x="470" y="140" fill="#999999" font-size="12" text-anchor="middle">parada</text>
+    <text x="470" y="85" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">19.5.9</text>
+    <text x="470" y="140" fill="#FC6D26" font-size="12" text-anchor="middle">parada · laboratorio</text>
 
     <circle cx="630" cy="110" r="11" fill="none" stroke="#FC6D26" stroke-width="2"/>
     <text x="630" y="85" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">19.8</text>

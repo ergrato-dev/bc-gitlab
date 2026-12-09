@@ -29,7 +29,7 @@ Un pod de job de `app`, visto con `kubectl get pod <pod> -o json`:
 |---|---|---|
 | `init-permissions` (init) | La del `helper` | Ajusta los permisos del directorio de trabajo antes de que arranque nada |
 | `build` | La del job (`node:22.23.3-alpine3.24`) | Ejecuta `before_script`, `script` y `after_script` |
-| `helper` | `registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-v19.2.2` | Clona, restaura y sube la caché, sube los artefactos |
+| `helper` | `registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-v19.5.4` | Clona, restaura y sube la caché, sube los artefactos |
 | Uno por servicio, con el nombre de su `alias` | La de cada `services:` | Los servicios del job. Comparten red con `build`: se llega a ellos por `localhost` o por su alias |
 
 Todos comparten el volumen del directorio del proyecto. El pod lleva la cuenta de servicio `default` del namespace, no la del gestor: el `script` de un job no puede crear pods.

@@ -59,7 +59,7 @@
 | Práctica | Criterio | Puntos |
 |---|---|:--:|
 | [01 — El clúster](2-practicas/01-el-cluster.md) | Clúster de dos nodos en `v1.35.10+k3s1` en `bc-gitlab-network`; `kubeconfig` aparte; un pod que llega a los cuatro servicios; `library/alpine` en el catálogo de `registry-cache`; el `Secret` `cache-s3` sin imprimir la clave | 10 |
-| [02 — El runner en el clúster](2-practicas/02-el-runner-en-el-cluster.md) | `k8s-app` creado en pausa con `docker`; el token solo en el `Secret`; el chart `0.91.2` con un gestor `19.2.2`; GraphQL con `kubernetes` y `docker`; `can-i` con tres `yes` y tres `no` | 10 |
+| [02 — El runner en el clúster](2-practicas/02-el-runner-en-el-cluster.md) | `k8s-app` creado en pausa con `docker`; el token solo en el `Secret`; el chart `0.94.4` con un gestor `19.5.4`; GraphQL con `kubernetes` y `docker`; `can-i` con tres `yes` y tres `no` | 10 |
 | [03 — El relevo](2-practicas/03-el-relevo.md) | Tres medidas con `docker-app` y tres con `k8s-app`, con la caché caliente y sin nada más en marcha; el relevo sin momento sin runner; `probar-imagen` en `dind-app`; la línea base por merge request | 10 |
 | [04 — Escalar y medir](2-practicas/04-escalar-y-medir.md) | La cola con `concurrent = 2`; los fallos con la cuota, y la cuota borrada; los máximos de memoria y los minutos por runner apuntados; tu `concurrent` aplicado; `diff -B` vacío | 10 |
 

@@ -33,7 +33,7 @@ for R in $RID_DOCKER $RID_DIND $RID_DEPLOY; do
 done
 ```
 
-**Verifica**: tres runners `online`, los tres con el mismo `system_id` y `version` `19.2.2`, la de `RUNNER_VERSION` en `.env`. Si alguno tiene otra versión, hay un segundo proceso con su token en algún sitio: averigua dónde antes de seguir.
+**Verifica**: tres runners `online`, los tres con el mismo `system_id` y `version` `19.5.4`, la de `RUNNER_VERSION` en `.env`. Si alguno tiene otra versión, hay un segundo proceso con su token en algún sitio: averigua dónde antes de seguir.
 
 ---
 
@@ -197,7 +197,7 @@ La caducidad se aplica a los tokens que se emitan a partir de ahora.
 
 ## ✅ Resultado
 
-- [ ] La foto de la flota: tres runners, un `system_id`, versión `19.2.2`
+- [ ] La foto de la flota: tres runners, un `system_id`, versión `19.5.4`
 - [ ] `docker-app` pausado y vuelto a activar con un pipeline en marcha
 - [ ] El token de `dind-app` rotado, y los tres `is valid`
 - [ ] `prueba-baja` borrado en GitLab y en `config.toml`

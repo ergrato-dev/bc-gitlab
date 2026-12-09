@@ -123,7 +123,7 @@ La **capa 16** de tu plataforma: la ejecución autoescala y sabes lo que cuesta 
 ## 📌 Entregables
 
 1. El clúster `bootcamp` en `bc-gitlab-network`, con el espejo de Docker Hub
-2. El runner `k8s-app` en `app`, etiqueta `docker`, instalado con el chart `0.91.2` y un rol limitado
+2. El runner `k8s-app` en `app`, etiqueta `docker`, instalado con el chart `0.94.4` y un rol limitado
 3. `docker-app` en pausa, sin borrar, y `dind-app` sin cambios
 4. `docs/linea-base-s16.json` en `app`: tres pipelines con `docker-app` y tres con `k8s-app`
 5. `runners/k8s-app.values.yaml` en `infra/entornos`, sin tokens e idéntico a lo que corre
