@@ -3,7 +3,7 @@
 Bootcamp GitLab CE Zero to Platform Engineer (26 semanas, 208 h, ergrato-dev).
 Trata **GitLab como plataforma de ingeniería que el alumno opera**, no como el
 sitio donde sube el código. Edición **CE pura**, autohospedada en Docker, versión
-fijada `19.2.4-ce.0`, instancia en `http://localhost:8888`. Modalidad:
+fijada `19.5.9-ce.0`, instancia en `http://localhost:8888`. Modalidad:
 **autoestudio asincrónico**, 8 h/semana, máquina de 16 GB.
 
 Las convenciones de contenido pedagógico (estructura de semana, tono, malla,
@@ -70,7 +70,7 @@ week-XX-tema/
   más, la semana está sobrecargada: se recorta el alcance, no se maquilla la tabla.
 - **Nunca `:latest`.** Ni en el compose, ni en un `Dockerfile`, ni en un ejemplo
   de `.gitlab-ci.yml`, ni en un `docker run` de un solo uso. Siempre la versión
-  completa (`19.2.4-ce.0`, `v19.2.2`), aunque apunte a la misma imagen que
+  completa (`19.5.9-ce.0`, `v19.5.4`), aunque apunte a la misma imagen que
   `latest` hoy. `latest` convierte cada `pull` en un cambio de versión que nadie
   decidió y hace imposible auditar CVEs por adelantado. Antes de fijar una
   versión, las cuatro comprobaciones de

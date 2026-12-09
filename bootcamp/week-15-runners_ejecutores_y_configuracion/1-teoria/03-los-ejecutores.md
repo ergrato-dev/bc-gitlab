@@ -75,7 +75,7 @@ El ejecutor se elige en `register` (`--executor docker`) y vive en `config.toml`
 
 ```bash
 glab api "runners/<id>/managers" | jq -c '.[] | {version, platform, architecture}'
-# {"version":"19.2.2","platform":"linux","architecture":"amd64"}
+# {"version":"19.5.4","platform":"linux","architecture":"amd64"}
 ```
 
 Y lo que sí puede pedir el job es la imagen y los servicios, dentro de lo que permitan `allowed_images` y `allowed_services` del runner:

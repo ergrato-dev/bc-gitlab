@@ -36,11 +36,11 @@ Tres runners en un proceso son tres tokens en un archivo que nadie más ve. Si e
 
 ### 2.2 La versión
 
-El runner tiene que ir **en la misma serie que el servidor**: `19.2.x` con GitLab `19.2.4`. Un runner más nuevo que el servidor no está soportado; uno mucho más viejo puede no entender lo que el servidor le pide. En este laboratorio la versión está fijada en `.env` (`RUNNER_VERSION=alpine-v19.2.2`) y la comprobación `flota-en-version-fijada` mira la de cada gestor:
+El runner tiene que ir **en la misma serie que el servidor**: `19.5.x` con GitLab `19.5.9`. Un runner más nuevo que el servidor no está soportado; uno mucho más viejo puede no entender lo que el servidor le pide. En este laboratorio la versión está fijada en `.env` (`RUNNER_VERSION=alpine-v19.5.4`) y la comprobación `flota-en-version-fijada` mira la de cada gestor:
 
 ```bash
 glab api "runners/<id>/managers" | jq -r '.[].version'
-# 19.2.2
+# 19.5.4
 ```
 
 Cuando subas GitLab, `docs/stack-versions.md` explica el orden: primero el servidor, después la imagen del runner, y la versión es la misma en los tres repositorios.

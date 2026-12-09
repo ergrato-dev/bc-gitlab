@@ -6,7 +6,7 @@
 
 ## 🎯 Objetivo
 
-Dejar en pie la **capa 18** de tu plataforma: la política de cuentas aplicada, el login por Keycloak con altas en espera, los límites de peticiones y de rutas protegidas, los hooks cerrados a la red local, `docs/endurecimiento.md` y el informe del ensayo de actualización en `infra/plataforma`, el laboratorio en 19.2.4, y un `README.md` que explica cómo se entra cuando Keycloak cae, cómo se da de alta a alguien y cuál es la próxima actualización.
+Dejar en pie la **capa 18** de tu plataforma: la política de cuentas aplicada, el login por Keycloak con altas en espera, los límites de peticiones y de rutas protegidas, los hooks cerrados a la red local, `docs/endurecimiento.md` y el informe del ensayo de actualización en `infra/plataforma`, el laboratorio en 19.5.9, y un `README.md` que explica cómo se entra cuando Keycloak cae, cómo se da de alta a alguien y cuál es la próxima actualización.
 
 ---
 
@@ -97,7 +97,7 @@ En `main` de `infra/plataforma`, firmado. Tiene que contar, con tus comandos y t
 - **Dar de baja a alguien**: desactivar en Keycloak y bloquear en GitLab (`POST /users/:id/block`), por qué no se borra, y que sus tokens dejan de valer
 - **El token de administración**: con `api` y `admin_mode`, caducidad corta, y cómo se rota
 - **Cuando alguien recibe `429`**: qué cabecera mirar, dónde está la línea en `auth.log`, y por qué la respuesta no es apagar el límite
-- **La próxima actualización**: de 19.2.4 a 19.5, directa, con su ensayo previo siguiendo `docs/actualizaciones/19.1-a-19.2.md`, y la clave de `nginx` ya movida antes de empezar
+- **La próxima actualización**: de 19.5.9 a 19.8, directa, con su ensayo previo siguiendo `docs/actualizaciones/19.1-a-19.2.md`
 
 No apruebes a `nuevo-<dominio>`: es la comprobación `oidc-alta-en-espera`. El manual describe el procedimiento; si quieres verlo funcionar, crea otra identidad en Keycloak y apruébala.
 
@@ -159,7 +159,7 @@ cd /ruta/a/bc-gitlab
 | `hooks-sin-red-local` en rojo | `allow_local_requests_from_system_hooks` sigue en `true` | Práctica 03, paso 5 |
 | `informe-de-actualizacion` en rojo con el informe escrito | Le falta `gitlab-backup`, `19.2.4` o `batched_background_migrations`, o no está en `main` | El informe lleva los comandos, no los describe; y el `push` del paso 10 |
 | `laboratorio-en-version-fijada` en rojo | Subiste el laboratorio en vez del ensayo | La vuelta atrás es restaurar: Semana 22. Avisa al instructor |
-| `manual-de-la-instancia` en rojo con el README escrito | Faltan las palabras `emergencia`, `approve` o `19.5` | El manual lleva los comandos y la versión, no los describe |
+| `manual-de-la-instancia` en rojo con el README escrito | Faltan las palabras `emergencia`, `approve` o `19.8` | El manual lleva los comandos y la versión, no los describe |
 
 ---
 

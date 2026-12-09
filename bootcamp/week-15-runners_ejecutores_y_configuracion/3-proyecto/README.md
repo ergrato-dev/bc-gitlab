@@ -32,7 +32,7 @@ Los comprueba `./scripts/verificar-semana.sh 15` contra la API de tu instancia.
 
 1. app tiene en linea su runner de proyecto con la etiqueta docker
 2. Los runners de proyecto de app los atiende un solo proceso gitlab-runner
-3. Los runners de app corren la version fijada del runner, 19.2.2
+3. Los runners de app corren la version fijada del runner, 19.5.4
 4. app tiene en linea un runner de proyecto con la etiqueta dind
 5. El runner dind de app no acepta jobs sin etiqueta
 6. app ha ejecutado con exito el job probar-imagen en el runner dind

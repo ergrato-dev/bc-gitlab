@@ -128,16 +128,16 @@
     },
     {
       "id": "laboratorio-en-version-fijada",
-      "descripcion": "La instancia del laboratorio sigue en 19.2.4",
+      "descripcion": "La instancia del laboratorio sigue en 19.5.9",
       "api": "version",
-      "jq": ".version == \"19.2.4\"",
+      "jq": ".version == \"19.5.9\"",
       "pista": "2-practicas/04-el-ensayo-de-actualizacion.md, paso 1"
     },
     {
       "id": "manual-de-la-instancia",
       "descripcion": "infra/plataforma versiona un README con el acceso de emergencia, como aprobar altas y la proxima actualizacion",
       "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/README.md?ref=main",
-      "jq": ".content != null and (.content | @base64d | test(\"emergencia\"; \"i\") and test(\"approve\") and test(\"19\\\\.5\"))",
+      "jq": ".content != null and (.content | @base64d | test(\"emergencia\"; \"i\") and test(\"approve\") and test(\"19\\\\.8\"))",
       "pista": "3-proyecto/README.md, paso 2"
     }
   ]

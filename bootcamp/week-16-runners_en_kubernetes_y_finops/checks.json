@@ -11,9 +11,9 @@
     },
     {
       "id": "runner-kubernetes-en-version-fijada",
-      "descripcion": "El runner de Kubernetes corre la version fijada del runner, 19.2.2",
+      "descripcion": "El runner de Kubernetes corre la version fijada del runner, 19.5.4",
       "graphql": "query($fullPath: ID!){ project(fullPath: $fullPath){ runners(type: PROJECT_TYPE){ nodes{ managers{ nodes{ executorName version } } } } } }",
-      "jq": "[.data.project.runners.nodes[].managers.nodes[] | select(.executorName == \"kubernetes\")] | length >= 1 and all(.version == \"19.2.2\")",
+      "jq": "[.data.project.runners.nodes[].managers.nodes[] | select(.executorName == \"kubernetes\")] | length >= 1 and all(.version == \"19.5.4\")",
       "pista": "2-practicas/02-el-runner-en-el-cluster.md, paso 4"
     },
     {

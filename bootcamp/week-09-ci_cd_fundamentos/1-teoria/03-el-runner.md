@@ -139,7 +139,7 @@ unset RT
 | `--registration-token` | Flujo deprecado, token compartido | `POST /user/runners` y `register` con `CI_SERVER_TOKEN` |
 | El token `glrt-` en un archivo o en el chat | Cualquiera puede registrar otro runner con esa identidad | Directo de la API a `register`, y `unset` |
 | Ejecutor `shell` en la máquina de GitLab | Un job puede leer los secretos de la instancia | Ejecutor `docker` |
-| Runner más nuevo que el servidor | No soportado; palabras clave que el servidor no entiende | Misma serie: `alpine-v19.2.2` con `19.2.4` |
+| Runner más nuevo que el servidor | No soportado; palabras clave que el servidor no entiende | Misma serie: `alpine-v19.5.4` con `19.5.9` |
 | Imagen por defecto `alpine:latest` en `config.toml` | Cambia sola en cada `pull` | Versión completa |
 
 ---

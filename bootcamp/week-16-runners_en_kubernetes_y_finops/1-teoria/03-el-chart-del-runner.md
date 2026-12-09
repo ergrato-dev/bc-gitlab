@@ -6,7 +6,7 @@
 
 ## 🎯 Objetivos
 
-- Instalar el runner con el chart oficial, en una versión fijada que corresponde a `19.2.2`
+- Instalar el runner con el chart oficial, en una versión fijada que corresponde a `19.5.4`
 - Separar lo que va en el archivo de valores de lo que va en un `Secret`
 - Escribir `[runners.kubernetes]` y la caché S3 dentro de `runners.config`
 - Saber qué pasa con el gestor y con los jobs en curso en cada `helm upgrade`
@@ -20,15 +20,15 @@ Un Deployment del runner escrito a mano son una cuenta de servicio, un rol con p
 | Chart | Runner (`appVersion`) |
 |---|---|
 | `0.91.2` | `19.2.2` |
-| `0.91.4` | `19.2.4` |
-| `0.94.3` | `19.5.3` |
+| `0.94.4` | `19.5.4` |
+| `0.94.5` | `19.5.5` |
 
 ```bash
 helm repo add gitlab https://charts.gitlab.io
-helm search repo gitlab/gitlab-runner --versions | awk '$3 ~ /^19\.2/'
+helm search repo gitlab/gitlab-runner --versions | awk '$3 ~ /^19\.5/'
 ```
 
-La regla de la Semana 15 sigue: el runner va en la misma serie que GitLab. Con `19.2.4-ce.0`, el chart `0.91.2`.
+La regla de la Semana 15 sigue: el runner va en la misma serie que GitLab. Con `19.5.9-ce.0`, el chart `0.94.4`.
 
 ---
 
@@ -107,11 +107,11 @@ runners:
 ### 2.3 Instalar y actualizar
 
 ```bash
-helm install k8s-app gitlab/gitlab-runner --version 0.91.2 -n gitlab-runner -f k8s-app.values.yaml
-helm upgrade k8s-app gitlab/gitlab-runner --version 0.91.2 -n gitlab-runner -f k8s-app.values.yaml
+helm install k8s-app gitlab/gitlab-runner --version 0.94.4 -n gitlab-runner -f k8s-app.values.yaml
+helm upgrade k8s-app gitlab/gitlab-runner --version 0.94.4 -n gitlab-runner -f k8s-app.values.yaml
 ```
 
-`--version` siempre: sin él, Helm instala el último chart, que hoy trae un runner de la serie 19.5 contra un GitLab 19.2.
+`--version` siempre: sin él, Helm instala el último chart, que hoy trae un runner de una serie más nueva que la de GitLab.
 
 Cada `upgrade` cambia el `ConfigMap` y el chart reinicia el pod del gestor. El pod nuevo es un gestor nuevo: GitLab lo ve con otro `system_id` (el del pod empieza por `r_`), y el viejo desaparece de `GET /runners/:id/managers` al apagarse. El runner, su ID y su token no cambian. Tampoco `helm uninstall` los borra: se lleva el gestor, y el runner se queda en GitLab sin ninguno hasta que lo borras por API. El pod viejo espera a que acaben sus jobs hasta `terminationGracePeriodSeconds` (3600 s por defecto en el chart).
 
@@ -126,7 +126,7 @@ Cada `upgrade` cambia el `ConfigMap` y el chart reinicia el pod del gestor. El p
 kubectl -n gitlab-runner logs deploy/k8s-app-gitlab-runner | grep 'is valid'
 # Verifying runner... is valid  runner=CqofORiPv runner_name=k8s-app
 glab api "runners/<id>/managers" | jq -c '.[] | {system_id, version, status}'
-# {"system_id":"r_pgqHfi1CBwAQ","version":"19.2.2","status":"online"}
+# {"system_id":"r_pgqHfi1CBwAQ","version":"19.5.4","status":"online"}
 ```
 
 Y en GraphQL, el ejecutor de cada gestor:
@@ -145,7 +145,7 @@ Y en GraphQL, el ejecutor de cada gestor:
 | Antipatrón | Por qué duele | Qué hacer en su lugar |
 |---|---|---|
 | `runnerToken: glrt-…` en el archivo de valores | El archivo se versiona y el token va con él | `runners.secret` |
-| `helm install` sin `--version` | El runner sube de serie sin que nadie lo decida | `--version 0.91.2` |
+| `helm install` sin `--version` | El runner sube de serie sin que nadie lo decida | `--version 0.94.4` |
 | `helm upgrade --set` para cada cambio | Lo que corre deja de coincidir con lo versionado | Cambiar el archivo, `helm upgrade -f` |
 | `rbac.create: true` sin `rules` | El rol por defecto da todos los verbos sobre todos los recursos del grupo core del namespace: listar y leer cualquier `Secret`, cambiar `ConfigMaps`, borrar el gestor | `rbac.rules` con lo que el ejecutor usa (apartado 2.2), comprobado con un pipeline entero |
 

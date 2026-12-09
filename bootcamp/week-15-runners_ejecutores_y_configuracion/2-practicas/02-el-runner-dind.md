@@ -90,8 +90,8 @@ curl -s -H "$H" "$API/runners/$RID_DIND" | jq -r .status        # online
 jq -n --arg p "$PROYECTO" '{query: "query($p: ID!){ project(fullPath: $p){ runners(type: PROJECT_TYPE){ nodes{ description managers{ nodes{ systemId version } } } } } }", variables: {p: $p}}' \
   | curl -s --request POST "$GITLAB_URL/api/graphql" -H "$H" -H "Content-Type: application/json" -d @- \
   | jq -c '.data.project.runners.nodes[] | {description, m: .managers.nodes}'
-# {"description":"dind-app","m":[{"systemId":"r_…","version":"19.2.2"}]}
-# {"description":"docker-app","m":[{"systemId":"r_…","version":"19.2.2"}]}
+# {"description":"dind-app","m":[{"systemId":"r_…","version":"19.5.4"}]}
+# {"description":"docker-app","m":[{"systemId":"r_…","version":"19.5.4"}]}
 ```
 
 El mismo `systemId` en los dos: un proceso. Si salen dos distintos, has registrado `dind-app` en otro contenedor.
@@ -232,7 +232,7 @@ Los jobs `trigger` (`infra`) no son jobs de runner y esta lista no los trae; los
 ## ✅ Resultado
 
 - [ ] `dind-app` en `app`: etiqueta `dind`, sin jobs sin etiqueta, bloqueado
-- [ ] `dind-app` y `docker-app` en el mismo proceso, con la versión `19.2.2`
+- [ ] `dind-app` y `docker-app` en el mismo proceso, con la versión `19.5.4`
 - [ ] El privilegio limitado al servicio `docker:29.9.3-dind`
 - [ ] `probar-imagen` en verde en `dind-app`, sin privilegios en el job, y `imagen` esperando por él
 - [ ] `app` sin runners de instancia

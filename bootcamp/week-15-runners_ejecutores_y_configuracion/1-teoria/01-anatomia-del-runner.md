@@ -47,7 +47,7 @@ Un mismo runner puede tener varios procesos detrás: si copias su token a dos m�
 ```bash
 # Quién atiende al runner docker-app, con qué versión y desde dónde
 glab api "runners/<id>/managers" | jq -c '.[] | {system_id, version, status, ip_address}'
-# {"system_id":"r_TFVn9WLkimzE","version":"19.2.2","status":"online","ip_address":"192.168.64.7"}
+# {"system_id":"r_TFVn9WLkimzE","version":"19.5.4","status":"online","ip_address":"192.168.64.7"}
 ```
 
 La relación al revés es la que importa esta semana: **tres runners con el mismo `system_id` son un solo proceso**. La comprobación `una-gestora-para-app` lo mira por GraphQL:
@@ -76,7 +76,7 @@ Dos consecuencias:
 
 ### 2.4 El aviso del long polling
 
-Con varios runners en un proceso, el runner 19.2.2 avisa al arrancar:
+Con varios runners en un proceso, el runner 19.5.4 avisa al arrancar:
 
 ```
 WARNING: CONFIGURATION: Long polling issues detected.

@@ -18,9 +18,9 @@
     },
     {
       "id": "flota-en-version-fijada",
-      "descripcion": "Los runners de app corren la version fijada del runner, 19.2.2",
+      "descripcion": "Los runners de app corren la version fijada del runner, 19.5.4",
       "graphql": "query($fullPath: ID!){ project(fullPath: $fullPath){ runners(type: PROJECT_TYPE){ nodes{ managers{ nodes{ version } } } } } }",
-      "jq": "[.data.project.runners.nodes[].managers.nodes[].version] | length >= 1 and all(. == \"19.2.2\")",
+      "jq": "[.data.project.runners.nodes[].managers.nodes[].version] | length >= 1 and all(. == \"19.5.4\")",
       "pista": "1-teoria/08-operar-la-flota.md, apartado 2"
     },
     {
