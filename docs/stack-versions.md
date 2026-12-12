@@ -69,9 +69,11 @@ Se instalan cuando la semana lo pide, no antes.
 | **Cosign** | `3.1.4` | 20 | `ghcr.io/sigstore/cosign/cosign:v3.1.4-dev@sha256:8af1a2cf9fba903fdfc6bdafdc25f7b13ef34ad722095543ea787fb96f7240c1` | Firma y atestación, componente `seguridad` y puerta de `infra/entornos`. Variante `-dev`: trae busybox (`sh`, `wget`). `3.1.5` (2026-11-24) tiene menos de 7 días. Arrastra 5 CVE altas de la biblioteca estándar de Go y `x/net`; no hay versión con 7 días que las corrija. Al pasar a `3.1.5`, volver a escanear |
 | **Conftest / OPA** | `0.71.0` | 20, 24 | `openpolicyagent/conftest:v0.71.0@sha256:3ec6dad358db08acecda56b7a3184037cd810394a65046fafa4f33c7750141b1` | Política como código (Rego v1). **Excepción documentada**: la imagen trae 1 CVE crítica y 16 altas en paquetes de Alpine y 7 altas en el binario de Go, y `0.71.1` las arrastra igual. Corre con `--network none` en local y solo lee archivos del job; por eso no pasa por Trivy. Al cambiarla, volver a escanear |
 | Terraform | 1.9+ | 24 | binario | La plataforma como código |
-| **Prometheus** | `3.14.0` | 21 | `prom/prometheus:v3.14.0` | Métricas |
-| **Grafana** | `13.1.4` | 21 | `grafana/grafana:13.1.4` | Paneles |
-| **Loki / Promtail** | `3.6.11` | 21 | `grafana/loki:3.6.11`, `grafana/promtail:3.6.11` | Logs centralizados |
+| **Prometheus** | `3.16.0` | 21 | `prom/prometheus:v3.16.0` | Métricas, y `promtool` en el pipeline de `infra/plataforma` (por digest) |
+| **Alertmanager** | `0.35.0` | 21 | `prom/alertmanager:v0.35.0` | Entrega de alertas a GitLab, y `amtool` en el pipeline (por digest) |
+| **Grafana** | `13.3.2` | 21 | `grafana/grafana:13.3.2` | Paneles. **Excepción** temporal: CVE-2026-88965 está corregida en `13.3.3`, que no cumple 7 días hasta el **2026-12-15**. Mitigada con `GF_USERS_ALLOW_SIGN_UP=false` y el puerto solo en `127.0.0.1`. Ese día se repite la auditoría y se sube |
+| **Loki** | `3.7.10` | 21 | `grafana/loki:3.7.10` | Logs centralizados |
+| **Alloy** | `1.22.0` | 21 | `grafana/alloy:v1.22.0` | Recoge los logs de GitLab para Loki. Sustituye a Promtail, descontinuado |
 | PgBouncer | 1.23+ | 23 | `edoburu/pgbouncer` | Pooling de conexiones |
 | **Registry (cache)** | `2.8.3` | Todas | `registry:2.8.3` | Cache de Docker Hub, perfil `base` |
 
@@ -90,8 +92,8 @@ Las que van con `+` son herramientas del anfitrión que no entran en ninguna ima
 
 Dos avisos para la tanda de la Semana 21, cuando este perfil se levante de verdad:
 
-- **Prometheus sube de major.** `monitoring/prometheus.yml` es un `global` + `scrape_configs` plano y los cuatro flags del compose siguen existiendo en 3.x, pero el stack no se ha arrancado desde el cambio: hay que hacerle una prueba de humo antes de escribir el material.
-- **Promtail está descontinuado** en favor de Grafana Alloy, y sus imágenes ya no siguen a Loki: no existe `grafana/promtail:3.7.6`. Por eso Loki y Promtail se quedan en `3.6.11`, la última pareja que sí existe en las dos. La Semana 21 tendrá que decidir si migra a Alloy.
+- **Prometheus sube de major.** Resuelto en la Semana 21 (diciembre de 2026): el stack arrancó con Prometheus `3.16.0` y once objetivos en `up` contra GitLab `19.5.9`, sin cambios en los flags.
+- **Promtail está descontinuado.** Resuelto en la Semana 21: el laboratorio migra a **Alloy** `1.22.0` y Loki sube a `3.7.10`. `monitoring/promtail-config.yml` se borró; su equivalente es `monitoring/alloy/config.alloy`.
 
 **MinIO — sustituido por SeaweedFS.** La última release de la edición comunitaria es `RELEASE.2025-10-15T17-29-55Z`, de hace diez meses, y acumula avisos sin corregir. Dos son de omisión de autenticación: `CVE-2026-40344` y `CVE-2026-41145`, escritura de objetos arbitrarios en cualquier bucket sabiendo solo una clave de acceso —el `minioadmin` por defecto vale— sin firma válida y con prueba de concepto pública. **El arreglo salió solo en MinIO AIStor**, el producto comercial (`RELEASE.2026-04-11T03-20-12Z`); la edición libre sigue sin parche. Instalarlo en el laboratorio contradiría lo que enseña la Semana 19, así que la caché distribuida de la Semana 15 usa **SeaweedFS `4.40`** (Apache-2.0, API S3 compatible, sin CVEs conocidas). Si al llegar la Semana 15 MinIO ha publicado un parche comunitario, se reevalúa.
 

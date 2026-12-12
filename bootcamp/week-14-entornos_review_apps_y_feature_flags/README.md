@@ -103,7 +103,7 @@ La **capa 14** de tu plataforma: cada merge request tiene entorno vivo y cada de
 | Encender un flag para el 10 % de los usuarios | Por entorno y por lista de usuarios | Despliegue por porcentaje y canario (Semana 25) |
 | Una review app por cada versión del sitio de Pages | Una review app de `app` por merge request | Despliegues paralelos de Pages: Premium |
 | Saber qué versión de `app` corre en cada entorno sin abrir el destino | El nombre del pipeline de `infra/entornos` | Auditoría por API (Semana 17) |
-| Las cuatro métricas DORA en un panel | `scripts/metricas.sh` | El panel de DORA de GitLab: Ultimate. Grafana (Semana 21) |
+| Las cuatro métricas DORA en un panel | `scripts/metricas.sh` | El panel de DORA de GitLab: Ultimate. El script sigue siendo la fuente: los paneles de la Semana 21 miden la plataforma, no la entrega |
 
 ---
 

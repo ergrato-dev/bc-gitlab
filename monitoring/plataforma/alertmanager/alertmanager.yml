@@ -1,0 +1,6 @@
+# Esqueleto: recibe las alertas y no las envía a ninguna parte.
+# La configuración de verdad es la de infra/plataforma (Semana 21).
+route:
+  receiver: ninguno
+receivers:
+  - name: ninguno

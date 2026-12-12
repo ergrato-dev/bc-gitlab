@@ -1,15 +1,16 @@
-# Proveedor de paneles. Grafana carga cualquier .json de este directorio.
-# Los paneles del bootcamp los construyes tú en la Semana 21 y los exportas aquí.
+# Proveedor de paneles. Grafana carga los .json de infra/plataforma
+# (observabilidad/grafana/), montados por OBSERVABILIDAD_DIR. Semana 21.
 apiVersion: 1
 
 providers:
-  - name: bootcamp
+  - name: plataforma
     orgId: 1
-    folder: Bootcamp GitLab
+    folder: Plataforma
     type: file
-    disableDeletion: false
+    disableDeletion: true
     updateIntervalSeconds: 30
-    allowUiUpdates: true
+    # Un cambio hecho en la UI no se guarda: se exporta y se versiona.
+    allowUiUpdates: false
     options:
-      path: /etc/grafana/provisioning/dashboards
+      path: /var/lib/grafana-plataforma
       foldersFromFilesStructure: false

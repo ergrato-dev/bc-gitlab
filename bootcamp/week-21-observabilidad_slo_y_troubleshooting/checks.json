@@ -1,0 +1,125 @@
+{
+  "semana": "21",
+  "titulo": "Observabilidad, SLO y troubleshooting",
+  "checks": [
+    {
+      "id": "reglas-versionadas",
+      "descripcion": "infra/plataforma versiona las reglas de Prometheus y sus pruebas",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/tree?path=observabilidad%2Fprometheus&ref=main",
+      "jq": "[.[].name] as $n | ($n | index(\"slo.yml\")) != null and ($n | index(\"pruebas\")) != null",
+      "pista": "2-practicas/03-slo-y-alertas.md, pasos 1 y 3"
+    },
+    {
+      "id": "tres-sli",
+      "descripcion": "slo.yml graba al menos tres SLI distintos",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/observabilidad%2Fprometheus%2Fslo.yml?ref=main",
+      "jq": "[.content | @base64d | scan(\"record: *(sli:[a-z_]+):\") | .[0]] | unique | length >= 3",
+      "pista": "2-practicas/03-slo-y-alertas.md, paso 1"
+    },
+    {
+      "id": "alertas-multiventana",
+      "descripcion": "Las alertas de los SLO miran una ventana larga y una corta a la vez",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/observabilidad%2Fprometheus%2Fslo.yml?ref=main",
+      "jq": ".content | @base64d | test(\"(?m)^ *- alert: \") and test(\"ratio_rate1h *>[^\\n]* and [^\\n]*ratio_rate5m\")",
+      "pista": "2-practicas/03-slo-y-alertas.md, paso 2"
+    },
+    {
+      "id": "reglas-con-pruebas",
+      "descripcion": "Las reglas de los SLO tienen pruebas de promtool",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/tree?path=observabilidad%2Fprometheus%2Fpruebas&ref=main",
+      "jq": "any(.[].name; endswith(\"_test.yml\"))",
+      "pista": "2-practicas/03-slo-y-alertas.md, paso 3"
+    },
+    {
+      "id": "pipeline-valida-reglas",
+      "descripcion": "El pipeline de infra/plataforma prueba las reglas y valida Alertmanager",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/.gitlab-ci.yml?ref=main",
+      "jq": ".content | @base64d | test(\"promtool test rules\") and test(\"amtool check-config\")",
+      "pista": "2-practicas/03-slo-y-alertas.md, paso 3"
+    },
+    {
+      "id": "main-de-plataforma-verde",
+      "descripcion": "El ultimo pipeline de main en infra/plataforma esta en verde",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/pipelines?ref=main&source=push&per_page=1",
+      "jq": ".[0].status == \"success\"",
+      "pista": "2-practicas/03-slo-y-alertas.md, paso 3"
+    },
+    {
+      "id": "panel-versionado",
+      "descripcion": "El panel de Grafana esta versionado en infra/plataforma",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/tree?path=observabilidad%2Fgrafana&ref=main",
+      "jq": "any(.[].name; endswith(\".json\"))",
+      "pista": "2-practicas/02-paneles-y-logs.md, paso 6"
+    },
+    {
+      "id": "alertmanager-sin-token",
+      "descripcion": "alertmanager.yml lee el token de un archivo y no lo lleva escrito",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/observabilidad%2Falertmanager%2Falertmanager.yml?ref=main",
+      "jq": ".content | @base64d | test(\"credentials_file:\") and (test(\"(?m)^ *credentials: \") | not)",
+      "pista": "2-practicas/01-encender-la-observabilidad.md, paso 9"
+    },
+    {
+      "id": "integraciones-de-alertas",
+      "descripcion": "infra/plataforma tiene activas la integracion Prometheus y la HTTP",
+      "graphql": "query($grupo: ID!){ group(fullPath:$grupo){ projects(includeSubgroups:true, search:\"plataforma\", first:20){ nodes{ fullPath alertManagementIntegrations{ nodes{ type active } } } } } }",
+      "jq": "[.data.group.projects.nodes[] | select(.fullPath | endswith(\"/infra/plataforma\")) | .alertManagementIntegrations.nodes[] | select(.active) | .type] as $t | ($t | index(\"PROMETHEUS\")) != null and ($t | index(\"HTTP\")) != null",
+      "pista": "2-practicas/01-encender-la-observabilidad.md, paso 8, y 2-practicas/04-el-escaneo-nocturno.md, paso 2"
+    },
+    {
+      "id": "alerta-de-prometheus-resuelta",
+      "descripcion": "Una alerta de Prometheus llego a GitLab y se resolvio sola",
+      "graphql": "query($grupo: ID!){ group(fullPath:$grupo){ projects(includeSubgroups:true, search:\"plataforma\", first:20){ nodes{ fullPath alertManagementAlerts(first:50){ nodes{ monitoringTool status } } } } } }",
+      "jq": "any(.data.group.projects.nodes[] | select(.fullPath | endswith(\"/infra/plataforma\")) | .alertManagementAlerts.nodes[]; .monitoringTool == \"Prometheus\" and .status == \"RESOLVED\")",
+      "pista": "2-practicas/03-slo-y-alertas.md, paso 4"
+    },
+    {
+      "id": "incidencia-desde-alerta",
+      "descripcion": "Una alerta de Prometheus abrio una incidencia",
+      "graphql": "query($grupo: ID!){ group(fullPath:$grupo){ projects(includeSubgroups:true, search:\"plataforma\", first:20){ nodes{ fullPath alertManagementAlerts(first:50){ nodes{ monitoringTool issue{ iid } } } } } } }",
+      "jq": "any(.data.group.projects.nodes[] | select(.fullPath | endswith(\"/infra/plataforma\")) | .alertManagementAlerts.nodes[]; .monitoringTool == \"Prometheus\" and .issue != null)",
+      "pista": "2-practicas/01-encender-la-observabilidad.md, paso 8, y 2-practicas/03-slo-y-alertas.md, paso 4"
+    },
+    {
+      "id": "slo-documentado",
+      "descripcion": "docs/slo.md declara tres SLO y la politica de presupuesto",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/docs%2Fslo.md?ref=main",
+      "jq": ".content | @base64d | ([scan(\"(?m)^## SLO \")] | length >= 3) and test(\"(?m)^## Política de presupuesto\")",
+      "pista": "3-proyecto/README.md, paso 1"
+    },
+    {
+      "id": "plataforma-lee-app",
+      "descripcion": "infra/plataforma esta en la allowlist del job token de app",
+      "api": "projects/{proyecto}/job_token_scope/allowlist",
+      "jq": "any(.[]; .path_with_namespace | endswith(\"/infra/plataforma\"))",
+      "pista": "2-practicas/04-el-escaneo-nocturno.md, paso 1"
+    },
+    {
+      "id": "token-de-alertas-protegido",
+      "descripcion": "El token de la integracion HTTP esta en una variable protegida, enmascarada y oculta",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/variables",
+      "jq": "any(.[]; .key == \"ALERTA_SBOM_TOKEN\" and .protected and .masked and .hidden)",
+      "pista": "2-practicas/04-el-escaneo-nocturno.md, paso 2"
+    },
+    {
+      "id": "escaneo-programado",
+      "descripcion": "infra/plataforma tiene un pipeline programado activo sobre main",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/pipeline_schedules",
+      "jq": "any(.[]; .active and (.ref | test(\"^(refs/heads/)?main$\")))",
+      "pista": "2-practicas/04-el-escaneo-nocturno.md, paso 4"
+    },
+    {
+      "id": "ultimo-escaneo-verde",
+      "descripcion": "El ultimo pipeline programado de infra/plataforma esta en verde",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/pipelines?source=schedule&per_page=1",
+      "jq": ".[0].status == \"success\"",
+      "pista": "2-practicas/04-el-escaneo-nocturno.md, paso 5"
+    },
+    {
+      "id": "alerta-del-escaneo",
+      "descripcion": "El escaneo nocturno ha abierto una alerta en GitLab",
+      "graphql": "query($grupo: ID!){ group(fullPath:$grupo){ projects(includeSubgroups:true, search:\"plataforma\", first:20){ nodes{ fullPath alertManagementAlerts(first:50){ nodes{ monitoringTool } } } } } }",
+      "jq": "any(.data.group.projects.nodes[] | select(.fullPath | endswith(\"/infra/plataforma\")) | .alertManagementAlerts.nodes[]; .monitoringTool == \"trivy\")",
+      "pista": "2-practicas/04-el-escaneo-nocturno.md, paso 6"
+    }
+  ]
+}

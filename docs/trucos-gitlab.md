@@ -394,4 +394,21 @@ _Se añaden a medida que se publica cada semana._
 
 ---
 
+## Semana 21 — Observabilidad, SLO y troubleshooting
+
+| Truco | Cómo |
+|---|---|
+| Qué objetivos de Prometheus están caídos | `curl -s localhost:9090/api/v1/targets \| jq -r '.data.activeTargets[] \| select(.health!="up") \| .labels.job'` |
+| Recargar reglas sin reiniciar | `curl -s -X POST localhost:9090/-/reload` (y `localhost:9093/-/reload` para Alertmanager) |
+| Qué cubos tiene un histograma antes de fijar un umbral | `curl -s 'localhost:9090/api/v1/series?match[]=<métrica>_bucket' \| jq -r '[.data[].le] \| unique'` |
+| Probar reglas sin Prometheus | `promtool test rules` dentro de `prom/prometheus` con `--entrypoint promtool` |
+| Validar Alertmanager antes de recargar | `amtool check-config` dentro de `prom/alertmanager` con `--entrypoint amtool` |
+| Quién cambió un ajuste de la instancia | LogQL `{componente="gitlab-rails"} \| json \| method="PUT" \| path="/api/v4/application/settings"` |
+| Seguir una petición por todos los componentes | La cabecera `X-Request-Id` de la respuesta es el `correlation_id`: `{job="gitlab"} \|= "<id>"` en Loki |
+| Lanzar ya un pipeline programado | `POST /projects/:id/pipeline_schedules/:schedule_id/play` |
+| Una variable solo para una ejecución de un programa | `POST /projects/:id/pipeline_schedules/:schedule_id/variables`, y `DELETE` al terminar |
+| Que una alerta HTTP no se duplique | El mismo `fingerprint` en cada envío: GitLab sube `eventCount`; `end_time` la resuelve |
+
+---
+
 [← Volver a docs](README.md)

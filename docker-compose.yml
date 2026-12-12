@@ -13,7 +13,7 @@
 #
 # PERFILES — ver docs/perfiles-de-laboratorio.md
 #   base            GitLab + runner + cache de registry.        Todas las semanas
-#   observabilidad  Prometheus + Grafana + Loki + Promtail.     S21
+#   observabilidad  Prometheus, Alertmanager, Grafana, Loki, Alloy. S21
 #   ha              Praefect + Gitaly + PostgreSQL replicado.   S23 (se añade en esa semana)
 #
 # base y observabilidad conviven en 16 GB. base y ha, justo.
@@ -96,12 +96,23 @@ services:
         # En produccion se lista solo la IP del servidor de monitoreo. Ver S18.
         gitlab_rails['monitoring_whitelist'] = ['127.0.0.0/8', '::1/128', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16']
 
-        # ── Monitoreo LOCAL, sin envío externo (S21) ──
+        # ── Métricas para el Prometheus del perfil observabilidad (S21) ──
+        # Los exportadores siguen encendidos; el Prometheus interno no: lo
+        # sustituye el del perfil. Escuchan en 0.0.0.0 dentro de la red del
+        # compose y ninguno de estos puertos se publica en el host.
         prometheus_monitoring['enable'] = true
+        prometheus['enable'] = false
+        alertmanager['enable'] = false
+        # Sin el Prometheus interno, Omnibus no arranca node_exporter si no se pide.
         node_exporter['enable'] = true
-        gitlab_exporter['enable'] = true
-        redis_exporter['enable'] = true
-        postgres_exporter['enable'] = true
+        node_exporter['listen_address'] = '0.0.0.0:9100'
+        redis_exporter['listen_address'] = '0.0.0.0:9121'
+        postgres_exporter['listen_address'] = '0.0.0.0:9187'
+        gitlab_exporter['listen_address'] = '0.0.0.0'
+        gitlab_exporter['listen_port'] = '9168'
+        gitlab_workhorse['prometheus_listen_addr'] = '0.0.0.0:9229'
+        sidekiq['listen_address'] = '0.0.0.0'
+        gitaly['configuration'] = { prometheus_listen_addr: '0.0.0.0:9236' }
 
         # ── Login con Keycloak por OIDC (S18) ──
         # Apagado hasta OIDC_ENABLED=true en .env. El navegador va a
@@ -352,12 +363,19 @@ services:
   # ============================================
   # Prometheus — métricas (S21)
   # ============================================
+  # Las reglas, los paneles y la configuración de Alertmanager son tuyos: viven
+  # en infra/plataforma (observabilidad/) y se montan desde tu clon con
+  # OBSERVABILIDAD_DIR. Sin esa variable, monitoring/plataforma trae un esqueleto
+  # vacío que arranca. Los puertos solo escuchan en 127.0.0.1: ninguno de estos
+  # servicios pide credenciales de verdad.
   prometheus:
-    image: prom/prometheus:v${PROMETHEUS_VERSION:-3.14.0}
+    # Digest del 2026-12-12 (docs/stack-versions.md). Cambiar versión = cambiar tag y digest.
+    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
     container_name: prometheus
     restart: unless-stopped
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ${OBSERVABILIDAD_DIR:-./monitoring/plataforma}/prometheus:/etc/prometheus/plataforma:ro
       - prometheus-data:/prometheus
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
@@ -365,7 +383,31 @@ services:
       - '--storage.tsdb.retention.time=7d'
       - '--web.enable-lifecycle'
     ports:
-      - "${PROMETHEUS_PORT:-9090}:9090"
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    networks:
+      - gitlab-network
+    profiles:
+      - observabilidad
+
+  # ============================================
+  # Alertmanager — agrupa las alertas y las entrega a GitLab (S21)
+  # ============================================
+  # El token de la integración de alertas de GitLab va en
+  # monitoring/credenciales/, que git ignora. Nunca dentro de alertmanager.yml.
+  alertmanager:
+    # Digest del 2026-12-12 (docs/stack-versions.md). Cambiar versión = cambiar tag y digest.
+    image: prom/alertmanager:v0.35.0@sha256:e638797febd034838eca8b98cdbd46f951e9bf7f178777aa8669167406a9946c
+    container_name: alertmanager
+    restart: unless-stopped
+    volumes:
+      - ${OBSERVABILIDAD_DIR:-./monitoring/plataforma}/alertmanager:/etc/alertmanager/plataforma:ro
+      - ./monitoring/credenciales:/etc/alertmanager/credenciales:ro
+      - alertmanager-data:/alertmanager
+    command:
+      - '--config.file=/etc/alertmanager/plataforma/alertmanager.yml'
+      - '--storage.path=/alertmanager'
+    ports:
+      - "127.0.0.1:${ALERTMANAGER_PORT:-9093}:9093"
     networks:
       - gitlab-network
     profiles:
@@ -375,20 +417,24 @@ services:
   # Grafana — paneles (S21)
   # ============================================
   grafana:
-    image: grafana/grafana:${GRAFANA_VERSION:-13.1.4}
+    # Digest del 2026-12-12 (docs/stack-versions.md). Cambiar versión = cambiar tag y digest.
+    image: grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
     container_name: grafana
     restart: unless-stopped
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
-      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?define GRAFANA_PASSWORD en .env}
       GF_ANALYTICS_REPORTING_ENABLED: "false"
       GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      # Mitiga CVE-2026-88965 mientras 13.3.3 no cumple 7 días (ver stack-versions).
+      GF_USERS_ALLOW_SIGN_UP: "false"
     volumes:
       - grafana-data:/var/lib/grafana
       - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
       - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+      - ${OBSERVABILIDAD_DIR:-./monitoring/plataforma}/grafana:/var/lib/grafana-plataforma:ro
     ports:
-      - "${GRAFANA_PORT:-3000}:3000"
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
     networks:
       - gitlab-network
     profiles:
@@ -398,7 +444,8 @@ services:
   # Loki — logs centralizados (S21)
   # ============================================
   loki:
-    image: grafana/loki:${LOKI_VERSION:-3.6.11}
+    # Digest del 2026-12-12 (docs/stack-versions.md). Cambiar versión = cambiar tag y digest.
+    image: grafana/loki:3.7.10@sha256:b43c257ccfc925d4a50b8717cac61a3b51df8c48d01847936057e5c4075a24a7
     container_name: loki
     restart: unless-stopped
     command: -config.file=/etc/loki/loki-config.yml
@@ -406,23 +453,30 @@ services:
       - ./monitoring/loki-config.yml:/etc/loki/loki-config.yml:ro
       - loki-data:/loki
     ports:
-      - "${LOKI_PORT:-3100}:3100"
+      - "127.0.0.1:${LOKI_PORT:-3100}:3100"
     networks:
       - gitlab-network
     profiles:
       - observabilidad
 
   # ============================================
-  # Promtail — envía los logs de GitLab a Loki (S21)
+  # Alloy — envía los logs de GitLab a Loki (S21)
   # ============================================
-  promtail:
-    image: grafana/promtail:${LOKI_VERSION:-3.6.11}
-    container_name: promtail
+  # Sustituye a Promtail, que dejó de mantenerse en 2026.
+  alloy:
+    # Digest del 2026-12-12 (docs/stack-versions.md). Cambiar versión = cambiar tag y digest.
+    image: grafana/alloy:v1.22.0@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189
+    container_name: alloy
     restart: unless-stopped
-    command: -config.file=/etc/promtail/promtail-config.yml
+    command:
+      - run
+      - --storage.path=/var/lib/alloy/data
+      - --server.http.listen-addr=0.0.0.0:12345
+      - /etc/alloy/config.alloy
     volumes:
-      - ./monitoring/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
+      - ./monitoring/alloy/config.alloy:/etc/alloy/config.alloy:ro
       - gitlab-logs:/var/log/gitlab:ro
+      - alloy-data:/var/lib/alloy/data
     depends_on:
       - loki
     networks:
@@ -450,6 +504,10 @@ volumes:
     name: bc-gitlab-grafana
   loki-data:
     name: bc-gitlab-loki
+  alertmanager-data:
+    name: bc-gitlab-alertmanager
+  alloy-data:
+    name: bc-gitlab-alloy
   destino-entornos:
     name: bc-gitlab-destino-entornos
   destino-ssh:

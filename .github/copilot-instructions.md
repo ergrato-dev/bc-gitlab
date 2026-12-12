@@ -19,7 +19,7 @@ Bootcamp de **GitLab CE autohospedado**. Trata GitLab como plataforma de ingenie
 | Nivel de entrada | `clone`, `commit`, `push` y qué es una rama |
 | Nivel de salida | Platform Engineer |
 | Edición | **GitLab CE puro**, autohospedado en Docker. Sin gitlab.com, sin EE, sin trials |
-| Versión fijada | `19.2.4-ce.0` — ver [stack-versions](../docs/stack-versions.md) antes de cambiarla |
+| Versión fijada | `19.5.9-ce.0` — ver [stack-versions](../docs/stack-versions.md) antes de cambiarla |
 | Máquina asumida | 16 GB de RAM |
 | Instancia | `http://localhost:8888` |
 
@@ -101,7 +101,7 @@ Auditoría de las 25 capas, `v1.0.0`, documentación y defensa.
 | 18 | `week-18-administracion_hardening_y_actualizaciones` | Admin area, OIDC, rate limits, upgrade paths |
 | 19 | `week-19-seguridad_del_pipeline_con_herramientas_oss` | Semgrep, Gitleaks, OSV-Scanner, Trivy, SARIF |
 | 20 | `week-20-cadena_de_suministro_y_politicas_como_codigo` | SBOM, Cosign, SLSA, OPA/Conftest |
-| 21 | `week-21-observabilidad_slo_y_troubleshooting` | Prometheus, Grafana, Loki, Sidekiq/Puma, SLO, escaneo programado de SBOM |
+| 21 | `week-21-observabilidad_slo_y_troubleshooting` | Prometheus, Grafana, Loki, Sidekiq/Puma, SLO, alertas e incidencias de GitLab, escaneo programado de SBOM |
 | 22 | `week-22-backup_recuperacion_y_respuesta_a_incidentes` | Backup/restore, DR drill, incidentes, postmortem |
 | 23 | `week-23-alta_disponibilidad_con_praefect_y_postgresql` | Praefect + Gitaly, PostgreSQL replicado, PgBouncer |
 | 24 | `week-24-terraform_y_estado_remoto_en_gitlab` | Terraform, backend HTTP de estado, módulos, Conftest |
@@ -483,7 +483,7 @@ Una buena pregunta de conocimiento contrasta dos cosas y pide el porqué: *"¿Qu
 
 ### Estado de la plataforma
 
-GitLab publica una versión menor al mes. Antes de escribir sobre una feature reciente, confirma que existe en la versión fijada (`19.2.4-ce.0`) y no solo en la documentación de `latest`. El selector de versión de `docs.gitlab.com` está arriba a la derecha.
+GitLab publica una versión menor al mes. Antes de escribir sobre una feature reciente, confirma que existe en la versión fijada (`19.5.9-ce.0`) y no solo en la documentación de `latest`. El selector de versión de `docs.gitlab.com` está arriba a la derecha.
 
 ---
 

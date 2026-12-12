@@ -26,15 +26,12 @@
 ## Contenidos
 
 ### Teoría
-1. [01-monitoreo-gitlab.md](./1-teoria/01-monitoreo-gitlab.md) — Prometheus integrado, exporters, Grafana
 2. [02-backup-y-restore.md](./1-teoria/02-backup-y-restore.md) — gitlab-backup, estrategias, S3
 3. [03-alta-disponibilidad.md](./1-teoria/03-alta-disponibilidad.md) — HA overview, componentes críticos
 4. [04-postgresql-ha.md](./1-teoria/04-postgresql-ha.md) — Repmgr, Patroni, failover (arquitectura y conceptos)
 5. [05-gitaly-cluster.md](./1-teoria/05-gitaly-cluster.md) — Gitaly Cluster y Praefect (diseño; requiere entorno multi-nodo)
-6. [06-logging-centralizado.md](./1-teoria/06-logging-centralizado.md) — ELK vs Loki+Promtail+Grafana, logs de GitLab, LogQL
 
 ### Prácticas
-1. [01-prometheus-grafana/](./2-practicas/01-prometheus-grafana/) — Configurar monitoreo
 2. [02-backup-automatico/](./2-practicas/02-backup-automatico/) — Script de backup + cron
 3. [03-restore-practico/](./2-practicas/03-restore-practico/) — Restaurar desde backup
 4. [04-ha-diseno/](./2-practicas/04-ha-diseno/) — Diseño de arquitectura HA (diagrama + decisiones técnicas)
