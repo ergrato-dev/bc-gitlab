@@ -206,6 +206,7 @@ Pasan además `app-firma`, `base-por-digest` y `main-firmada`.
 | `firmar`: `La clave no ha llegado` | Las variables del paso 2 de la práctica 01 no están en `app` | `GET …/variables` |
 | `publicar-paquete` sube `app.tgz` pero no el bundle | `firmar` no corrió (rama sin firma) o no dejó artefacto | En `main` debe haber `paquete.sbom.bundle` en los artefactos de `firmar` |
 | `publicar-paquete` no arranca: `failed to pull image "…/dependency_proxy/containers/alpine:3.24.2"` con `unexpected commit digest` | Quien lanzó el pipeline es administrador sin 2FA y pasó el margen de la Semana 18: el dependency proxy contesta al job token con una redirección a `/-/profile/two_factor_auth`, no con la imagen | Configura el 2FA de esa cuenta (Semana 18, práctica 01) y reintenta el job |
+| `publicar-paquete` no arranca: `target.Size must be greater than zero` (runner `19.5.4` o posterior) | El mismo caso de la fila anterior: el runner nuevo lo dice con otro mensaje | Configura el 2FA de esa cuenta (Semana 18, práctica 01) y reintenta el job |
 | `verify-blob-attestation`: `digests do not match` | Descargaste otro `app.tgz` (de otro SHA, o el registro tiene dos en esa versión) | `package_files` del paso 4: si hay dos `app.tgz`, lee la práctica 04 |
 
 ---

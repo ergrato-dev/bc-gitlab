@@ -57,7 +57,7 @@ La columna **Estado** dice la verdad sobre el repositorio: ✅ la semana está e
 
 | Semana | Tema | Estado |
 |:--:|---|:--:|
-| 21 | Observabilidad, SLO y troubleshooting | ⬜ |
+| [21](week-21-observabilidad_slo_y_troubleshooting/README.md) | [Observabilidad, SLO y troubleshooting](week-21-observabilidad_slo_y_troubleshooting/README.md) | ✅ |
 | 22 | Backup, recuperación y respuesta a incidentes | ⬜ |
 | 23 | Alta disponibilidad con Praefect y PostgreSQL | ⬜ |
 

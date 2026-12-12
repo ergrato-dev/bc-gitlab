@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Del SLO a la incidencia</title>
+  <desc id="desc">Dos caminos que terminan en GitLab. Arriba, el de Prometheus: la regla de quema compara una ventana de una hora y otra de cinco minutos; si las dos superan el umbral durante dos minutos, la alerta pasa de pending a firing y va a Alertmanager, que espera 30 segundos agrupando y la entrega con un token Bearer leído de un archivo a la integración Prometheus de infra/plataforma. GitLab guarda la alerta al instante como TRIGGERED y un trabajo de Sidekiq abre la incidencia. Cuando la condición deja de cumplirse, Alertmanager envía la resolución: la alerta pasa a RESOLVED y la incidencia se cierra sola. Abajo, el del escaneo nocturno: el pipeline programado descarga el SBOM de app, lo convierte a CycloneDX, lo pasa por trivy sbom con las excepciones de app y envía a la integración HTTP una alerta con huella fija si hay CVE sin aceptar, o la resolución si sale limpio.</desc>
+  <rect width="960" height="430" fill="#1F1F1F"/>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#FC6D26"/>
+    </marker>
+    <marker id="flecha-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#666666"/>
+    </marker>
+    <marker id="flecha-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8877CC"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+    <text x="480" y="32" fill="#FAFAFA" font-size="17" font-weight="600" text-anchor="middle">Dos caminos hacia Monitor → Alerts</text>
+    <text x="24" y="66" fill="#FC6D26" font-size="13" font-weight="600">Prometheus</text>
+    <rect x="24" y="78" width="170" height="84" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="109" y="100" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Regla de quema</text>
+    <text x="109" y="120" fill="#FAFAFA" font-size="11.5" text-anchor="middle">rate1h > 8,4 × 0,005</text>
+    <text x="109" y="137" fill="#FAFAFA" font-size="11.5" text-anchor="middle">and rate5m > 8,4 × 0,005</text>
+    <text x="109" y="154" fill="#FAFAFA" font-size="11.5" text-anchor="middle">for: 2m</text>
+    <rect x="224" y="78" width="150" height="84" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="299" y="100" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">pending → firing</text>
+    <text x="299" y="120" fill="#FAFAFA" font-size="11.5" text-anchor="middle">las dos ventanas</text>
+    <text x="299" y="137" fill="#FAFAFA" font-size="11.5" text-anchor="middle">dos minutos seguidos</text>
+    <rect x="404" y="78" width="160" height="84" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="484" y="100" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Alertmanager</text>
+    <text x="484" y="120" fill="#FAFAFA" font-size="11.5" text-anchor="middle">group_wait 30s</text>
+    <text x="484" y="137" fill="#FAFAFA" font-size="11.5" text-anchor="middle">inhibe si Rails cae</text>
+    <text x="484" y="154" fill="#FAFAFA" font-size="11.5" text-anchor="middle">Bearer desde archivo</text>
+    <rect x="594" y="78" width="160" height="84" rx="8" fill="#2A2A2A" stroke="#E24329" stroke-width="2"/>
+    <text x="674" y="100" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Alerta TRIGGERED</text>
+    <text x="674" y="120" fill="#FAFAFA" font-size="11.5" text-anchor="middle">al instante, aunque</text>
+    <text x="674" y="137" fill="#FAFAFA" font-size="11.5" text-anchor="middle">Sidekiq esté parado</text>
+    <rect x="784" y="78" width="152" height="84" rx="8" fill="#2A2A2A" stroke="#E24329" stroke-width="2"/>
+    <text x="860" y="100" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Incidencia</text>
+    <text x="860" y="120" fill="#FAFAFA" font-size="11.5" text-anchor="middle">la abre Sidekiq</text>
+    <text x="860" y="137" fill="#FAFAFA" font-size="11.5" text-anchor="middle">Create an incident</text>
+    <line x1="194" y1="120" x2="219" y2="120" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>    <line x1="374" y1="120" x2="399" y2="120" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>    <line x1="564" y1="120" x2="589" y2="120" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>    <line x1="754" y1="120" x2="779" y2="120" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="404" y="190" width="160" height="56" rx="8" fill="#262626" stroke="#666666" stroke-width="2"/>
+    <text x="484" y="212" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">send_resolved</text>
+    <text x="484" y="232" fill="#FAFAFA" font-size="11.5" text-anchor="middle">la regla deja de cumplirse</text>
+    <rect x="594" y="190" width="160" height="56" rx="8" fill="#2A2A2A" stroke="#554488" stroke-width="2"/>
+    <text x="674" y="212" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Alerta RESOLVED</text>
+    <text x="674" y="232" fill="#FAFAFA" font-size="11.5" text-anchor="middle">endsAt de Alertmanager</text>
+    <rect x="784" y="190" width="152" height="56" rx="8" fill="#2A2A2A" stroke="#554488" stroke-width="2"/>
+    <text x="860" y="212" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Incidencia cerrada</text>
+    <text x="860" y="232" fill="#FAFAFA" font-size="11.5" text-anchor="middle">cierre automático</text>
+    <line x1="564" y1="218" x2="589" y2="218" stroke="#8877CC" stroke-width="2" marker-end="url(#flecha-m)"/>    <line x1="754" y1="218" x2="779" y2="218" stroke="#8877CC" stroke-width="2" marker-end="url(#flecha-m)"/>
+    <line x1="24" y1="272" x2="936" y2="272" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="24" y="300" fill="#FC6D26" font-size="13" font-weight="600">Escaneo nocturno</text>
+    <rect x="24" y="312" width="170" height="84" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="109" y="334" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Pipeline programado</text>
+    <text x="109" y="354" fill="#FAFAFA" font-size="11.5" text-anchor="middle">infra/plataforma, main</text>
+    <text x="109" y="371" fill="#FAFAFA" font-size="11.5" text-anchor="middle">cron 0 3 * * *</text>
+    <rect x="224" y="312" width="170" height="84" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="309" y="334" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">sbom-cyclonedx</text>
+    <text x="309" y="354" fill="#FAFAFA" font-size="11.5" text-anchor="middle">SBOM del último main</text>
+    <text x="309" y="371" fill="#FAFAFA" font-size="11.5" text-anchor="middle">de app (job token)</text>
+    <text x="309" y="388" fill="#FAFAFA" font-size="11.5" text-anchor="middle">syft convert → CycloneDX</text>
+    <rect x="424" y="312" width="160" height="84" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="504" y="334" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">escaneo-sbom</text>
+    <text x="504" y="354" fill="#FAFAFA" font-size="11.5" text-anchor="middle">trivy sbom</text>
+    <text x="504" y="371" fill="#FAFAFA" font-size="11.5" text-anchor="middle">.trivyignore.yaml de app</text>
+    <text x="504" y="388" fill="#FAFAFA" font-size="11.5" text-anchor="middle">HIGH y CRITICAL</text>
+    <rect x="614" y="312" width="150" height="84" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="689" y="334" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">¿CVE sin aceptar?</text>
+    <text x="689" y="354" fill="#FAFAFA" font-size="11.5" text-anchor="middle">sí: start_time</text>
+    <text x="689" y="371" fill="#FAFAFA" font-size="11.5" text-anchor="middle">no: end_time</text>
+    <text x="689" y="388" fill="#FAFAFA" font-size="11.5" text-anchor="middle">huella fija</text>
+    <rect x="794" y="312" width="142" height="84" rx="8" fill="#2A2A2A" stroke="#E24329" stroke-width="2"/>
+    <text x="865" y="334" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Integración HTTP</text>
+    <text x="865" y="354" fill="#FAFAFA" font-size="11.5" text-anchor="middle">una sola en Free</text>
+    <text x="865" y="371" fill="#FAFAFA" font-size="11.5" text-anchor="middle">400 si no había</text>
+    <text x="865" y="388" fill="#FAFAFA" font-size="11.5" text-anchor="middle">nada que resolver</text>
+    <line x1="194" y1="354" x2="219" y2="354" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>    <line x1="394" y1="354" x2="419" y2="354" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>    <line x1="584" y1="354" x2="609" y2="354" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>    <line x1="764" y1="354" x2="789" y2="354" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <line x1="865" y1="308" x2="690" y2="168" stroke="#666666" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#flecha-g)"/>
+    <text x="480" y="420" fill="#999999" font-size="11" text-anchor="middle">Comprobado en GitLab 19.5.9: la misma huella no duplica la alerta, suma un evento a la que está abierta.</text>
+  </g>
+</svg>

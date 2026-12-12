@@ -192,6 +192,6 @@ cd /ruta/a/bc-gitlab
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Proyecto Semana 19](../../week-19-seguridad_del_pipeline_con_herramientas_oss/3-proyecto/README.md) | **Proyecto Semana 20** | Proyecto Semana 21 |
+| [Proyecto Semana 19](../../week-19-seguridad_del_pipeline_con_herramientas_oss/3-proyecto/README.md) | **Proyecto Semana 20** | [Proyecto Semana 21](../../week-21-observabilidad_slo_y_troubleshooting/3-proyecto/README.md) |
 
 [← Volver a la Semana 20](../README.md)

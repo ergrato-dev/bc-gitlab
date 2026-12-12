@@ -1,0 +1,41 @@
+// Alloy — Semana 21. Sustituye a Promtail.
+// Lee los logs de GitLab del volumen compartido y los envía a Loki con dos
+// etiquetas: job y componente (gitlab-rails, sidekiq, gitaly, nginx...).
+// Pocas etiquetas a propósito: el resto se filtra en la consulta con | json.
+
+local.file_match "gitlab" {
+  // *.log: los JSON de Rails, Nginx, Registry...
+  // current: lo que escribe runit (Sidekiq, Gitaly, Workhorse, Puma).
+  path_targets = [
+    {"__path__" = "/var/log/gitlab/*/*.log", "job" = "gitlab"},
+    {"__path__" = "/var/log/gitlab/*/current", "job" = "gitlab"},
+  ]
+}
+
+loki.source.file "gitlab" {
+  targets    = local.file_match.gitlab.targets
+  forward_to = [loki.process.gitlab.receiver]
+}
+
+loki.process "gitlab" {
+  stage.regex {
+    source     = "filename"
+    expression = "/var/log/gitlab/(?P<componente>[^/]+)/"
+  }
+
+  stage.labels {
+    values = {componente = ""}
+  }
+
+  stage.label_drop {
+    values = ["filename"]
+  }
+
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

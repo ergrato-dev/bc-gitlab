@@ -153,6 +153,6 @@ Lo que el script **no** puede comprobar es que ninguna clave privada haya salido
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Semana 19 — Seguridad del pipeline con herramientas OSS](../week-19-seguridad_del_pipeline_con_herramientas_oss/README.md) | **Semana 20** | Semana 21 — Observabilidad, SLO y troubleshooting |
+| [Semana 19 — Seguridad del pipeline con herramientas OSS](../week-19-seguridad_del_pipeline_con_herramientas_oss/README.md) | **Semana 20** | [Semana 21 — Observabilidad, SLO y troubleshooting](../week-21-observabilidad_slo_y_troubleshooting/README.md) |
 
 [← Volver al inicio del bootcamp](../README.md)

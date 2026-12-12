@@ -11,7 +11,7 @@ Por eso el laboratorio está partido en **perfiles de Docker Compose**. Cada sem
 | Perfil | Qué levanta | Semanas | RAM aprox. | Estado |
 |---|---|---|:--:|---|
 | `base` | GitLab CE, GitLab Runner, cache de registry, `destino` (desde S14, 128 MB), `cache-s3` (desde S15, 256 MB) | Todas | ~5 GB | ✅ en `docker-compose.yml` |
-| `observabilidad` | Prometheus, Grafana, Loki, Promtail | 21 | +4 GB | ✅ en `docker-compose.yml` |
+| `observabilidad` | Prometheus, Alertmanager, Grafana, Loki, Alloy | 21 | +1,2 GB medidos | ✅ en `docker-compose.yml` |
 | `sso` | Keycloak 26.8.2 (`localhost:8180`), proveedor OIDC de GitLab | 18, 26 | +0,6 GB | ✅ en `docker-compose.yml` |
 | `ensayo` | Un segundo GitLab CE desechable (`gitlab-ensayo`, `localhost:8889`) en la versión de `ENSAYO_VERSION` | 18 (práctica 04) | ~4 GB, **sustituye** a `base` | ✅ en `docker-compose.yml` |
 | `ha` | Praefect, 3 Gitaly, PostgreSQL primario y réplica, PgBouncer | 23 | +8 GB | ⬜ se añade al escribir la Semana 23 |
@@ -87,6 +87,8 @@ docker compose --profile base --profile sso up -d && k3d cluster start bootcamp
 `base` + `observabilidad`. Es la combinación cómoda: cabe sin tocar nada, **con el clúster k3d parado**. Desde la Semana 16, los jobs de `app` corren en él: esta semana, antes de levantar observabilidad, haz la vuelta atrás de la práctica 03 de la Semana 16 (`docker-app` con `paused=false`, `k8s-app` con `paused=true`) y `k3d cluster stop bootcamp`. Al terminar, el relevo otra vez.
 
 La retención de Loki está en 24 h y el scrape de Prometheus en 30 s a propósito. Subirlos llena el disco en un fin de semana.
+
+Medido en diciembre de 2026 con GitLab `19.5.9`: los cinco contenedores del perfil suman unos 1,2 GB, casi la mitad Grafana. Las reglas, la configuración de Alertmanager y los paneles no viven en este repo sino en `observabilidad/` de `infra/plataforma`, montada con `OBSERVABILIDAD_DIR` (ver `.env.example`).
 
 ### Semana 23 — Alta disponibilidad (~13-14 GB, sin margen)
 

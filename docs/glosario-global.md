@@ -10,6 +10,12 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Agente de Kubernetes** (*GitLab Agent for Kubernetes*, `agentk`) — Free. Proceso que corre dentro de tu clúster y mantiene una conexión saliente con GitLab. Permite GitOps sin exponer el API server del clúster a internet. Sustituye al método legado de "clúster por certificado".
 
+**Alerta** (*alert management*) — Free. Registro en `Monitor → Alerts` de un proyecto, creado por una integración de alertas; pasa por `TRIGGERED`, `ACKNOWLEDGED` y `RESOLVED` y puede abrir una incidencia. Semana 21.
+
+**Alertmanager** — Agrupa, silencia y entrega las alertas de Prometheus. En el bootcamp, a la integración Prometheus de `infra/plataforma`, con el token en un archivo fuera de Git. Semana 21.
+
+**Alloy** — Agente de Grafana que sustituye a Promtail (*deprecated*): lee los logs de GitLab y los envía a Loki. Semana 21.
+
 **Alta disponibilidad** (*high availability*) — Arquitectura en la que la caída de un componente no tira el servicio. En GitLab implica al menos Gitaly replicado, PostgreSQL con réplica y un pooler de conexiones.
 
 **Aprobación** (*approval*) — Free como botón y API, pero opcional: en CE no bloquea la fusión y el autor puede aprobar lo suyo. Las aprobaciones obligatorias son **Premium**; en CE lo que bloquea es un hilo sin resolver (S06), y desde la S07 un server hook exige `Approved-by:` y la auditoría por API comprueba quién aprobó.
@@ -49,6 +55,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Compute quota** — Premium. Límite de minutos de cómputo por grupo o proyecto en los runners de instancia; cuando se acaba, los jobs dejan de correr en ellos. En CE, los minutos se sacan sumando `duration` de los jobs por API y se convierten en coste en `docs/finops.md` (Semana 16).
 
 **ChatOps** — Free. Ejecutar jobs de CI desde un chat con `run <job>`, mediante la integración de slash commands de Mattermost. Crea un pipeline de origen `chat` y devuelve al canal la sección `chat_reply` del log (S17).
+
+**`correlation_id`** — Identificador de una petición que GitLab propaga entre Workhorse, Rails, Sidekiq y Gitaly; llega al cliente como `X-Request-Id`. Semana 21.
 
 **Cosign** — Firma y verifica imágenes y archivos, y crea atestaciones. En el bootcamp, con par de claves en variables protegidas y sin el Sigstore público (S20).
 
@@ -108,11 +116,15 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 ## I
 
+**Incidencia** (*incident*) — Free. Issue de tipo `incident` con línea de tiempo y alertas enlazadas. Las guardias (*on-call schedules*) y el escalado (*escalation policies*) son **Premium**. Semana 21.
+
 **Informe JUnit** (`artifacts:reports:junit`) — Free. Lleva los resultados de un job al *Test summary* de la merge request, comparados con la rama de destino. En CE, el canal por el que los hallazgos de seguridad llegan al revisor (S19).
 
 **`include`** — Free. Mete en el pipeline el YAML de otro archivo: del mismo proyecto, de otro, de una URL, una plantilla o un componente. Las listas definidas en los dos lados no se suman: gana la última (S12).
 
 **Input** (*CI/CD input*) — Free. Parámetro tipado que un archivo o un componente declara en `spec:inputs` y que se sustituye al crear el pipeline. Un input de pipeline se pasa por API, con `trigger:inputs` o con `git push -o ci.input=`, y no cuenta para la restricción de variables de pipeline (S12).
+
+**Integración de alertas** (*alert integration*) — Free: una Prometheus y una HTTP por proyecto; varias HTTP, **Premium**. URL y token propios. Semana 21.
 
 ## J
 
@@ -132,6 +144,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Lista de hosts permitidos** (*outbound local requests allowlist*) — Free. Ajuste de la instancia con las únicas direcciones de la red local a las que pueden llamar webhooks e integraciones. En el bootcamp, solo `destino` (S17).
 
+**Loki** — Almacén de logs de Grafana que indexa solo etiquetas. Se consulta con LogQL. Semana 21.
+
 ## M
 
 **Merge method** (*método de fusión*) — Free. `merge`, `rebase_merge` (semilineal) o `ff`. Decide si queda commit de fusión y si la rama tiene que contener la punta de `main`. Este bootcamp usa `rebase_merge` con squash por defecto (ADR-004, S06).
@@ -145,6 +159,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Omnibus** — Free. El empaquetado que mete GitLab y todas sus dependencias en un solo paquete. Su configuración vive en `/etc/gitlab/gitlab.rb` y se aplica con `gitlab-ctl reconfigure`.
 
 ## P
+
+**Presupuesto de error** (*error budget*) — Lo que un SLO deja fallar en su ventana: `1 − objetivo`. Semana 21.
 
 **Puerta del despliegue** — Los jobs `verificar-firma` y `politica` de `infra/entornos`, delante de `desplegar`: solo se despliega lo firmado por `main`, del commit que se pide y con un SBOM que cumple la política (S20).
 
@@ -180,6 +196,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Registry** (*Container Registry*) — Free. Registro de imágenes Docker integrado en cada proyecto, con políticas de limpieza por etiqueta y antigüedad.
 
+**Regla de grabación** (*recording rule*) — Expresión que Prometheus evalúa periódicamente y guarda como serie nueva; se prueba con `promtool test rules`. Semana 21.
+
 **Rekor** — Registro de transparencia público de Sigstore. Sin él, una firma no prueba cuándo se hizo: la rotación de clave lo compensa (S20).
 
 **Release** — Free. Página de GitLab asociada a un tag, con notas, hitos, enlaces a assets y evidencia. Borrarla no borra el tag; publicarla exige poder crear el tag.
@@ -214,6 +232,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Sidekiq** — Free. El procesador de trabajos en segundo plano de GitLab. Cuando las colas crecen, es el primer sitio donde mirar.
 
+**SLI** (*service level indicator*) — Cociente que mide algo que nota quien usa el servicio, como errores entre peticiones. Semana 21.
+
 **SLO** (*service level objective*) — Objetivo numérico de calidad de servicio sobre un indicador medible. Sin número y sin ventana temporal no es un SLO, es una intención.
 
 **SLSA** (*Supply-chain Levels for Software Artifacts*) — Niveles de integridad del build. La plataforma del bootcamp llega al 2: procedencia firmada por una plataforma alojada (S20).
@@ -247,6 +267,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Variable oculta** (*hidden variable*) — Free. Variable enmascarada cuyo valor ya no se puede ver en la interfaz ni en la API. Se marca al crearla y no se puede desmarcar.
 
 **Variable protegida** (*protected variable*) — Free. Solo llega a pipelines de ramas y tags protegidos. El único atributo que impide que un secreto llegue a una merge request.
+
+**Velocidad de quema** (*burn rate*) — Ritmo al que se gasta el presupuesto de error; 1 lo agota justo al final de la ventana. Semana 21.
 
 **Vulnerability report** — **Ultimate**. La lista de vulnerabilidades de un proyecto con su estado. En CE, los SARIF de cada pipeline y un issue con `due_date` por hallazgo abierto (S19).
 
