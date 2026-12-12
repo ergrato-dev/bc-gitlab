@@ -150,6 +150,6 @@ Lo que el script **no** puede comprobar es que entiendas por qué falló cada es
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Semana 18 — Administración, hardening y actualizaciones](../week-18-administracion_hardening_y_actualizaciones/README.md) | **Semana 19** | Semana 20 — Cadena de suministro y políticas como código |
+| [Semana 18 — Administración, hardening y actualizaciones](../week-18-administracion_hardening_y_actualizaciones/README.md) | **Semana 19** | [Semana 20 — Cadena de suministro y políticas como código](../week-20-cadena_de_suministro_y_politicas_como_codigo/README.md) |
 
 [← Volver al inicio del bootcamp](../README.md)

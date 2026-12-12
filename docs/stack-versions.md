@@ -65,9 +65,9 @@ Se instalan cuando la semana lo pide, no antes.
 | **Trivy** | `0.76.2` | 19 | `aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb` | Escaneo de la imagen. **Excepción** a "anterior a la última": `0.76.2` (publicada el 2026-11-05) reconstruye su propia imagen sobre Alpine 3.24.3 y corrige `musl` (CVE-2026-107891), `libcurl` (CVE-2026-92392, HIGH) y dependencias de Go; `0.76.1` las arrastra. Un escáner con CVE altas en su imagen tumbaría su propio umbral |
 | `alpine` (imagen de prueba de `ci/componentes`) | `3.24.3` | 19 | `alpine:3.24.3` en `tests/imagen/Dockerfile` | `3.24.2` tiene la CVE alta de `musl`; `3.24.4` es la última |
 | `node` (base de `app`) | `22.23.4-alpine3.24` | 19 | `Dockerfile` de `app` | `22.23.3` arrastra `musl` y `zlib` altas; `22.23.5` es la última |
-| **Syft** | `1.51.0` | 20 | `anchore/syft:v1.51.0` | Generación de SBOM |
-| **Cosign** | `3.1.3` | 20 | `ghcr.io/sigstore/cosign/cosign:v3.1.3` | Firma de artefactos |
-| **Conftest / OPA** | `0.69.0` | 20, 24 | `openpolicyagent/conftest:v0.69.0` | Política como código |
+| **Syft** | `1.57.1` | 20 | `anchore/syft:v1.57.1-debug@sha256:7ad39148c501522cec0b54eb160e3e3c26976aee0fc3eec20588d5f27d86f2b1` | SBOM de la imagen y del paquete, componente `seguridad`. Variante `-debug`: la normal no trae shell y un job de GitLab la necesita. Sin CVE altas |
+| **Cosign** | `3.1.4` | 20 | `ghcr.io/sigstore/cosign/cosign:v3.1.4-dev@sha256:8af1a2cf9fba903fdfc6bdafdc25f7b13ef34ad722095543ea787fb96f7240c1` | Firma y atestación, componente `seguridad` y puerta de `infra/entornos`. Variante `-dev`: trae busybox (`sh`, `wget`). `3.1.5` (2026-11-24) tiene menos de 7 días. Arrastra 5 CVE altas de la biblioteca estándar de Go y `x/net`; no hay versión con 7 días que las corrija. Al pasar a `3.1.5`, volver a escanear |
+| **Conftest / OPA** | `0.71.0` | 20, 24 | `openpolicyagent/conftest:v0.71.0@sha256:3ec6dad358db08acecda56b7a3184037cd810394a65046fafa4f33c7750141b1` | Política como código (Rego v1). **Excepción documentada**: la imagen trae 1 CVE crítica y 16 altas en paquetes de Alpine y 7 altas en el binario de Go, y `0.71.1` las arrastra igual. Corre con `--network none` en local y solo lee archivos del job; por eso no pasa por Trivy. Al cambiarla, volver a escanear |
 | Terraform | 1.9+ | 24 | binario | La plataforma como código |
 | **Prometheus** | `3.14.0` | 21 | `prom/prometheus:v3.14.0` | Métricas |
 | **Grafana** | `13.1.4` | 21 | `grafana/grafana:13.1.4` | Paneles |

@@ -89,7 +89,7 @@ Ejemplo (dominio biblioteca): `calcularMulta(diasRetraso)`, `ejemplaresDisponibl
 | 18 | `infra/plataforma`: instancia endurecida, login OIDC con Keycloak, informe del ensayo de actualización | La instancia está administrada como producción |
 | 19 | Stage `seguridad` con Semgrep, Gitleaks, OSV-Scanner y Trivy | Nada se fusiona sin pasar cuatro escáneres |
 | 20 | SBOM, firma con Cosign, gate de Conftest | Solo se despliega lo firmado y con inventario |
-| 21 | Prometheus + Grafana + Loki + `docs/slo.md` con 3 SLO | La instancia tiene métricas, logs y umbrales declarados |
+| 21 | Prometheus + Grafana + Loki + `docs/slo.md` con 3 SLO + escaneo programado de los SBOM con alerta | La instancia tiene métricas, logs y umbrales declarados |
 | 22 | Backup automatizado, restauración probada, postmortem escrito | El desastre está ensayado y el MTTR medido |
 | 23 | Praefect + 3 Gitaly + PostgreSQL replicado + PgBouncer | La instancia sobrevive a la muerte de un nodo |
 | 24 | `infra/terraform` con estado en GitLab, un módulo propio, gate de Conftest | La plataforma se reconstruye desde código |

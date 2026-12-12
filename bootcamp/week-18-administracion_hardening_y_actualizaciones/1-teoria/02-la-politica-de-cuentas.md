@@ -46,7 +46,7 @@ Esta semana el registro se cierra y las cuentas llegan por Keycloak. Las que lle
 
 ### 2.2 2FA para administradores
 
-`require_admin_two_factor_authentication` obliga a configurar el 2FA a quien sea admin; `require_two_factor_authentication` lo obliga a todos. **Free.** Con `two_factor_grace_period` (48 h por defecto) GitLab da ese margen antes de bloquear la web a quien no lo haya hecho.
+`require_admin_two_factor_authentication` obliga a configurar el 2FA a quien sea admin; `require_two_factor_authentication` lo obliga a todos. **Free.** Con `two_factor_grace_period` (48 h por defecto) GitLab da ese margen antes de bloquear la web a quien no lo haya hecho. Pasado el margen, el bloqueo alcanza también a los pipelines que lanza esa persona: el dependency proxy responde al job token con una redirección a `/-/profile/two_factor_auth`, y el runner falla al bajar la imagen con `unexpected commit digest`.
 
 Qué protege: el login web con contraseña. Qué **no** protege:
 

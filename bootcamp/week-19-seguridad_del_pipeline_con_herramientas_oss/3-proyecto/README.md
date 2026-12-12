@@ -197,6 +197,6 @@ cd /ruta/a/bc-gitlab
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Proyecto Semana 18](../../week-18-administracion_hardening_y_actualizaciones/3-proyecto/README.md) | **Proyecto Semana 19** | Proyecto Semana 20 |
+| [Proyecto Semana 18](../../week-18-administracion_hardening_y_actualizaciones/3-proyecto/README.md) | **Proyecto Semana 19** | [Proyecto Semana 20](../../week-20-cadena_de_suministro_y_politicas_como_codigo/3-proyecto/README.md) |
 
 [← Volver a la Semana 19](../README.md)

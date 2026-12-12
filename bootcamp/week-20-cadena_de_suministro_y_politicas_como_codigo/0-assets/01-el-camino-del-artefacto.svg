@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">El camino del artefacto</title>
+  <desc id="desc">El paquete de app desde el commit hasta el destino. En el pipeline de main de app se construye, pasan los cuatro escáneres y la política del Dockerfile, Syft genera el SBOM y Cosign firma la imagen y atesta el paquete con la clave de una variable protegida. El paquete y su atestación se suben al registro de paquetes, donde un Developer también puede subir archivos. infra/entornos descarga los dos, verifica la atestación con la clave pública versionada en su repositorio, evalúa la política con Conftest y solo entonces despliega en el destino el mismo archivo que verificó.</desc>
+  <rect width="900" height="420" fill="#1F1F1F"/>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#FC6D26"/>
+    </marker>
+    <marker id="flecha-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#666666"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+    <text x="450" y="34" fill="#FAFAFA" font-size="17" font-weight="600" text-anchor="middle">Lo que se firma en main es lo único que se despliega</text>
+
+    <!-- pipeline de app -->
+    <rect x="24" y="60" width="360" height="250" rx="8" fill="none" stroke="#554488" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="40" y="84" fill="#999999" font-size="12">pipeline de main de app</text>
+
+    <rect x="44" y="100" width="150" height="44" rx="6" fill="#2A2A2A" stroke="#666666" stroke-width="1.5"/>
+    <text x="119" y="127" fill="#FAFAFA" font-size="13" text-anchor="middle">imagen · package</text>
+
+    <rect x="214" y="100" width="150" height="44" rx="6" fill="#2A2A2A" stroke="#666666" stroke-width="1.5"/>
+    <text x="289" y="120" fill="#FAFAFA" font-size="13" text-anchor="middle">4 escáneres</text>
+    <text x="289" y="136" fill="#999999" font-size="11" text-anchor="middle">+ politicas (Dockerfile)</text>
+
+    <rect x="44" y="180" width="150" height="44" rx="6" fill="#2A2A2A" stroke="#FCA326" stroke-width="2"/>
+    <text x="119" y="200" fill="#FAFAFA" font-size="13" font-weight="600" text-anchor="middle">sbom</text>
+    <text x="119" y="216" fill="#999999" font-size="11" text-anchor="middle">Syft: imagen y paquete</text>
+
+    <rect x="214" y="180" width="150" height="44" rx="6" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="289" y="200" fill="#FAFAFA" font-size="13" font-weight="600" text-anchor="middle">firmar</text>
+    <text x="289" y="216" fill="#999999" font-size="11" text-anchor="middle">Cosign, solo ref protegida</text>
+
+    <rect x="214" y="250" width="150" height="40" rx="6" fill="#2A2A2A" stroke="#666666" stroke-width="1.5"/>
+    <text x="289" y="268" fill="#FAFAFA" font-size="12" text-anchor="middle">COSIGN_PRIVATE_KEY</text>
+    <text x="289" y="283" fill="#999999" font-size="11" text-anchor="middle">variable protegida</text>
+
+    <line x1="194" y1="122" x2="212" y2="122" stroke="#666666" stroke-width="1.5" marker-end="url(#flecha-g)"/>
+    <line x1="119" y1="144" x2="119" y2="178" stroke="#666666" stroke-width="1.5" marker-end="url(#flecha-g)"/>
+    <line x1="194" y1="202" x2="212" y2="202" stroke="#666666" stroke-width="1.5" marker-end="url(#flecha-g)"/>
+    <line x1="289" y1="144" x2="289" y2="178" stroke="#666666" stroke-width="1.5" marker-end="url(#flecha-g)"/>
+    <line x1="289" y1="250" x2="289" y2="226" stroke="#666666" stroke-width="1.5" marker-end="url(#flecha-g)"/>
+
+    <!-- registro -->
+    <rect x="420" y="160" width="170" height="84" rx="6" fill="#2A2A2A" stroke="#666666" stroke-width="1.5"/>
+    <text x="505" y="184" fill="#FAFAFA" font-size="13" font-weight="600" text-anchor="middle">Registro de paquetes</text>
+    <text x="505" y="204" fill="#999999" font-size="12" text-anchor="middle">app/&lt;SHA&gt;/app.tgz</text>
+    <text x="505" y="222" fill="#999999" font-size="12" text-anchor="middle">app/&lt;SHA&gt;/app.sbom.bundle</text>
+    <line x1="364" y1="202" x2="418" y2="202" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+
+    <rect x="420" y="290" width="170" height="44" rx="22" fill="none" stroke="#E24329" stroke-width="2"/>
+    <text x="505" y="310" fill="#FAFAFA" font-size="12" text-anchor="middle">un Developer sube</text>
+    <text x="505" y="325" fill="#FAFAFA" font-size="12" text-anchor="middle">otro app.tgz</text>
+    <line x1="505" y1="290" x2="505" y2="246" stroke="#E24329" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#flecha-g)"/>
+
+    <!-- infra -->
+    <rect x="626" y="60" width="250" height="250" rx="8" fill="none" stroke="#554488" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="642" y="84" fill="#999999" font-size="12">pipeline de infra/entornos</text>
+
+    <rect x="646" y="100" width="210" height="44" rx="6" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="751" y="120" fill="#FAFAFA" font-size="13" font-weight="600" text-anchor="middle">verificar-firma</text>
+    <text x="751" y="136" fill="#999999" font-size="11" text-anchor="middle">politicas/cosign.pub</text>
+
+    <rect x="646" y="170" width="210" height="44" rx="6" fill="#2A2A2A" stroke="#FCA326" stroke-width="2"/>
+    <text x="751" y="190" fill="#FAFAFA" font-size="13" font-weight="600" text-anchor="middle">politica</text>
+    <text x="751" y="206" fill="#999999" font-size="11" text-anchor="middle">Conftest: commit, licencias</text>
+
+    <rect x="646" y="240" width="210" height="44" rx="6" fill="#2A2A2A" stroke="#666666" stroke-width="1.5"/>
+    <text x="751" y="260" fill="#FAFAFA" font-size="13" font-weight="600" text-anchor="middle">desplegar</text>
+    <text x="751" y="276" fill="#999999" font-size="11" text-anchor="middle">el mismo app.tgz, por SSH</text>
+
+    <line x1="590" y1="190" x2="644" y2="124" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <line x1="751" y1="144" x2="751" y2="168" stroke="#666666" stroke-width="1.5" marker-end="url(#flecha-g)"/>
+    <line x1="751" y1="214" x2="751" y2="238" stroke="#666666" stroke-width="1.5" marker-end="url(#flecha-g)"/>
+
+    <!-- destino -->
+    <rect x="686" y="340" width="130" height="40" rx="6" fill="#2A2A2A" stroke="#666666" stroke-width="1.5"/>
+    <text x="751" y="365" fill="#FAFAFA" font-size="13" text-anchor="middle">destino</text>
+    <line x1="751" y1="284" x2="751" y2="338" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+
+    <text x="24" y="360" fill="#999999" font-size="12">Firma y atestación salen de un solo sitio: main de app, con la clave protegida.</text>
+    <text x="24" y="380" fill="#999999" font-size="12">Lo que entra al registro por otra vía no pasa verificar-firma.</text>
+  </g>
+</svg>

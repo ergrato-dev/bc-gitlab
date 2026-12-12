@@ -15,7 +15,7 @@ Dejar en pie la **capa 14** de tu plataforma: el destino con una clave por entor
 | Lo que creas esta semana | Se usa a partir de |
 |---|---|
 | El servicio `destino` y sus claves con comando forzado | S18 (rotación de credenciales en el informe de endurecimiento), S22 (el destino entra en el backup) |
-| `infra/entornos` desplegando, con su `DEPLOY_SSH_KEY` por entorno | S20 (Conftest bloquea en `infra/entornos` lo que no está firmado), S24 (`infra/terraform` a su lado), S25 (GitOps sustituye al SSH) |
+| `infra/entornos` desplegando, con su `DEPLOY_SSH_KEY` por entorno | S20 (`infra/entornos` no despliega lo que no está firmado por `main` o no cumple su política: Cosign y Conftest), S24 (`infra/terraform` a su lado), S25 (GitOps sustituye al SSH) |
 | `infra-production` manual y la rama protegida de `infra/entornos` | S18 (quién es Maintainer de qué, auditado), S25 (despliegue por fases con rollback automático) |
 | Las review apps | S19 (los escáneres dicen su veredicto en la misma merge request) |
 | El flag `multa-progresiva` | S25 (porcentajes y canario) |

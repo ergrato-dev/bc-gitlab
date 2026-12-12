@@ -378,6 +378,20 @@ _Se añaden a medida que se publica cada semana._
 
 ---
 
+## Semana 20 — Cadena de suministro y políticas como código
+
+| Truco | Cómo |
+|---|---|
+| El inventario de una imagen sin registry | `syft docker-archive:imagen.tar -o spdx-json=imagen.spdx.json` |
+| Cosign sin Sigstore público | Firmar con `--use-signing-config=false --tlog-upload=false -y`; verificar con `--insecure-ignore-tlog=true` |
+| Lo que cuelga de una imagen firmada | `cosign tree --allow-http-registry <imagen>@sha256:…` |
+| De qué habla una atestación, sin verificarla | `jq -r .dsseEnvelope.payload x.bundle \| base64 -d \| jq '{predicateType, subject}'` |
+| La entrada tal como la ve una regla de Conftest | `conftest parse Dockerfile` |
+| Conftest con un JSON que no se llama `.json` | `--parser json` (o `--parser dockerfile` para un `Dockerfile.prod`) |
+| Probar una política antes de que bloquee nada | `conftest verify --policy <carpeta>`, con reglas `test_` y `with input as` |
+| Probar un cambio en `infra/entornos` sin reconstruir `app` | Reintentar el job puente `infra` del último pipeline de `main`: usa la configuración actual de `infra` |
+| Si una versión tiene un archivo de más | `GET /projects/:id/packages/:package_id/package_files`, con `file_sha256` y `created_at` |
+
 ---
 
 [← Volver a docs](README.md)

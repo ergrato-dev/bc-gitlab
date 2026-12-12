@@ -52,7 +52,7 @@ Además de tags, una imagen lleva **etiquetas** (*labels*) en su configuración.
 | `org.opencontainers.image.revision` | `$CI_COMMIT_SHA`: el commit completo, aunque el tag sea el corto |
 | `org.opencontainers.image.source` | `$CI_PROJECT_URL`: de dónde salió |
 
-Las lee cualquier herramienta, sin GitLab. El escáner de la Semana 19 y la firma de la Semana 20 las usan.
+Las lee cualquier herramienta, sin GitLab: `docker inspect` dice de qué commit salió una imagen aunque nadie recuerde su tag.
 
 ### 2.4 Tags protegidos
 
