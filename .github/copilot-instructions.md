@@ -101,7 +101,7 @@ Auditoría de las 25 capas, `v1.0.0`, documentación y defensa.
 | 18 | `week-18-administracion_hardening_y_actualizaciones` | Admin area, OIDC, rate limits, upgrade paths |
 | 19 | `week-19-seguridad_del_pipeline_con_herramientas_oss` | Semgrep, Gitleaks, OSV-Scanner, Trivy, SARIF |
 | 20 | `week-20-cadena_de_suministro_y_politicas_como_codigo` | SBOM, Cosign, SLSA, OPA/Conftest |
-| 21 | `week-21-observabilidad_slo_y_troubleshooting` | Prometheus, Grafana, Loki, Sidekiq/Puma, SLO |
+| 21 | `week-21-observabilidad_slo_y_troubleshooting` | Prometheus, Grafana, Loki, Sidekiq/Puma, SLO, escaneo programado de SBOM |
 | 22 | `week-22-backup_recuperacion_y_respuesta_a_incidentes` | Backup/restore, DR drill, incidentes, postmortem |
 | 23 | `week-23-alta_disponibilidad_con_praefect_y_postgresql` | Praefect + Gitaly, PostgreSQL replicado, PgBouncer |
 | 24 | `week-24-terraform_y_estado_remoto_en_gitlab` | Terraform, backend HTTP de estado, módulos, Conftest |

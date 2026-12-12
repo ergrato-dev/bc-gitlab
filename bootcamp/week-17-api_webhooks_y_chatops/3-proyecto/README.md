@@ -14,7 +14,7 @@ Dejar en pie la **capa 17** de tu plataforma: `ci/automatizacion` con su auditor
 
 | Lo que creas esta semana | Se usa a partir de |
 |---|---|
-| `ci/automatizacion` y su pipeline | S19 y S20 (las comprobaciones de seguridad de toda la plataforma se añaden al auditor), S24 (Terraform declara lo que hoy corrige el auditor) |
+| `ci/automatizacion` y su pipeline | S26 (la auditoría final añade al auditor las comprobaciones de seguridad de toda la plataforma), S24 (Terraform declara lo que hoy corrige el auditor) |
 | El token de grupo `auditor` | S18 (la política de tokens de la instancia), S26 (la auditoría final de las 25 capas parte de este auditor) |
 | El receptor y su canal | S21 (las alertas de Prometheus llegan al mismo canal), S22 (el postmortem cita la línea de tiempo del canal) |
 | La lista de hosts permitidos | S18 (el endurecimiento de la instancia revisa esta lista) |

@@ -16,6 +16,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Artefacto** (*artifact*) — Free. Archivo o directorio que un job produce y GitLab guarda. Se pasa a jobs posteriores y se puede descargar. No confundir con la caché: el artefacto es un **resultado**, la caché es una **optimización**.
 
+**Atestación** (*attestation*) — Afirmación firmada sobre un artefacto, en un sobre DSSE con una declaración in-toto dentro. La del paquete de `app` lleva su SBOM y la verifica `infra/entornos` antes de desplegar (S20).
+
 **Auto DevOps** — Free. Pipeline preconfigurado que detecta el lenguaje del proyecto y aplica build, test, escaneo y despliegue sin escribir `.gitlab-ci.yml`. Poco usado porque se asume de pago; no lo es.
 
 ## C
@@ -40,11 +42,15 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **CODEOWNERS** — Archivo que asigna dueños a rutas del repositorio; gana la última regla que coincide. En **Premium** GitLab lo muestra y puede exigir la aprobación del dueño; en CE no lo lee en absoluto. Aquí lo lee el script de auditoría `gobernanza` (S07), que en la S09 pasa a ser un job.
 
+**Conftest** — Ejecuta políticas en Rego contra archivos estructurados. En el componente `seguridad` contra el `Dockerfile`, y en `infra/entornos` contra la atestación del paquete (S20).
+
 **Conventional Commits** — Convención de mensaje `tipo(ambito): resumen`. No es de GitLab, pero es lo que permite decidir la versión sin discutirla. El CHANGELOG lo genera GitLab a partir de otro trailer, `Changelog:` (S08).
 
 **Compute quota** — Premium. Límite de minutos de cómputo por grupo o proyecto en los runners de instancia; cuando se acaba, los jobs dejan de correr en ellos. En CE, los minutos se sacan sumando `duration` de los jobs por API y se convierten en coste en `docs/finops.md` (Semana 16).
 
 **ChatOps** — Free. Ejecutar jobs de CI desde un chat con `run <job>`, mediante la integración de slash commands de Mattermost. Crea un pipeline de origen `chat` y devuelve al canal la sección `chat_reply` del log (S17).
+
+**Cosign** — Firma y verifica imágenes y archivos, y crea atestaciones. En el bootcamp, con par de claves en variables protegidas y sin el Sigstore público (S20).
 
 ## D
 
@@ -118,6 +124,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **k3d** — Herramienta que ejecuta k3s, una distribución ligera de Kubernetes, en contenedores de Docker. En este bootcamp, el clúster `bootcamp` en la red `bc-gitlab-network`: desde la Semana 16 ejecuta los jobs de `app`, y en la 25 recibe sus despliegues.
 
+**Keyless** — Free, solo en gitlab.com. Firma con un certificado de corta vida de Fulcio a partir del token OIDC del job. No funciona en una instancia propia sin un Sigstore propio (S20).
+
 ## L
 
 **Línea base** (*baseline*) — La medida de antes de un cambio, versionada, contra la que se compara la de después. Duración, cola y minutos de job de tres pipelines con cada runner en `docs/linea-base-s16.json` (Semana 16).
@@ -137,6 +145,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Omnibus** — Free. El empaquetado que mete GitLab y todas sus dependencias en un solo paquete. Su configuración vive en `/etc/gitlab/gitlab.rb` y se aplica con `gitlab-ctl reconfigure`.
 
 ## P
+
+**Puerta del despliegue** — Los jobs `verificar-firma` y `politica` de `infra/entornos`, delante de `desplegar`: solo se despliega lo firmado por `main`, del commit que se pide y con un SBOM que cumple la política (S20).
 
 **Push rule** — **Premium**. Regla de servidor que rechaza los pushes que incumplen una política: commits sin firmar, mensajes que no encajan con una expresión regular, archivos demasiado grandes, secretos. En CE se sustituye con un server hook `pre-receive`, que actúa en el mismo punto del recorrido.
 
@@ -170,7 +180,11 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Registry** (*Container Registry*) — Free. Registro de imágenes Docker integrado en cada proyecto, con políticas de limpieza por etiqueta y antigüedad.
 
+**Rekor** — Registro de transparencia público de Sigstore. Sin él, una firma no prueba cuándo se hizo: la rotación de clave lo compensa (S20).
+
 **Release** — Free. Página de GitLab asociada a un tag, con notas, hitos, enlaces a assets y evidencia. Borrarla no borra el tag; publicarla exige poder crear el tag.
+
+**Reutilización** (*replay*) — Subir un artefacto firmado y bueno en lugar de otro: el paquete de ayer como el de hoy. Lo para la regla que compara el commit del SBOM con el que se despliega (S20).
 
 **Review app** — Free. Entorno efímero que se despliega por cada merge request y se destruye al cerrarlo.
 
@@ -188,7 +202,7 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **SARIF** (*Static Analysis Results Interchange Format*) — Formato JSON estándar de hallazgos de análisis. Los cuatro escáneres del componente `seguridad` lo guardan 30 días, también con lo que queda bajo el umbral (S19).
 
-**SBOM** (*software bill of materials*) — Inventario de todo lo que compone un artefacto. Se genera con Syft y se firma junto a la imagen.
+**SBOM** (*software bill of materials*) — Inventario de todo lo que compone un artefacto: paquetes, versiones y licencias. Syft lo genera en SPDX para la imagen y el paquete de `app`, y Cosign lo atesta (S20).
 
 **Scoped label** (*etiqueta con ámbito*) — **Premium**. Etiquetas mutuamente excluyentes con la sintaxis `clave::valor`. En CE el `::` se acepta en el nombre pero no impone nada; este bootcamp usa igualmente `clave::valor` (para que Premium la active sin renombrar) y vigila la exclusividad con el tablero y una comprobación por API (S05).
 
@@ -201,6 +215,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Sidekiq** — Free. El procesador de trabajos en segundo plano de GitLab. Cuando las colas crecen, es el primer sitio donde mirar.
 
 **SLO** (*service level objective*) — Objetivo numérico de calidad de servicio sobre un indicador medible. Sin número y sin ventana temporal no es un SLO, es una intención.
+
+**SLSA** (*Supply-chain Levels for Software Artifacts*) — Niveles de integridad del build. La plataforma del bootcamp llega al 2: procedencia firmada por una plataforma alojada (S20).
 
 **Squash** — Free. Aplastar los commits de una rama en uno al fusionar. Lo crea el servidor, sin la firma del autor; su mensaje sale de `squash_commit_template` (S06).
 

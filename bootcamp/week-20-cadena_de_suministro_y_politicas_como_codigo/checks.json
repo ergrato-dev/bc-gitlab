@@ -1,0 +1,146 @@
+{
+  "semana": "20",
+  "titulo": "Cadena de suministro y políticas como código",
+  "checks": [
+    {
+      "id": "imagen-deja-referencia",
+      "descripcion": "El componente imagen deja como artefacto la referencia por digest de lo que sube",
+      "api": "projects/{grupo}%2Fci%2Fcomponentes/repository/files/templates%2Fimagen.yml?ref=main",
+      "jq": ".content | @base64d | test(\"imagen\\\\.ref\")",
+      "pista": "2-practicas/02-el-componente-cadena.md, paso 1"
+    },
+    {
+      "id": "herramientas-por-digest",
+      "descripcion": "Syft, Cosign y Conftest van fijadas por digest en el componente seguridad",
+      "api": "projects/{grupo}%2Fci%2Fcomponentes/repository/files/templates%2Fseguridad.yml?ref=main",
+      "jq": "(.content | @base64d) as $c | all([\"anchore/syft\", \"ghcr.io/sigstore/cosign/cosign\", \"openpolicyagent/conftest\"][]; . as $i | $c | test($i + \":[^ @]+@sha256:[0-9a-f]{64}\"))",
+      "pista": "2-practicas/02-el-componente-cadena.md, paso 2"
+    },
+    {
+      "id": "firma-sin-sigstore-publico",
+      "descripcion": "El componente firma sin subir nada al Sigstore publico",
+      "api": "projects/{grupo}%2Fci%2Fcomponentes/repository/files/templates%2Fseguridad.yml?ref=main",
+      "jq": ".content | @base64d | test(\"--tlog-upload=false\") and test(\"--use-signing-config=false\") and test(\"CI_COMMIT_REF_PROTECTED\")",
+      "pista": "2-practicas/02-el-componente-cadena.md, paso 2"
+    },
+    {
+      "id": "politica-del-dockerfile-probada",
+      "descripcion": "La politica del Dockerfile del componente tiene pruebas y se prueba antes de evaluar",
+      "api": "projects/{grupo}%2Fci%2Fcomponentes/repository/files/templates%2Fseguridad.yml?ref=main",
+      "jq": ".content | @base64d | test(\"conftest verify\") and test(\"(?m)^ *test_[a-z_]+ if\")",
+      "pista": "2-practicas/02-el-componente-cadena.md, paso 2"
+    },
+    {
+      "id": "clave-de-componentes-protegida",
+      "descripcion": "componentes guarda su clave de firma en variables protegidas, y la contrasena enmascarada y oculta",
+      "api": "projects/{grupo}%2Fci%2Fcomponentes/variables",
+      "jq": "(map({(.key): .}) | add // {}) as $v | ($v.COSIGN_PRIVATE_KEY | .variable_type == \"file\" and .protected) and ($v.COSIGN_PASSWORD | .protected and .masked and .hidden)",
+      "pista": "2-practicas/01-firmar-a-mano.md, paso 2"
+    },
+    {
+      "id": "componentes-firma-en-main",
+      "descripcion": "El ultimo pipeline de main en componentes firmo su imagen de prueba",
+      "api": "projects/{grupo}%2Fci%2Fcomponentes/jobs?per_page=50",
+      "jq": "([.[] | select(.ref == \"main\")] | max_by(.pipeline.id)) as $u | [.[] | select(.pipeline.id == $u.pipeline.id)] as $j | any($j[]; .name == \"firmar\" and .status == \"success\") and all($j[]; .status != \"failed\" or .allow_failure)",
+      "pista": "2-practicas/02-el-componente-cadena.md, paso 5"
+    },
+    {
+      "id": "cadena-publicada",
+      "descripcion": "Hay una version 1.4.0 o posterior de componentes en el catalogo",
+      "graphql": "{ ciCatalogResources(search:\"componentes\"){ nodes { fullPath versions { nodes { name } } } } }",
+      "jq": "any(.data.ciCatalogResources.nodes[]; (.fullPath | endswith(\"/ci/componentes\")) and any(.versions.nodes[]; .name | test(\"^1\\\\.([4-9]|[1-9][0-9])\\\\.\")))",
+      "pista": "2-practicas/02-el-componente-cadena.md, paso 6"
+    },
+    {
+      "id": "clave-de-app-protegida",
+      "descripcion": "app guarda su clave de firma en variables protegidas, y la contrasena enmascarada y oculta",
+      "api": "projects/{proyecto}/variables",
+      "jq": "(map({(.key): .}) | add // {}) as $v | ($v.COSIGN_PRIVATE_KEY | .variable_type == \"file\" and .protected) and ($v.COSIGN_PASSWORD | .protected and .masked and .hidden)",
+      "pista": "2-practicas/01-firmar-a-mano.md, paso 2"
+    },
+    {
+      "id": "app-firma",
+      "descripcion": "El pipeline de app tiene politicas, sbom y firmar, y ninguno admite fallo",
+      "api": "projects/{proyecto}/ci/lint?include_jobs=true",
+      "jq": "[.jobs[]] as $j | all([\"politicas\", \"sbom\", \"firmar\"][]; . as $n | any($j[]; .name == $n and (.allow_failure | not)))",
+      "pista": "2-practicas/03-app-firmada.md, paso 2"
+    },
+    {
+      "id": "base-por-digest",
+      "descripcion": "Cada FROM del Dockerfile de app va fijado por digest",
+      "api": "projects/{proyecto}/repository/files/Dockerfile?ref=main",
+      "jq": "[.content | @base64d | split(\"\\n\")[] | select(test(\"^FROM \"; \"i\"))] as $f | ($f | length) > 0 and all($f[]; test(\"@sha256:[0-9a-f]{64}\"))",
+      "pista": "2-practicas/03-app-firmada.md, paso 3"
+    },
+    {
+      "id": "main-firmada",
+      "descripcion": "El ultimo pipeline de main en app esta en verde y paso politicas, sbom y firmar",
+      "graphql": "query($fullPath: ID!){ project(fullPath: $fullPath){ pipelines(ref: \"main\", first: 1){ nodes { status jobs { nodes { name status } } } } } }",
+      "jq": ".data.project.pipelines.nodes[0] as $p | $p.status == \"SUCCESS\" and all([\"politicas\", \"sbom\", \"firmar\"][]; . as $n | any($p.jobs.nodes[]; .name == $n and .status == \"SUCCESS\"))",
+      "pista": "2-practicas/03-app-firmada.md, paso 4"
+    },
+    {
+      "id": "paquete-con-licencia",
+      "descripcion": "app declara su licencia en package.json y en el lockfile",
+      "api": "projects/{proyecto}/repository/files/package-lock.json?ref=main",
+      "jq": ".content | @base64d | fromjson | .packages[\"\"].license | type == \"string\"",
+      "pista": "2-practicas/04-la-puerta-de-infra.md, paso 4"
+    },
+    {
+      "id": "infra-tiene-la-clave-publica",
+      "descripcion": "infra/entornos tiene versionada la clave publica con la que verifica",
+      "api": "projects/{grupo}%2Finfra%2Fentornos/repository/files/politicas%2Fcosign.pub?ref=main",
+      "jq": ".content | @base64d | test(\"BEGIN PUBLIC KEY\")",
+      "pista": "2-practicas/04-la-puerta-de-infra.md, paso 1"
+    },
+    {
+      "id": "politica-con-pruebas",
+      "descripcion": "infra/entornos tiene la politica del paquete, sus pruebas y el archivo de excepciones",
+      "api": "projects/{grupo}%2Finfra%2Fentornos/repository/tree?path=politicas&ref=main",
+      "jq": "[.[].name] as $n | ($n | index(\"paquete.rego\")) != null and ($n | index(\"excepciones.yaml\")) != null and any($n[]; endswith(\"_test.rego\"))",
+      "pista": "2-practicas/04-la-puerta-de-infra.md, paso 1"
+    },
+    {
+      "id": "politicas-con-dueno",
+      "descripcion": "Las politicas y la clave de infra/entornos tienen dueno en CODEOWNERS",
+      "api": "projects/{grupo}%2Finfra%2Fentornos/repository/files/CODEOWNERS?ref=main",
+      "jq": ".content | @base64d | test(\"(?m)^/politicas/ +@\")",
+      "pista": "2-practicas/04-la-puerta-de-infra.md, paso 1"
+    },
+    {
+      "id": "puerta-antes-de-desplegar",
+      "descripcion": "infra/entornos verifica la firma y la politica antes de desplegar, sin admitir fallo",
+      "api": "projects/{grupo}%2Finfra%2Fentornos/ci/lint?include_jobs=true",
+      "jq": "[.jobs[]] as $j | all([\"verificar-firma\", \"politica\"][]; . as $n | any($j[]; .name == $n and .stage == \"verificar\" and (.allow_failure | not))) and any($j[]; .name == \"desplegar\" and .stage == \"desplegar\")",
+      "pista": "2-practicas/04-la-puerta-de-infra.md, paso 2"
+    },
+    {
+      "id": "la-puerta-ha-parado-algo",
+      "descripcion": "La puerta de infra/entornos ha parado un despliegue por la firma y otro por la politica",
+      "api": "projects/{grupo}%2Finfra%2Fentornos/jobs?scope[]=failed&per_page=100",
+      "jq": "[.[].name] as $f | ($f | index(\"verificar-firma\")) != null and ($f | index(\"politica\")) != null",
+      "pista": "2-practicas/04-la-puerta-de-infra.md, pasos 3 y 5"
+    },
+    {
+      "id": "ultimo-despliegue-verificado",
+      "descripcion": "El ultimo despliegue de infra/entornos paso la firma y la politica y llego al destino",
+      "api": "projects/{grupo}%2Finfra%2Fentornos/jobs?per_page=50",
+      "jq": "(max_by(.pipeline.id).pipeline.id) as $p | [.[] | select(.pipeline.id == $p)] as $j | all([\"verificar-firma\", \"politica\", \"desplegar\"][]; . as $n | any($j[]; .name == $n and .status == \"success\"))",
+      "pista": "2-practicas/04-la-puerta-de-infra.md, paso 6"
+    },
+    {
+      "id": "politica-de-firma",
+      "descripcion": "docs/seguridad.md de app dice que se firma, con que clave y como se rota",
+      "api": "projects/{proyecto}/repository/files/docs%2Fseguridad.md?ref=main",
+      "jq": ".content | @base64d | test(\"(?m)^## Firma\") and test(\"(?m)^## Rotación\")",
+      "pista": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "id": "rotacion-ensayada",
+      "descripcion": "La clave publica de infra/entornos se ha rotado al menos una vez",
+      "api": "projects/{grupo}%2Finfra%2Fentornos/repository/commits?path=politicas%2Fcosign.pub&ref_name=main",
+      "jq": "length >= 2",
+      "pista": "3-proyecto/README.md, paso 2"
+    }
+  ]
+}
