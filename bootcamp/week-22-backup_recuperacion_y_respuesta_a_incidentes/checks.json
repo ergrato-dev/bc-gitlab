@@ -1,0 +1,111 @@
+{
+  "semana": "22",
+  "titulo": "Backup, recuperación y respuesta a incidentes",
+  "checks": [
+    {
+      "id": "respaldo-versionado",
+      "descripcion": "infra/plataforma versiona el script de respaldo y el de vigilancia",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/tree?path=respaldo&ref=main",
+      "jq": "[.[].name] as $n | ($n | index(\"respaldar.sh\")) != null and ($n | index(\"vigilar.mjs\")) != null",
+      "pista": "2-practicas/02-el-respaldo-automatico.md, pasos 1 y 5"
+    },
+    {
+      "id": "respaldo-exige-registry",
+      "descripcion": "El script de respaldo falla si falta la base de metadatos del registry",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/respaldo%2Frespaldar.sh?ref=main",
+      "jq": ".content | @base64d | test(\"registry_database\")",
+      "pista": "2-practicas/02-el-respaldo-automatico.md, paso 1"
+    },
+    {
+      "id": "token-de-respaldo-minimo",
+      "descripcion": "Un deploy token activo publica los manifiestos y no puede hacer nada mas",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/deploy_tokens",
+      "jq": "any(.[]; (.revoked | not) and (.expired | not) and (.scopes | index(\"write_package_registry\")) != null and (.scopes - [\"read_package_registry\", \"write_package_registry\"] | length) == 0)",
+      "pista": "2-practicas/02-el-respaldo-automatico.md, paso 3"
+    },
+    {
+      "id": "manifiestos-publicados",
+      "descripcion": "Hay al menos dos manifiestos de respaldo publicados",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/packages?package_type=generic&package_name=respaldo&per_page=20",
+      "jq": "[.[] | select(.name == \"respaldo\")] | length >= 2",
+      "pista": "2-practicas/02-el-respaldo-automatico.md, paso 4"
+    },
+    {
+      "id": "respaldo-reciente",
+      "descripcion": "El ultimo respaldo tiene menos de dos dias",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/packages?package_type=generic&package_name=respaldo&order_by=created_at&sort=desc&per_page=1",
+      "jq": "length > 0 and (now - (.[0].created_at | sub(\"\\\\.[0-9]+Z$\"; \"Z\") | fromdate)) < 172800",
+      "pista": "2-practicas/02-el-respaldo-automatico.md, paso 4"
+    },
+    {
+      "id": "vigilancia-en-el-pipeline",
+      "descripcion": "El pipeline programado de infra/plataforma vigila el respaldo",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/.gitlab-ci.yml?ref=main",
+      "jq": ".content | @base64d | test(\"(?m)^vigilar-respaldo:\") and test(\"respaldo/vigilar.mjs\")",
+      "pista": "2-practicas/02-el-respaldo-automatico.md, paso 5"
+    },
+    {
+      "id": "main-de-plataforma-verde",
+      "descripcion": "El ultimo pipeline de main en infra/plataforma esta en verde",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/pipelines?ref=main&source=push&per_page=1",
+      "jq": ".[0].status == \"success\"",
+      "pista": "2-practicas/02-el-respaldo-automatico.md, paso 5"
+    },
+    {
+      "id": "ultima-vigilancia-verde",
+      "descripcion": "El ultimo pipeline programado de infra/plataforma esta en verde",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/pipelines?source=schedule&per_page=1",
+      "jq": ".[0].status == \"success\"",
+      "pista": "2-practicas/02-el-respaldo-automatico.md, paso 6"
+    },
+    {
+      "id": "alerta-del-respaldo-resuelta",
+      "descripcion": "La alerta de respaldo viejo salto en el simulacro y se resolvio",
+      "graphql": "query($grupo: ID!){ group(fullPath:$grupo){ projects(includeSubgroups:true, search:\"plataforma\", first:20){ nodes{ fullPath alertManagementAlerts(first:50){ nodes{ monitoringTool status } } } } } }",
+      "jq": "any(.data.group.projects.nodes[] | select(.fullPath | endswith(\"/infra/plataforma\")) | .alertManagementAlerts.nodes[]; .monitoringTool == \"respaldo\" and .status == \"RESOLVED\")",
+      "pista": "2-practicas/02-el-respaldo-automatico.md, paso 6"
+    },
+    {
+      "id": "etiquetas-en-el-registry",
+      "descripcion": "El registry de app conserva sus etiquetas",
+      "api": "projects/{proyecto}/registry/repositories?tags_count=true",
+      "jq": "any(.[]; .tags_count > 0)",
+      "pista": "2-practicas/04-el-desastre.md, paso 6"
+    },
+    {
+      "id": "incidencia-del-desastre",
+      "descripcion": "La incidencia del ensayo de desastre esta cerrada",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/issues?issue_type=incident&labels=desastre&state=closed",
+      "jq": "length >= 1",
+      "pista": "2-practicas/04-el-desastre.md, paso 7"
+    },
+    {
+      "id": "plan-de-recuperacion",
+      "descripcion": "docs/recuperacion.md tiene inventario, objetivos y procedimiento",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/docs%2Frecuperacion.md?ref=main",
+      "jq": ".content | @base64d | test(\"(?m)^## Inventario\") and test(\"(?m)^## Objetivos\") and test(\"(?m)^## Procedimiento\") and test(\"RPO\") and test(\"RTO\")",
+      "pista": "3-proyecto/README.md, paso 1"
+    },
+    {
+      "id": "ensayos-registrados",
+      "descripcion": "docs/recuperacion.md registra al menos un ensayo con su tiempo medido",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/docs%2Frecuperacion.md?ref=main",
+      "jq": ".content | @base64d | test(\"(?m)^## Ensayos\") and test(\"(?m)^\\\\| *20[0-9]{2}-[0-9]{2}-[0-9]{2} *\\\\|.*[0-9]+ min\")",
+      "pista": "3-proyecto/README.md, paso 1"
+    },
+    {
+      "id": "postmortem-escrito",
+      "descripcion": "Hay un postmortem en docs/postmortems",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/tree?path=docs%2Fpostmortems&ref=main",
+      "jq": "any(.[].name; test(\"^20[0-9]{2}-[0-9]{2}-[0-9]{2}-.*\\\\.md$\"))",
+      "pista": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "id": "acciones-del-postmortem",
+      "descripcion": "Las acciones del postmortem son issues con responsable y fecha",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/issues?labels=postmortem&per_page=20",
+      "jq": "length >= 2 and all(.[]; (.assignees | length) > 0 and .due_date != null)",
+      "pista": "3-proyecto/README.md, paso 3"
+    }
+  ]
+}

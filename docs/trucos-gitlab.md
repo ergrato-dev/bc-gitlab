@@ -411,4 +411,20 @@ _Se añaden a medida que se publica cada semana._
 
 ---
 
+## Semana 22 — Backup, recuperación y respuesta a incidentes
+
+| Truco | Cómo |
+|---|---|
+| Saber en un segundo si el respaldo lleva la base del registry | `tar -tf <respaldo>.tar \| grep '^db/'`: tiene que salir `registry_database.sql.gz` |
+| Qué secretos no se pueden descifrar, fila a fila | `gitlab-rake gitlab:doctor:secrets VERBOSE=1` |
+| Poner un archivo en un volumen antes del primer arranque | `docker compose create <servicio>`, `docker cp`, y después `start` |
+| Copiar un directorio de un contenedor sin pasar por disco | `docker cp <contenedor>:/ruta - \| gpg --symmetric …`: con `-`, `docker cp` escribe un `tar` |
+| Mirar dentro de un `tar` cifrado sin descifrarlo en disco | `gpg -d sobre.tar.gpg \| tar -tf -` |
+| Que dos `cron` no se pisen | `exec 9> .cerrojo; flock -n 9 \|\| exit 1`: se suelta solo |
+| El fin real del arranque de GitLab en Docker | La línea `gitlab Reconfigured!` del log; `healthy` puede llegar antes |
+| Apuntar en una incidencia algo que pasó hace horas | `timelineEventCreate` en GraphQL, con `occurredAt` |
+| Restaurar otra versión sin tocar `.env` | `export ENSAYO_VERSION=…`: la terminal gana al archivo |
+
+---
+
 [← Volver a docs](README.md)

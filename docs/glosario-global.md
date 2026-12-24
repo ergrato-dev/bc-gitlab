@@ -26,6 +26,10 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Auto DevOps** — Free. Pipeline preconfigurado que detecta el lenguaje del proyecto y aplica build, test, escaneo y despliegue sin escribir `.gitlab-ci.yml`. Poco usado porque se asume de pago; no lo es.
 
+## B
+
+**Base de metadatos del registry** (*container registry metadata database*) — Free. Base de PostgreSQL con las etiquetas y manifiestos de las imágenes. `gitlab-backup` solo la incluye con `backup_role` y sus claves (S22).
+
 ## C
 
 **Caché** (*cache*) — Free. Directorio que se restaura entre ejecuciones para no repetir trabajo (`.npm`, `.m2`). Su clave lleva el sufijo `-protected` o `-non_protected`, así que las ramas no protegidas no comparten caché con `main`. Si se pierde, el pipeline sigue funcionando: solo tarda más. Si un artefacto se pierde, el pipeline se rompe.
@@ -80,6 +84,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Ejecutor** (*executor*) — Free. Cómo ejecuta un runner sus jobs: `shell`, `docker`, `kubernetes`, `docker-autoscaler`. Con `docker`, un contenedor limpio por job.
 
+**Ensayo de desastre** (*DR drill*) — Ejecutar el plan de recuperación sin emergencia: de mesa, en una copia o sobre la instancia real, con el tiempo medido (S22).
+
 **Entorno** (*environment*) — Free. Destino con nombre al que se despliega (`staging`, `production`). Guarda el historial de despliegues y habilita la reversión. Los **entornos protegidos** son Premium.
 
 **`extends` y `!reference`** — Free. Reutilizar claves de otro job: `extends` hereda con fusión profunda; `!reference [.job, clave]` copia una clave concreta, también de un archivo incluido, y sirve para componer listas (S12).
@@ -105,6 +111,12 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Gitaly Cluster** — Free. Varios nodos Gitaly replicados y coordinados por Praefect. Es alta disponibilidad de repositorios sin licencia de pago, y casi nadie lo sabe.
 
 **GitLab Flow** — Modelo de ramas de GitLab: `main` como integración, ramas de funcionalidad cortas, y ramas de larga vida solo cuando hacen falta, de entorno o de release (`release/X.Y`). Su regla es *upstream first*: todo entra primero en `main`. Más simple que Git Flow, más disciplinado que trunk-based puro.
+
+**`gitlab-backup`** — Free. Exporta base de datos, repositorios y archivos a un `.tar`, y los restaura en la misma versión. No incluye `/etc/gitlab` (S22).
+
+**`gitlab-secrets.json`** — Archivo de `/etc/gitlab` con las claves que cifran la base de datos. Se respalda aparte y se coloca antes del primer arranque (S22).
+
+**`gitlab:doctor:secrets`** — Free. Tarea que cuenta los valores cifrados que la instancia no puede descifrar: la prueba de que una restauración usa los secretos correctos (S22).
 
 **GraphQL** — Free. La segunda API de GitLab, en `/api/graphql`: una consulta pide exactamente los campos que quiere, pagina por cursor y devuelve los errores con HTTP 200. Lo que el token no puede ver sale vacío, sin error (S17).
 
@@ -142,6 +154,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Línea base** (*baseline*) — La medida de antes de un cambio, versionada, contra la que se compara la de después. Duración, cola y minutos de job de tres pipelines con cada runner en `docs/linea-base-s16.json` (Semana 16).
 
+**Línea de tiempo de una incidencia** (*timeline events*) — Free. Eventos con la hora a la que ocurrieron, que se pueden añadir después por la UI o por GraphQL (S22).
+
 **Lista de hosts permitidos** (*outbound local requests allowlist*) — Free. Ajuste de la instancia con las únicas direcciones de la red local a las que pueden llamar webhooks e integraciones. En el bootcamp, solo `destino` (S17).
 
 **Loki** — Almacén de logs de Grafana que indexa solo etiquetas. Se consulta con LogQL. Semana 21.
@@ -154,11 +168,15 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Merge train** — **Premium**. Cola que prueba cada MR contra el resultado de fusionar los anteriores. En CE se mitiga exigiendo rebase antes de fusionar.
 
+**MTTR** (*mean time to recovery*) — Media del tiempo real de recuperación. Se mide; el RTO se decide (S22).
+
 ## O
 
 **Omnibus** — Free. El empaquetado que mete GitLab y todas sus dependencias en un solo paquete. Su configuración vive en `/etc/gitlab/gitlab.rb` y se aplica con `gitlab-ctl reconfigure`.
 
 ## P
+
+**Postmortem** — Documento posterior a un incidente con impacto, línea de tiempo, causa y acciones, sin culpables (S22).
 
 **Presupuesto de error** (*error budget*) — Lo que un SLO deja fallar en su ventana: `1 − objetivo`. Semana 21.
 
@@ -205,6 +223,10 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Reutilización** (*replay*) — Subir un artefacto firmado y bueno en lugar de otro: el paquete de ayer como el de hoy. Lo para la regla que compara el commit del SBOM con el que se despliega (S20).
 
 **Review app** — Free. Entorno efímero que se despliega por cada merge request y se destruye al cerrarlo.
+
+**RPO** (*recovery point objective*) — Cuánto trabajo se acepta perder. No puede ser menor que el intervalo entre respaldos (S22).
+
+**RTO** (*recovery time objective*) — Cuánto tiempo se acepta estar parado (S22).
 
 **Runner** (*GitLab Runner*) — Free. Agente que ejecuta los jobs. Puede ser de instancia, de grupo o de proyecto, se registra con un *authentication token* (`glrt-`), y usar distintos ejecutores (shell, docker, kubernetes).
 

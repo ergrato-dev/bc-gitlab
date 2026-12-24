@@ -155,6 +155,6 @@ Lo que el script **no** puede comprobar es que tus SLO midan algo que note una p
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Semana 20 — Cadena de suministro y políticas como código](../week-20-cadena_de_suministro_y_politicas_como_codigo/README.md) | **Semana 21** | Semana 22 — Backup, recuperación y respuesta a incidentes |
+| [Semana 20 — Cadena de suministro y políticas como código](../week-20-cadena_de_suministro_y_politicas_como_codigo/README.md) | **Semana 21** | [Semana 22 — Backup, recuperación y respuesta a incidentes](../week-22-backup_recuperacion_y_respuesta_a_incidentes/README.md) |
 
 [← Volver al inicio del bootcamp](../README.md)

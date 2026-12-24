@@ -104,7 +104,7 @@ Ejemplo (dominio biblioteca): `calcularMulta(diasRetraso)`, `ejemplaresDisponibl
 2. **Un solo grupo.** Los subproyectos cuelgan de él. No hay repositorios sueltos.
 3. **La historia se conserva.** La única reescritura permitida es la de la Semana 02, cuando aún no hay nada que perder.
 4. **Nunca secretos reales.** Ni de prueba. El laboratorio es local, pero los hábitos viajan.
-5. **Haz backup antes de las semanas destructivas.** La S22 te enseña a hacerlo; hazlo también antes de la S23.
+5. **Haz backup antes de las semanas destructivas.** La S22 te enseña a hacerlo y deja uno diario programado; lanza otro a mano antes de la S23.
 
 ---
 

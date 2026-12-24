@@ -24,6 +24,15 @@ echo "[HECHO] Backup creado."
 ls -lh "${BACKUP_DIR}"/*gitlab_backup* 2>/dev/null | tail -1
 
 echo ""
+ULTIMO=$(ls -t "${BACKUP_DIR}"/*_gitlab_backup.tar | head -n 1)
+if ! tar -tf "$ULTIMO" | grep '^db/registry_database' > /dev/null; then
+  echo "AVISO: el backup no incluye la base del registry: las imagenes volverian sin etiquetas."
+  echo "Define REGISTRY_BACKUP_PASSWORD en .env (Semana 22, practica 01) y recrea el contenedor."
+  echo ""
+fi
+
 echo "AVISO: esto NO respalda /etc/gitlab/gitlab-secrets.json."
-echo "Sin ese archivo el backup no se puede restaurar. Copialo aparte:"
-echo "  docker compose cp gitlab:/etc/gitlab/gitlab-secrets.json ./gitlab-secrets.json"
+echo "Sin ese archivo se restaura, pero las variables, los tokens y el 2FA quedan ilegibles."
+echo "Copialo FUERA del repositorio, desde la maquina:"
+echo "  ( umask 077; docker compose exec -T gitlab cat /etc/gitlab/gitlab-secrets.json > ~/gitlab-secrets.json )"
+echo "Desde la Semana 22 lo hace cifrado respaldar.sh, de tu infra/plataforma."

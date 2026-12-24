@@ -55,8 +55,11 @@ docker compose exec gitlab /opt/lab/lab-audit
 
 > [!WARNING]
 > `lab-backup` **no** respalda `/etc/gitlab/gitlab-secrets.json`, y sin ese
-> archivo el backup no se puede restaurar. Cópialo aparte:
-> `docker compose cp gitlab:/etc/gitlab/gitlab-secrets.json ./gitlab-secrets.json`
+> archivo todo lo cifrado queda ilegible al restaurar. Cópialo fuera del repositorio:
+> `( umask 077; docker compose exec -T gitlab cat /etc/gitlab/gitlab-secrets.json > ~/gitlab-secrets.json )`
+>
+> Desde la Semana 22, usa `respaldar.sh` de tu `infra/plataforma`: incluye los
+> secretos cifrados y comprueba que la base del registry está dentro.
 
 ---
 

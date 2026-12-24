@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Qué se guarda y dónde</title>
+  <desc id="desc">A la izquierda, el origen: los datos de GitLab en el volumen bc-gitlab-data, con la base de datos, la base del registry, los repositorios y las imágenes; la configuración, con gitlab-secrets.json, el runner, destino y el archivo .env; y lo que no se respalda: cachés, métricas y el clúster k3d. En el centro, respaldar.sh, lanzado por cron en la máquina, crea datos.tar con gitlab-backup y sobre.tar.gpg cifrado. A la derecha, los dos archivos quedan en un directorio fuera de los volúmenes, el manifiesto se publica en GitLab, donde lo vigila un pipeline programado, y la clave del sobre se guarda en un gestor de contraseñas, separada del resto.</desc>
+  <rect width="960" height="440" fill="#1F1F1F"/>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#FC6D26"/>
+    </marker>
+    <marker id="flecha-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8877CC"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+    <text x="480" y="32" fill="#FAFAFA" font-size="17" font-weight="600" text-anchor="middle">Datos por un lado, secretos por otro, y la clave en un tercero</text>
+    <text x="130" y="68" fill="#FC6D26" font-size="13" font-weight="600" text-anchor="middle">Origen</text>
+    <text x="470" y="68" fill="#FC6D26" font-size="13" font-weight="600" text-anchor="middle">respaldar.sh, en cron</text>
+    <text x="815" y="68" fill="#FC6D26" font-size="13" font-weight="600" text-anchor="middle">Destino</text>
+    <rect x="24" y="82" width="230" height="112" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="139" y="104" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Datos de GitLab</text>
+    <text x="139" y="122" fill="#FAFAFA" font-size="12" text-anchor="middle">base de datos</text>
+    <text x="139" y="140" fill="#FAFAFA" font-size="12" text-anchor="middle">base del registry (backup_role)</text>
+    <text x="139" y="158" fill="#FAFAFA" font-size="12" text-anchor="middle">repositorios y artefactos</text>
+    <text x="139" y="176" fill="#FAFAFA" font-size="12" text-anchor="middle">imágenes y paquetes</text>
+    <rect x="24" y="214" width="230" height="94" rx="8" fill="#2A2A2A" stroke="#8877CC" stroke-width="2"/>
+    <text x="139" y="236" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Configuración y secretos</text>
+    <text x="139" y="254" fill="#FAFAFA" font-size="12" text-anchor="middle">/etc/gitlab</text>
+    <text x="139" y="272" fill="#FAFAFA" font-size="12" text-anchor="middle">config.toml del runner</text>
+    <text x="139" y="290" fill="#FAFAFA" font-size="12" text-anchor="middle">claves de destino y .env</text>
+    <rect x="24" y="328" width="230" height="86" rx="8" fill="#262626" stroke="#666666" stroke-width="2"/>
+    <text x="139" y="350" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">No se respalda</text>
+    <text x="139" y="368" fill="#FAFAFA" font-size="12" text-anchor="middle">cachés y espejo de Docker Hub</text>
+    <text x="139" y="386" fill="#FAFAFA" font-size="12" text-anchor="middle">métricas, logs y k3d:</text>
+    <text x="139" y="404" fill="#FAFAFA" font-size="12" text-anchor="middle">se rehacen o caducan</text>
+    <rect x="360" y="102" width="220" height="72" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="470" y="124" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">datos.tar</text>
+    <text x="470" y="142" fill="#FAFAFA" font-size="12" text-anchor="middle">gitlab-backup create</text>
+    <text x="470" y="160" fill="#FAFAFA" font-size="12" text-anchor="middle">comprueba las cuatro piezas</text>
+    <rect x="360" y="225" width="220" height="72" rx="8" fill="#2A2A2A" stroke="#8877CC" stroke-width="2"/>
+    <text x="470" y="247" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">sobre.tar.gpg</text>
+    <text x="470" y="265" fill="#FAFAFA" font-size="12" text-anchor="middle">cifrado con AES-256</text>
+    <text x="470" y="283" fill="#FAFAFA" font-size="12" text-anchor="middle">todo lo que falta en datos.tar</text>
+    <rect x="360" y="340" width="220" height="62" rx="8" fill="#2A2A2A" stroke="#E24329" stroke-width="2"/>
+    <text x="470" y="362" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">manifiesto.json</text>
+    <text x="470" y="380" fill="#FAFAFA" font-size="12" text-anchor="middle">fecha, tamaño y sumas</text>
+    <rect x="690" y="102" width="246" height="195" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="813" y="124" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Directorio de respaldos</text>
+    <text x="813" y="142" fill="#FAFAFA" font-size="12" text-anchor="middle">fuera de los volúmenes</text>
+    <text x="813" y="160" fill="#FAFAFA" font-size="12" text-anchor="middle">los siete últimos</text>
+    <text x="813" y="178" fill="#FAFAFA" font-size="12" text-anchor="middle"></text>
+    <text x="813" y="196" fill="#FAFAFA" font-size="12" text-anchor="middle">Pendiente de decidir:</text>
+    <text x="813" y="214" fill="#FAFAFA" font-size="12" text-anchor="middle">la copia fuera de la máquina</text>
+    <rect x="690" y="340" width="246" height="62" rx="8" fill="#2A2A2A" stroke="#E24329" stroke-width="2"/>
+    <text x="813" y="362" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Paquetes de infra/plataforma</text>
+    <text x="813" y="380" fill="#FAFAFA" font-size="12" text-anchor="middle">los vigila un pipeline programado</text>
+    <line x1="254" y1="138" x2="354" y2="138" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <line x1="254" y1="261" x2="354" y2="261" stroke="#8877CC" stroke-width="2" marker-end="url(#flecha-m)"/>
+    <line x1="580" y1="138" x2="684" y2="138" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <line x1="580" y1="261" x2="684" y2="261" stroke="#8877CC" stroke-width="2" marker-end="url(#flecha-m)"/>
+    <line x1="580" y1="371" x2="684" y2="371" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <text x="815" y="322" fill="#B8A9E8" font-size="12" text-anchor="middle">La clave: en el gestor de contraseñas</text>
+  </g>
+</svg>

@@ -69,6 +69,13 @@ services:
 
         # ── Respaldo (S22) ──
         gitlab_rails['backup_keep_time'] = 604800
+        # La base de metadatos del registry (etiquetas y manifiestos) solo entra en
+        # el respaldo con backup_role y estas dos claves (S22). Vacia: no entra.
+        unless '${REGISTRY_BACKUP_PASSWORD:-}'.empty?
+          gitlab_rails['backup_role'] = true
+          gitlab_rails['backup_registry_password'] = '${REGISTRY_BACKUP_PASSWORD:-}'
+          gitlab_rails['restore_registry_password'] = '${REGISTRY_BACKUP_PASSWORD:-}'
+        end
 
         # ── Web server ──
         # En GitLab 19.2 estas claves se movieron de nginx[...] a
@@ -311,7 +318,7 @@ services:
       - sso
 
   # ============================================
-  # Instancia de ensayo de actualizaciones (S18)
+  # Instancia de ensayo: actualizaciones (S18) y restauraciones (S22)
   # ============================================
   # Un GitLab desechable para ensayar un salto de version sin tocar el del
   # laboratorio. Nace en ENSAYO_VERSION y se sube cambiando esa variable.
@@ -334,10 +341,21 @@ services:
         gitlab_rails['sentry_enabled'] = false
         gitlab_rails['smtp_enable'] = false
         gitlab_rails['gitlab_email_enabled'] = false
+        # Como en gitlab: sin esto, /-/readiness da 404 desde el host.
+        gitlab_rails['monitoring_whitelist'] = ['127.0.0.0/8', '::1/128', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16']
         # Clave antigua a proposito: en 19.2 paso a gitlab_rails['nginx'][...].
         # El informe del ensayo tiene que encontrarla.
         nginx['client_max_body_size'] = '256m'
-        registry['enable'] = false
+        # El ensayo de restauracion de la S22 lo enciende con ENSAYO_REGISTRY=true:
+        # con el registry apagado, la restauracion se salta las imagenes sin avisar.
+        registry_external_url 'http://localhost:5051' if '${ENSAYO_REGISTRY:-false}' == 'true'
+        registry['enable'] = ${ENSAYO_REGISTRY:-false}
+        # La misma clave que en gitlab: la restauracion la necesita para las etiquetas.
+        unless '${REGISTRY_BACKUP_PASSWORD:-}'.empty?
+          gitlab_rails['backup_role'] = true
+          gitlab_rails['backup_registry_password'] = '${REGISTRY_BACKUP_PASSWORD:-}'
+          gitlab_rails['restore_registry_password'] = '${REGISTRY_BACKUP_PASSWORD:-}'
+        end
         gitlab_pages['enable'] = false
         prometheus_monitoring['enable'] = false
         puma['worker_processes'] = 2
@@ -356,7 +374,9 @@ services:
       retries: 10
       start_period: 300s
     networks:
-      - gitlab-network
+      # Red propia (S22): una copia restaurada conserva webhooks, integraciones y
+      # pipelines programados. Aqui no alcanza ni a destino ni a Alertmanager.
+      - ensayo-network
     profiles:
       - ensayo
 
@@ -417,8 +437,8 @@ services:
   # Grafana — paneles (S21)
   # ============================================
   grafana:
-    # Digest del 2026-12-12 (docs/stack-versions.md). Cambiar versión = cambiar tag y digest.
-    image: grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
+    # Digest del 2026-12-23 (docs/stack-versions.md). Cambiar versión = cambiar tag y digest.
+    image: grafana/grafana:13.3.3@sha256:0446304a3080a17bd1a795e37471547791d04ca3a72f40279013202e04a61e64
     container_name: grafana
     restart: unless-stopped
     environment:
@@ -426,7 +446,7 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?define GRAFANA_PASSWORD en .env}
       GF_ANALYTICS_REPORTING_ENABLED: "false"
       GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
-      # Mitiga CVE-2026-88965 mientras 13.3.3 no cumple 7 días (ver stack-versions).
+      # Nadie se registra solo en los paneles del laboratorio.
       GF_USERS_ALLOW_SIGN_UP: "false"
     volumes:
       - grafana-data:/var/lib/grafana
@@ -531,4 +551,7 @@ volumes:
 networks:
   gitlab-network:
     name: bc-gitlab-network
+    driver: bridge
+  ensayo-network:
+    name: bc-gitlab-ensayo-network
     driver: bridge

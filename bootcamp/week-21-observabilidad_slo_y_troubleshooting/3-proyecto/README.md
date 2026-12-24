@@ -14,7 +14,7 @@ Dejar en pie la **capa 21** de tu plataforma: `docs/slo.md` en `infra/plataforma
 
 | Lo que creas esta semana | Se usa a partir de |
 |---|---|
-| `observabilidad/` en `infra/plataforma`: reglas, pruebas, Alertmanager y panel | S22 (el ensayo de desastre se mide con estos paneles y el MTTR sale de las alertas), S26 |
+| `observabilidad/` en `infra/plataforma`: reglas, pruebas, Alertmanager y panel | S22 (la vigilancia del respaldo avisa por la misma vía que estas alertas), S26 |
 | La integración Prometheus y las incidencias automáticas | S22 (la incidencia del ensayo es el esqueleto del postmortem: línea de tiempo, causa y decisión) |
 | `docs/slo.md` con la política de presupuesto | S22, S23 (la actualización a HA se decide mirando el presupuesto), S26 |
 | El escaneo nocturno de los SBOM | S26 (la auditoría final cuenta las alertas abiertas y cuánto tardaron en cerrarse) |
@@ -138,6 +138,6 @@ Al terminar la semana, el relevo de vuelta: `docker compose --profile observabil
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Proyecto Semana 20](../../week-20-cadena_de_suministro_y_politicas_como_codigo/3-proyecto/README.md) | **Proyecto Semana 21** | Proyecto Semana 22 |
+| [Proyecto Semana 20](../../week-20-cadena_de_suministro_y_politicas_como_codigo/3-proyecto/README.md) | **Proyecto Semana 21** | [Proyecto Semana 22](../../week-22-backup_recuperacion_y_respuesta_a_incidentes/3-proyecto/README.md) |
 
 [← Volver a la Semana 21](../README.md)

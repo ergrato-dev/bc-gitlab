@@ -13,7 +13,7 @@ Por eso el laboratorio está partido en **perfiles de Docker Compose**. Cada sem
 | `base` | GitLab CE, GitLab Runner, cache de registry, `destino` (desde S14, 128 MB), `cache-s3` (desde S15, 256 MB) | Todas | ~5 GB | ✅ en `docker-compose.yml` |
 | `observabilidad` | Prometheus, Alertmanager, Grafana, Loki, Alloy | 21 | +1,2 GB medidos | ✅ en `docker-compose.yml` |
 | `sso` | Keycloak 26.8.2 (`localhost:8180`), proveedor OIDC de GitLab | 18, 26 | +0,6 GB | ✅ en `docker-compose.yml` |
-| `ensayo` | Un segundo GitLab CE desechable (`gitlab-ensayo`, `localhost:8889`) en la versión de `ENSAYO_VERSION` | 18 (práctica 04) | ~4 GB, **sustituye** a `base` | ✅ en `docker-compose.yml` |
+| `ensayo` | Un segundo GitLab CE desechable (`gitlab-ensayo`, `localhost:8889`) en la versión de `ENSAYO_VERSION`, con su propia red | 18 (práctica 04), 22 (práctica 03) | ~4 GB, **sustituye** a `base` | ✅ en `docker-compose.yml` |
 | `ha` | Praefect, 3 Gitaly, PostgreSQL primario y réplica, PgBouncer | 23 | +8 GB | ⬜ se añade al escribir la Semana 23 |
 
 ```bash
@@ -48,7 +48,7 @@ El comando completo, con el espejo de Docker Hub, está en la [práctica 01 de l
 
 ## Presupuesto de memoria por semana
 
-Las semanas que aprietan de verdad son cuatro, más el ensayo de la 18. Estas son las cuentas y qué apagar en cada una.
+Las semanas que aprietan de verdad son cuatro, más los ensayos de la 18 y la 22. Estas son las cuentas y qué apagar en cada una.
 
 ### Semana 16 — Runners en Kubernetes (~11-12 GB)
 
@@ -89,6 +89,12 @@ docker compose --profile base --profile sso up -d && k3d cluster start bootcamp
 La retención de Loki está en 24 h y el scrape de Prometheus en 30 s a propósito. Subirlos llena el disco en un fin de semana.
 
 Medido en diciembre de 2026 con GitLab `19.5.9`: los cinco contenedores del perfil suman unos 1,2 GB, casi la mitad Grafana. Las reglas, la configuración de Alertmanager y los paneles no viven en este repo sino en `observabilidad/` de `infra/plataforma`, montada con `OBSERVABILIDAD_DIR` (ver `.env.example`).
+
+### Semana 22 — Backup y recuperación
+
+`base`, con observabilidad y k3d parados cuando toca restaurar. La práctica 03 levanta `ensayo` con `ENSAYO_VERSION` en la versión del respaldo y `ENSAYO_REGISTRY=true`, y como en la 18 **sustituye** a `base`. Medido: 3,4 GB en marcha.
+
+Aquí aprieta el disco, no la memoria: la práctica 04 copia los volúmenes antes de borrarlos. Ten unos 25 GB libres.
 
 ### Semana 23 — Alta disponibilidad (~13-14 GB, sin margen)
 

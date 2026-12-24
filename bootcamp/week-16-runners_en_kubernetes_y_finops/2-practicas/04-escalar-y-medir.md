@@ -156,7 +156,7 @@ helm template k8s-app gitlab/gitlab-runner --version 0.94.4 -n gitlab-runner \
 diff -B ~/bc-s16/aplicado.yaml ~/bc-s16/versionado.yaml && echo "lo versionado es lo que corre"
 ```
 
-`lo versionado es lo que corre`. Reconstruir el runner tras perder el clúster son la práctica 01, los dos `Secret` y este archivo: lo que la Semana 22 ensaya.
+`lo versionado es lo que corre`. Reconstruir el runner tras perder el clúster son la práctica 01, los dos `Secret` y este archivo. La Semana 22 lo anota en su inventario como algo que se recrea, no que se respalda.
 
 ---
 

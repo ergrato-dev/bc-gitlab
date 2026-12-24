@@ -67,7 +67,7 @@ Lo que **no** se apaga son los exportadores: `node_exporter`, `gitlab-exporter`,
 |---|---|---|--:|
 | Prometheus | 3.16.0 | Raspa, guarda 7 días y evalúa las reglas | ~320 MB |
 | Alertmanager | 0.35.0 | Agrupa, silencia y entrega las alertas a GitLab | ~30 MB |
-| Grafana | 13.3.2 | Paneles sobre Prometheus y Loki | ~500 MB |
+| Grafana | 13.3.3 | Paneles sobre Prometheus y Loki | ~500 MB |
 | Loki | 3.7.10 | Guarda los logs 24 h | ~175 MB |
 | Alloy | 1.22.0 | Lee los logs de GitLab y los envía a Loki | ~150 MB |
 

@@ -99,7 +99,7 @@ La **capa 16** de tu plataforma: la ejecución autoescala y sabes lo que cuesta 
 | Saber cuánto cuesta cada pipeline | `docs/finops.md` con coste por minuto y la línea base | Duración de pipeline como SLO, partiendo de esta media (Semana 21) |
 | Cuota de minutos por grupo | La suma de `duration` por API | Compute quota: Premium |
 | Panel con el uso de cada runner | `GET /runners/:id/jobs` y `kubectl top` | Runner fleet dashboard: Ultimate. Sustituto: Grafana (Semana 21) |
-| Reconstruir el runner si se pierde el clúster | Práctica 01, dos `Secret` y `runners/k8s-app.values.yaml` | Ensayo de desastre (Semana 22) |
+| Reconstruir el runner si se pierde el clúster | Práctica 01, dos `Secret` y `runners/k8s-app.values.yaml` | En el inventario de recuperación, como pieza que se recrea (Semana 22) |
 | Desplegar la aplicación en Kubernetes | Solo los jobs corren en el clúster | El agente de Kubernetes y GitOps en el mismo k3d (Semana 25) |
 | Construir imágenes en el clúster | kaniko, sin privilegios | Igual. `dind` se queda en `dind-app` |
 

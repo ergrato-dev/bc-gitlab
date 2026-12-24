@@ -155,7 +155,7 @@ El autograding cubre el **40% de desempeño** y 60 de los 100 puntos del product
 
 ### Comprobaciones con línea base
 
-Dos casos comparan contra un estado anterior, no contra un valor fijo: el recuento de issues antes y después de restaurar el backup (S22) y la duración de pipeline antes y después de mover la ejecución a Kubernetes (S16). Ahí el `checks.json` verifica que **exista** el artefacto de línea base versionado en tu repositorio; que el número mejore lo juzga la rúbrica.
+Dos casos comparan contra un estado anterior, no contra un valor fijo: el recuento de issues antes y después de restaurar el backup (S22) y la duración de pipeline antes y después de mover la ejecución a Kubernetes (S16). En la S16, el `checks.json` verifica que **exista** el artefacto de línea base versionado en tu repositorio; que el número mejore lo juzga la rúbrica. En la S22 la línea base se guarda fuera de GitLab, junto al respaldo, porque la instancia se borra: la comparación la haces en la práctica y el `checks.json` verifica el tiempo anotado en `docs/recuperacion.md`.
 
 ---
 
