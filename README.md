@@ -132,7 +132,7 @@ El índice con enlaces y el estado real de publicación está en [`bootcamp/READ
 
 | Herramienta | Versión | Uso |
 |---|---|---|
-| GitLab CE | **19.2.4-ce.0** | La plataforma. Pinneada por reproducibilidad |
+| GitLab CE | **19.5.9-ce.0** | La plataforma. Pinneada por reproducibilidad |
 | Docker | **27+** | Todo el laboratorio |
 | Docker Compose | **2.32+** | Orquestación por perfiles |
 | GitLab Runner | **19.x** | Ejecución de pipelines. Misma serie que GitLab |
@@ -143,8 +143,8 @@ El índice con enlaces y el estado real de publicación está en [`bootcamp/READ
 | `kubectl` | **1.34-1.36** | Cliente de Kubernetes |
 | Helm | **3.22.1** | GitLab Runner y agente en el clúster |
 | Terraform | **1.9+** | La plataforma como código (S24) |
-| PostgreSQL | **16+** | Backend de GitLab; replicado en S23 |
-| Prometheus · Grafana · Loki | **3.14.0 · 13.1.4 · 3.6.11** | Observabilidad (S21) |
+| PostgreSQL · PgBouncer | **17.12 · 1.26.1** | La base de Praefect, replicada (S23). La de GitLab viene en su imagen |
+| Prometheus · Grafana · Loki | **3.16.0 · 13.3.3 · 3.7.10** | Observabilidad (S21) |
 | Keycloak | **26+** | OIDC para la instancia (S18) |
 | Semgrep · Gitleaks · OSV-Scanner · Trivy | **1.185.0 · 8.30.0 · 2.7.0 · 0.76.2** | Seguridad del pipeline (S19) |
 | Syft · Cosign · Conftest | **1.57.1 · 3.1.4 · 0.71.0** | SBOM, firma y política como código (S20) |
@@ -152,9 +152,9 @@ El índice con enlaces y el estado real de publicación está en [`bootcamp/READ
 
 ### Requisitos de máquina
 
-**16 GB de RAM.** No es una recomendación: las semanas 16, 21, 23 y 25 levantan Kubernetes, un stack de observabilidad o seis contenedores de alta disponibilidad. Con 8 GB se puede llegar hasta la Semana 15.
+**16 GB de RAM.** No es una recomendación: las semanas 16, 21 y 25 levantan Kubernetes o un stack de observabilidad, y desde la 23 se suma la alta disponibilidad. Con 8 GB se puede llegar hasta la Semana 15.
 
-Los perfiles de Docker Compose son **mutuamente excluyentes en memoria**: `base`, `observabilidad` y `ha` no caben a la vez, y el `ensayo` de la Semana 18 sustituye a `base` mientras dura. Kubernetes **no es un perfil**: la Semana 16 levanta un clúster de k3d aparte, que desde entonces ejecuta los jobs de `app`, y antes hay que apagar observabilidad. En las semanas que no caben con él, se apaga y `docker-app` vuelve a servicio. Cada semana declara qué necesita — ver [perfiles-de-laboratorio.md](./docs/perfiles-de-laboratorio.md).
+No todo cabe a la vez: `base`, `observabilidad` y `ha` conviven, el `ensayo` de la Semana 18 sustituye a `base` mientras dura, y desde la Semana 23 `ha` acompaña siempre a `base`. Kubernetes **no es un perfil**: la Semana 16 levanta un clúster de k3d aparte, que desde entonces ejecuta los jobs de `app`, y antes hay que apagar observabilidad. En las semanas que no caben con él, se apaga y `docker-app` vuelve a servicio. Cada semana declara qué necesita — ver [perfiles-de-laboratorio.md](./docs/perfiles-de-laboratorio.md).
 
 ### Lo que GitLab CE no incluye
 

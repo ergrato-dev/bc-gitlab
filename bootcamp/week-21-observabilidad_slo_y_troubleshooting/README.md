@@ -106,7 +106,7 @@ La **capa 21** de tu plataforma: `docs/slo.md` con la política de presupuesto, 
 | Más de una integración HTTP por proyecto | Una sola, para el escaneo | Varias: Premium |
 | Retención larga | 7 días en Prometheus, 24 h en Loki | Almacenamiento remoto (Thanos, Mimir) cuando la plataforma lo justifique |
 | Que el monitor sobreviva a la máquina | Vive en la misma máquina que GitLab | La Semana 22 lo pone a prueba con la recuperación ante desastres |
-| Objetivos de Praefect y PostgreSQL | Solo el exportador de PostgreSQL | En la Semana 23, el perfil `ha` no cabe junto a este: sus métricas se leen con `curl` directo a los exportadores |
+| Objetivos de Praefect y PostgreSQL | Solo el exportador de PostgreSQL | La Semana 23 vigila el cluster con un script; sus métricas se pueden raspar desde aquí (teoría 08 de esa semana) |
 
 ---
 

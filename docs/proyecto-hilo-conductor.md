@@ -91,7 +91,7 @@ Ejemplo (dominio biblioteca): `calcularMulta(diasRetraso)`, `ejemplaresDisponibl
 | 20 | SBOM, firma con Cosign, gate de Conftest | Solo se despliega lo firmado y con inventario |
 | 21 | Prometheus + Grafana + Loki + `docs/slo.md` con 3 SLO + escaneo programado de los SBOM con alerta | La instancia tiene métricas, logs y umbrales declarados |
 | 22 | Backup automatizado, restauración probada, postmortem escrito | El desastre está ensayado y el MTTR medido |
-| 23 | Praefect + 3 Gitaly + PostgreSQL replicado + PgBouncer | La instancia sobrevive a la muerte de un nodo |
+| 23 | Repositorios en Praefect + 3 Gitaly, base de Praefect replicada tras PgBouncer, `docs/alta-disponibilidad.md`, `ha/estado.sh` | La instancia sobrevive a la muerte de un nodo |
 | 24 | `infra/terraform` con estado en GitLab, un módulo propio, gate de Conftest | La plataforma se reconstruye desde código |
 | 25 | Agente de Kubernetes en k3d, GitOps, canario, rollback automático | El clúster se sincroniza solo y despliega por fases |
 | 26 | Auditoría agregada, `v1.0.0` firmada, sitio de documentación, defensa | Plataforma completa, auditada y defendible |

@@ -154,6 +154,6 @@ Lo que el script **no** puede comprobar es que la clave del sobre esté fuera de
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Semana 21 — Observabilidad, SLO y troubleshooting](../week-21-observabilidad_slo_y_troubleshooting/README.md) | **Semana 22** | Semana 23 — Alta disponibilidad con Praefect y PostgreSQL |
+| [Semana 21 — Observabilidad, SLO y troubleshooting](../week-21-observabilidad_slo_y_troubleshooting/README.md) | **Semana 22** | [Semana 23 — Alta disponibilidad con Praefect y PostgreSQL](../week-23-alta_disponibilidad_con_praefect_y_postgresql/README.md) |
 
 [← Volver al inicio del bootcamp](../README.md)

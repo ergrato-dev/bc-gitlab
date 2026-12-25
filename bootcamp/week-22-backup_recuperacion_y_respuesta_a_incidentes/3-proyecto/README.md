@@ -178,6 +178,6 @@ Con todo en verde, retira la red de seguridad (práctica 04, paso 8) y copia la 
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Proyecto Semana 21](../../week-21-observabilidad_slo_y_troubleshooting/3-proyecto/README.md) | **Proyecto Semana 22** | Proyecto Semana 23 |
+| [Proyecto Semana 21](../../week-21-observabilidad_slo_y_troubleshooting/3-proyecto/README.md) | **Proyecto Semana 22** | [Proyecto Semana 23](../../week-23-alta_disponibilidad_con_praefect_y_postgresql/3-proyecto/README.md) |
 
 [← Volver a la Semana 22](../README.md)

@@ -59,7 +59,7 @@ La columna **Estado** dice la verdad sobre el repositorio: ✅ la semana está e
 |:--:|---|:--:|
 | [21](week-21-observabilidad_slo_y_troubleshooting/README.md) | [Observabilidad, SLO y troubleshooting](week-21-observabilidad_slo_y_troubleshooting/README.md) | ✅ |
 | [22](week-22-backup_recuperacion_y_respuesta_a_incidentes/README.md) | [Backup, recuperación y respuesta a incidentes](week-22-backup_recuperacion_y_respuesta_a_incidentes/README.md) | ✅ |
-| 23 | Alta disponibilidad con Praefect y PostgreSQL | ⬜ |
+| [23](week-23-alta_disponibilidad_con_praefect_y_postgresql/README.md) | [Alta disponibilidad con Praefect y PostgreSQL](week-23-alta_disponibilidad_con_praefect_y_postgresql/README.md) | ✅ |
 
 ### Fase 7 — IaC y GitOps (S24-25, 16 h)
 

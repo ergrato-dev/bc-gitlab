@@ -10,8 +10,8 @@ _Última revisión: 23 de agosto de 2026 — auditoría completa de versiones y 
 
 | Componente | Versión | Dónde se fija | Nota |
 |---|---|---|---|
-| **GitLab CE** | `19.2.4-ce.0` | `.env` → `GITLAB_VERSION` | Pinneada. No uses `latest` |
-| **GitLab Runner** | `alpine-v19.2.2` | `.env` → `RUNNER_VERSION` | Misma serie que el servidor |
+| **GitLab CE** | `19.5.9-ce.0` | `.env` → `GITLAB_VERSION` | Pinneada. No uses `latest` |
+| **GitLab Runner** | `alpine-v19.5.4` | `.env` → `RUNNER_VERSION` | Misma serie que el servidor |
 | Docker | 27.5+ | Tu máquina | |
 | Docker Compose | 2.32+ | Tu máquina | El plugin `docker compose`, no `docker-compose` |
 | Git | 2.46+ | Tu máquina | 2.34+ para firma SSH; 2.46 por comodidad |
@@ -22,11 +22,11 @@ _Última revisión: 23 de agosto de 2026 — auditoría completa de versiones y 
 
 No los instalas tú: vienen con Omnibus. Se listan porque el material los menciona.
 
-| Componente | Versión en 19.2.4 |
+| Componente | Versión en 19.5.9 |
 |---|---|
-| PostgreSQL | 16.x |
-| Redis | 7.x |
-| Nginx | 1.26.x |
+| PostgreSQL | 17.12 |
+| Redis | 7.2.16 |
+| Nginx | 1.31.9 |
 | Gitaly | La de la propia versión de GitLab |
 | Puma / Sidekiq | Ídem |
 
@@ -76,7 +76,8 @@ Se instalan cuando la semana lo pide, no antes.
 | **Grafana** | `13.3.3` | 21 | `grafana/grafana:13.3.3` | Paneles. Corrige CVE-2026-88965, por la que la Semana 21 llevaba una excepción con `13.3.2`. Subida el 2026-12-23, con 15 días publicada; `13.3.4` salió el 2026-12-22 |
 | **Loki** | `3.7.10` | 21 | `grafana/loki:3.7.10` | Logs centralizados |
 | **Alloy** | `1.22.0` | 21 | `grafana/alloy:v1.22.0` | Recoge los logs de GitLab para Loki. Sustituye a Promtail, descontinuado |
-| PgBouncer | 1.23+ | 23 | `edoburu/pgbouncer` | Pooling de conexiones |
+| **PostgreSQL** (perfil `ha`) | `17.12` | 23 | `postgres:17.12-alpine3.24` | La base de Praefect y su réplica. **Excepción** a "anterior a la última": es la misma `17.12` que trae GitLab `19.5.9`, y la imagen de `17.11` arrastra 41 CVE altas en Alpine frente a 9. Las que quedan en `gosu` (1 crítica, 29 altas) son de la biblioteca de Go: solo se ejecuta al arrancar, sin red. Imagen publicada el 2026-12-16 |
+| **PgBouncer** | `1.26.1-p1` | 23 | `edoburu/pgbouncer:v1.26.1-p1` | Punto fijo delante de PostgreSQL. La recompilación `p1` baja de 92 CVE altas a 13. Sin puertos en el host y en una red sin salida. Escaneada el 2026-12-24; `1.26.2` salió el 2026-12-17 |
 | **Registry (cache)** | `2.8.3` | Todas | `registry:2.8.3` | Cache de Docker Hub, perfil `base` |
 
 Las versiones **en negrita se fijaron y se auditaron el 23 de agosto de 2026** con las cuatro comprobaciones de más abajo: tag existente en el registro, CVEs consultadas en OSV y contrastadas con el aviso del propio proyecto cuando el feed no distinguía entre versiones. Cuando llegue la tanda de su semana hay que **repetir la auditoría**, no dar por buena la fecha. Las cuatro de la Semana 19 se re-auditaron el 24 de noviembre de 2026 y se fijaron por digest.

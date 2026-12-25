@@ -71,15 +71,14 @@ docker compose exec gitlab bash
 # Detener servicios (mantiene datos)
 docker compose down
 
-# Destruir todo (volumenes incluidos — borra TODOS los datos)
-docker compose --profile base --profile observabilidad down -v
-
 # Levantar con monitoreo (Prometheus + Grafana)
 docker compose --profile observabilidad up -d
 
 # Ver solo los servicios de monitoreo
 docker compose --profile observabilidad ps
 ```
+
+Para destruirlo todo y empezar de cero, sigue [perfiles de laboratorio](perfiles-de-laboratorio.md#empezar-de-cero): borra los volúmenes con tu proyecto entero, y pide un respaldo antes.
 
 ## Verificacion
 

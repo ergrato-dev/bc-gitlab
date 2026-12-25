@@ -52,7 +52,7 @@ Omnibus trae su propio Prometheus, ya configurado, que raspa todos los component
 
 1. **Si GitLab cae, su Prometheus cae con él.** Justo cuando más falta hace la historia de los últimos minutos, desaparece. Un monitor que vive dentro de lo que vigila no puede avisar de su muerte.
 2. **Las reglas y los paneles son tuyos y van en Git.** Los de Omnibus se configuran en `gitlab.rb`; los tuyos viven en `infra/plataforma`, con merge request, pruebas y pipeline, como todo lo demás desde la Semana 07.
-3. **Un solo Prometheus para todo.** GitLab, el runner y Alertmanager: todo raspado desde el mismo sitio. La Semana 23 no lo amplía: el perfil `ha` y este no caben juntos en memoria.
+3. **Un solo Prometheus para todo.** GitLab, el runner y Alertmanager: todo raspado desde el mismo sitio. La Semana 23 no lo amplía: su cluster se vigila con un script, y raspar Praefect queda como opción.
 
 Lo que **no** se apaga son los exportadores: `node_exporter`, `gitlab-exporter`, los de Redis y PostgreSQL, y las métricas que exponen Workhorse, Sidekiq, Gitaly y Rails. El Prometheus de fuera los raspa por la red del compose (teoría 02).
 

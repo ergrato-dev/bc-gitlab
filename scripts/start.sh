@@ -4,6 +4,7 @@
 # Uso:
 #   ./scripts/start.sh                  # perfil base
 #   ./scripts/start.sh observabilidad   # base + Prometheus/Grafana/Loki (S21)
+#   ./scripts/start.sh ha               # base + Praefect, 3 Gitaly y PostgreSQL (desde la S23)
 #
 # Los perfiles y su coste en memoria: docs/perfiles-de-laboratorio.md
 # Nunca toca los volumenes. Para pararlo: ./scripts/stop.sh
@@ -11,6 +12,8 @@ set -euo pipefail
 cd "$(cd "$(dirname "$0")/.." && pwd)"
 
 PERFILES=(--profile base)
+# Desde la S23 los repositorios viven en el cluster: sin ha, no hay codigo.
+if grep -qs '^HA_ENABLED=true' .env; then PERFILES+=(--profile ha); fi
 for p in "$@"; do PERFILES+=(--profile "$p"); done
 
 [ -f .env ] || { echo "Falta .env. Ejecuta: cp .env.example .env"; exit 1; }

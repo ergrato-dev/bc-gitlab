@@ -1,6 +1,6 @@
 # 🧪 Perfiles de Laboratorio
 
-GitLab CE come unos 4 GB por sí solo. Añadir Kubernetes, un stack de observabilidad o seis contenedores de alta disponibilidad no cabe todo junto en 16 GB.
+GitLab CE come unos 4 GB por sí solo. Añadir Kubernetes, un stack de observabilidad y siete contenedores de alta disponibilidad no cabe todo junto en 16 GB.
 
 Por eso el laboratorio está partido en **perfiles de Docker Compose**. Cada semana declara el que necesita. Levantar el que no toca es la causa número uno de que la instancia se arrastre.
 
@@ -14,7 +14,7 @@ Por eso el laboratorio está partido en **perfiles de Docker Compose**. Cada sem
 | `observabilidad` | Prometheus, Alertmanager, Grafana, Loki, Alloy | 21 | +1,2 GB medidos | ✅ en `docker-compose.yml` |
 | `sso` | Keycloak 26.8.2 (`localhost:8180`), proveedor OIDC de GitLab | 18, 26 | +0,6 GB | ✅ en `docker-compose.yml` |
 | `ensayo` | Un segundo GitLab CE desechable (`gitlab-ensayo`, `localhost:8889`) en la versión de `ENSAYO_VERSION`, con su propia red | 18 (práctica 04), 22 (práctica 03) | ~4 GB, **sustituye** a `base` | ✅ en `docker-compose.yml` |
-| `ha` | Praefect, 3 Gitaly, PostgreSQL primario y réplica, PgBouncer | 23 | +8 GB | ⬜ se añade al escribir la Semana 23 |
+| `ha` | Praefect, 3 Gitaly, PostgreSQL primario y réplica, PgBouncer | 23 en adelante | +1 GB medido | ✅ en `docker-compose.yml` |
 
 ```bash
 docker compose --profile base up -d
@@ -22,14 +22,11 @@ docker compose --profile observabilidad up -d     # se suma a base
 docker compose --profile observabilidad down      # apaga solo ese perfil
 ```
 
-> [!NOTE]
-> El perfil `ha` está declarado aquí porque el presupuesto de memoria de todo el
-> bootcamp depende de él, pero **todavía no existe en `docker-compose.yml`**: sus
-> seis servicios se añaden en la tanda de la Semana 23, junto con el material que
-> los explica. Hasta entonces, `docker compose --profile ha up -d` no levanta nada.
-
 > [!IMPORTANT]
-> **`observabilidad` y `ha` nunca se levantan a la vez.** Juntos superan los 16 GB y GitLab empieza a devolver 502 sin decirte por qué.
+> Desde la Semana 23 tus repositorios viven en el almacenamiento `cluster`, así que **`ha` se levanta junto a `base`**: `docker compose --profile base --profile ha up -d`. Sin él, GitLab arranca y ningún proyecto enseña su código.
+
+> [!NOTE]
+> `base` + `observabilidad` + `ha` caben en 16 GB (unos 8 GB medidos). Lo que no cabe es añadirles el clúster k3d con jobs en marcha.
 
 ### Kubernetes no es un perfil
 
@@ -48,7 +45,7 @@ El comando completo, con el espejo de Docker Hub, está en la [práctica 01 de l
 
 ## Presupuesto de memoria por semana
 
-Las semanas que aprietan de verdad son cuatro, más los ensayos de la 18 y la 22. Estas son las cuentas y qué apagar en cada una.
+Las semanas que aprietan de verdad son tres (16, 21 y 25), más los ensayos de la 18 y la 22. Estas son las cuentas y qué apagar en cada una.
 
 ### Semana 16 — Runners en Kubernetes (~11-12 GB)
 
@@ -96,22 +93,15 @@ Medido en diciembre de 2026 con GitLab `19.5.9`: los cinco contenedores del perf
 
 Aquí aprieta el disco, no la memoria: la práctica 04 copia los volúmenes antes de borrarlos. Ten unos 25 GB libres.
 
-### Semana 23 — Alta disponibilidad (~13-14 GB, sin margen)
+### Semana 23 — Alta disponibilidad (~7 GB)
 
-**La semana más ajustada del bootcamp.** `base` + `ha` son seis contenedores nuevos. El clúster k3d **no cabe**: como en la Semana 21, `docker-app` en servicio, `k8s-app` en pausa y `k3d cluster stop bootcamp`.
+`base` + `ha`: siete contenedores más. Este documento reservaba 8 GB para ellos. Medido en diciembre de 2026 con GitLab `19.5.9` suman **menos de 1 GB**: cada Gitaly unos 230 MB, Praefect entre 165 y 200, y los dos PostgreSQL con PgBouncer menos de 100. Los tres Gitaly y Praefect usan la imagen de GitLab con todo lo demás apagado, así que tampoco hay descarga nueva.
 
-Obligatorio antes de empezar:
-
-1. `docker compose --profile observabilidad down` — el stack de la S21 no puede estar levantado.
-2. Apagar registry, Pages y el Prometheus interno de GitLab en la configuración de Omnibus.
-3. Gitaly a 512 MB cada uno y `postgresql['shared_buffers'] = '128MB'`.
-4. Repositorios de laboratorio **por debajo de 50 MB**. Si tu `app/` pesa más, la reconciliación de Praefect tarda de más.
-
-Si tu máquina tiene exactamente 16 GB y algo más abierto (navegador con muchas pestañas, un IDE pesado), cierra antes. Aquí no hay holgura.
+El perfil arranca solo con las claves `HA_*` en `.env`, y GitLab no lo usa hasta `HA_ENABLED=true` ([práctica 01](../bootcamp/week-23-alta_disponibilidad_con_praefect_y_postgresql/2-practicas/01-levantar-el-cluster.md)).
 
 ### Semana 25 — GitOps (~11 GB)
 
-`base` + k3d + el agente + la app desplegada.
+`base` + `ha` + k3d + el agente + la app desplegada.
 
 **Reutiliza el clúster de la Semana 16** en vez de crear uno nuevo, y ten observabilidad apagada.
 
@@ -133,13 +123,16 @@ Si GitLab devuelve 502 o el navegador se queda colgando, casi siempre es memoria
 
 Si la instancia queda inservible y prefieres reconstruirla:
 
+> [!WARNING]
+> `down -v` borra los volúmenes: **se pierde tu proyecto entero**, con su historia de issues, merge requests y pipelines. Ese histórico es el entregable del bootcamp. Haz backup primero (`/opt/lab/lab-backup`, y copia también `gitlab-secrets.json`) o asume que empiezas de nuevo desde la Semana 01.
+
 ```bash
-docker compose --profile base --profile observabilidad down -v
+docker compose --profile base --profile observabilidad --profile ha down -v
+sed -i -e 's/^HA_ENABLED=.*/HA_ENABLED=false/' -e '/^HA_SHELL_SECRET=/d' .env
 docker compose --profile base up -d
 ```
 
-> [!WARNING]
-> `down -v` borra los volúmenes: **se pierde tu proyecto entero**, con su historia de issues, merge requests y pipelines. Ese histórico es el entregable del bootcamp. Haz backup primero (`/opt/lab/lab-backup`, y copia también `gitlab-secrets.json`) o asume que empiezas de nuevo desde la Semana 01.
+Si ya habías hecho la Semana 23, repite después su práctica 01: el secreto de los hooks es nuevo.
 
 ---
 

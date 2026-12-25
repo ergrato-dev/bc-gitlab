@@ -14,10 +14,9 @@
 # PERFILES — ver docs/perfiles-de-laboratorio.md
 #   base            GitLab + runner + cache de registry.        Todas las semanas
 #   observabilidad  Prometheus, Alertmanager, Grafana, Loki, Alloy. S21
-#   ha              Praefect + Gitaly + PostgreSQL replicado.   S23 (se añade en esa semana)
+#   ha              Praefect + Gitaly + PostgreSQL replicado.   S23 en adelante, junto a base
 #
-# base y observabilidad conviven en 16 GB. base y ha, justo.
-# NUNCA levantes observabilidad y ha a la vez.
+# base, observabilidad y ha conviven en 16 GB. Con k3d en marcha, no.
 #
 # Kubernetes (S16, S25) no es un perfil: k3d crea su propio clúster fuera de
 # Compose. Apaga observabilidad antes de levantarlo.
@@ -120,6 +119,28 @@ services:
         gitlab_workhorse['prometheus_listen_addr'] = '0.0.0.0:9229'
         sidekiq['listen_address'] = '0.0.0.0'
         gitaly['configuration'] = { prometheus_listen_addr: '0.0.0.0:9236' }
+
+        # ── Gitaly Cluster como segundo almacenamiento (S23) ──
+        # Apagado hasta HA_ENABLED=true en .env. default sigue siendo el Gitaly de
+        # este contenedor, pero escuchando por TCP: con un socket, los nodos del
+        # cluster no podrían leer de él y ningún repositorio podría moverse.
+        if '${HA_ENABLED:-false}' == 'true'
+          # Con el token vacio, Gitaly no pide ninguno, y los jobs de CI comparten red.
+          raise 'Falta HA_GITALY_TOKEN en .env (S23)' if '${HA_GITALY_TOKEN:-}'.empty?
+          raise 'Falta HA_PRAEFECT_EXTERNAL_TOKEN en .env (S23)' if '${HA_PRAEFECT_EXTERNAL_TOKEN:-}'.empty?
+          gitaly['configuration'] = {
+            prometheus_listen_addr: '0.0.0.0:9236',
+            listen_addr: '0.0.0.0:8075',
+            auth: { token: '${HA_GITALY_TOKEN:-}' },
+            # Omnibus lo deduce mientras default usa un socket; por TCP hay que
+            # escribirlo, o Gitaly no arranca ("invalid config: not set").
+            storage: [{ name: 'default', path: '/var/opt/gitlab/git-data/repositories' }]
+          }
+          gitlab_rails['repositories_storages'] = {
+            'default' => { 'gitaly_address' => 'tcp://gitlab:8075', 'gitaly_token' => '${HA_GITALY_TOKEN:-}' },
+            'cluster' => { 'gitaly_address' => 'tcp://praefect:2305', 'gitaly_token' => '${HA_PRAEFECT_EXTERNAL_TOKEN:-}' }
+          }
+        end
 
         # ── Login con Keycloak por OIDC (S18) ──
         # Apagado hasta OIDC_ENABLED=true en .env. El navegador va a
@@ -357,6 +378,22 @@ services:
           gitlab_rails['restore_registry_password'] = '${REGISTRY_BACKUP_PASSWORD:-}'
         end
         gitlab_pages['enable'] = false
+        # Con la S23, los repositorios del respaldo dicen vivir en el almacenamiento
+        # cluster. ENSAYO_CLUSTER=true crea uno con ese nombre, en este mismo Gitaly.
+        if '${ENSAYO_CLUSTER:-false}' == 'true'
+          # El token viaja en gitlab-secrets.json: sin repetirlo aqui, Gitaly lo
+          # exige y GitLab no lo manda ("authentication required").
+          gitaly['configuration'] = {
+            auth: { token: '${HA_GITALY_TOKEN:-}' },
+            storage: [
+              { name: 'default', path: '/var/opt/gitlab/git-data/repositories' },
+              { name: 'cluster', path: '/var/opt/gitlab/git-data/cluster' }
+            ]
+          }
+          gitlab_rails['repositories_storages'] = ['default', 'cluster'].to_h { |s|
+            [s, { 'gitaly_address' => 'unix:/var/opt/gitlab/gitaly/gitaly.socket', 'gitaly_token' => '${HA_GITALY_TOKEN:-}' }]
+          }
+        end
         prometheus_monitoring['enable'] = false
         puma['worker_processes'] = 2
         sidekiq['concurrency'] = 10
@@ -504,6 +541,198 @@ services:
     profiles:
       - observabilidad
 
+  # ============================================
+  # Alta disponibilidad (S23, perfil: ha)
+  # ============================================
+  # Praefect reparte cada repositorio en tres Gitaly y guarda en PostgreSQL qué
+  # copia está al día. GitLab ve un solo almacenamiento más: cluster.
+  # Se suma a base (menos de 1 GB medido). Las claves salen de .env
+  # (S23, práctica 01) y sin HA_ENABLED=true GitLab no usa nada de esto.
+  # Ningún puerto se publica en el host.
+  pg-1: &postgres-ha
+    image: postgres:17.12-alpine3.24@sha256:b1a82bbd00d3a590fa07ae000cf6043af30b41589fe4d1bfc758239d5ea610d7
+    container_name: pg-1
+    hostname: pg-1
+    restart: unless-stopped
+    entrypoint: ["/ha/nodo.sh"]
+    environment: &postgres-ha-env
+      NODO: pg-1
+      PRIMARIO: ${PG1_PRIMARIO:-}
+      POSTGRES_PASSWORD: ${HA_PG_PASSWORD:-}
+      PRAEFECT_SQL_PASSWORD: ${HA_PRAEFECT_SQL_PASSWORD:-}
+      REPLICA_PASSWORD: ${HA_PG_REPLICA_PASSWORD:-}
+    volumes:
+      - pg-1-data:/var/lib/postgresql/data
+      - ./ha/postgres/nodo.sh:/ha/nodo.sh:ro
+      - ./ha/postgres/01-praefect.sh:/docker-entrypoint-initdb.d/01-praefect.sh:ro
+    mem_limit: 256m
+    healthcheck:
+      test: pg_isready -q -U postgres
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+    networks:
+      - ha-network
+    profiles:
+      - ha
+
+  pg-2:
+    <<: *postgres-ha
+    container_name: pg-2
+    hostname: pg-2
+    environment:
+      <<: *postgres-ha-env
+      NODO: pg-2
+      PRIMARIO: ${PG2_PRIMARIO-pg-1}
+    volumes:
+      - pg-2-data:/var/lib/postgresql/data
+      - ./ha/postgres/nodo.sh:/ha/nodo.sh:ro
+      - ./ha/postgres/01-praefect.sh:/docker-entrypoint-initdb.d/01-praefect.sh:ro
+
+  pgbouncer:
+    image: edoburu/pgbouncer:v1.26.1-p1@sha256:9a5a4be613e56b8f6aebe3af91bab83b730108832fa902b82e4c3ff534842680
+    container_name: pgbouncer
+    hostname: pgbouncer
+    restart: unless-stopped
+    entrypoint: ["/ha/arranque.sh"]
+    environment:
+      # El nodo que acepta escrituras. Lo cambia una persona, tras promover.
+      PRIMARIO: ${PG_PRIMARIO:-pg-1}
+      PRAEFECT_SQL_PASSWORD: ${HA_PRAEFECT_SQL_PASSWORD:-}
+    volumes:
+      - ./ha/pgbouncer/arranque.sh:/ha/arranque.sh:ro
+    mem_limit: 64m
+    networks:
+      - ha-network
+    profiles:
+      - ha
+
+  gitaly-1: &gitaly-ha
+    image: gitlab/gitlab-ce:${GITLAB_VERSION:-19.5.9-ce.0}
+    container_name: gitaly-1
+    hostname: gitaly-1
+    restart: unless-stopped
+    environment:
+      GITLAB_OMNIBUS_CONFIG: &gitaly-ha-config |
+        # La misma imagen que GitLab con todo apagado menos Gitaly. El nombre del
+        # almacenamiento es el del contenedor: gitaly-1, gitaly-2, gitaly-3.
+        raise 'Falta HA_PRAEFECT_INTERNAL_TOKEN en .env (S23)' if '${HA_PRAEFECT_INTERNAL_TOKEN:-}'.empty?
+        raise 'Falta HA_SHELL_SECRET en .env (S23)' if '${HA_SHELL_SECRET:-}'.empty?
+        postgresql['enable'] = false
+        redis['enable'] = false
+        nginx['enable'] = false
+        puma['enable'] = false
+        sidekiq['enable'] = false
+        gitlab_workhorse['enable'] = false
+        gitlab_kas['enable'] = false
+        prometheus_monitoring['enable'] = false
+        gitlab_rails['auto_migrate'] = false
+        gitaly['enable'] = true
+        # Los hooks de cada push preguntan a GitLab si se admite.
+        gitlab_rails['internal_api_url'] = 'http://gitlab:8888'
+        gitaly['gitlab_secret'] = '${HA_SHELL_SECRET:-}'
+        gitaly['configuration'] = {
+          listen_addr: '0.0.0.0:8075',
+          prometheus_listen_addr: '0.0.0.0:9236',
+          auth: { token: '${HA_PRAEFECT_INTERNAL_TOKEN:-}' },
+          storage: [{ name: ENV['HOSTNAME'], path: '/var/opt/gitlab/git-data/repositories' }]
+        }
+    volumes:
+      - gitaly-1-config:/etc/gitlab
+      - gitaly-1-data:/var/opt/gitlab
+    mem_limit: 768m
+    healthcheck:
+      test: bash -c '</dev/tcp/127.0.0.1/8075'
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 180s
+    networks:
+      - gitlab-network
+    profiles:
+      - ha
+
+  gitaly-2:
+    <<: *gitaly-ha
+    container_name: gitaly-2
+    hostname: gitaly-2
+    volumes:
+      - gitaly-2-config:/etc/gitlab
+      - gitaly-2-data:/var/opt/gitlab
+
+  gitaly-3:
+    <<: *gitaly-ha
+    container_name: gitaly-3
+    hostname: gitaly-3
+    volumes:
+      - gitaly-3-config:/etc/gitlab
+      - gitaly-3-data:/var/opt/gitlab
+
+  praefect:
+    image: gitlab/gitlab-ce:${GITLAB_VERSION:-19.5.9-ce.0}
+    container_name: praefect
+    hostname: praefect
+    restart: unless-stopped
+    depends_on:
+      pg-1:
+        condition: service_started
+      pgbouncer:
+        condition: service_started
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        postgresql['enable'] = false
+        redis['enable'] = false
+        nginx['enable'] = false
+        puma['enable'] = false
+        sidekiq['enable'] = false
+        gitlab_workhorse['enable'] = false
+        gitlab_kas['enable'] = false
+        gitaly['enable'] = false
+        prometheus_monitoring['enable'] = false
+        gitlab_rails['auto_migrate'] = false
+        raise 'Falta HA_PRAEFECT_EXTERNAL_TOKEN en .env (S23)' if '${HA_PRAEFECT_EXTERNAL_TOKEN:-}'.empty?
+        raise 'Falta HA_PRAEFECT_INTERNAL_TOKEN en .env (S23)' if '${HA_PRAEFECT_INTERNAL_TOKEN:-}'.empty?
+        praefect['enable'] = true
+        # Las migraciones de su base corren al reconfigurar: un solo Praefect.
+        praefect['auto_migrate'] = true
+        praefect['configuration'] = {
+          listen_addr: '0.0.0.0:2305',
+          prometheus_listen_addr: '0.0.0.0:9652',
+          auth: { token: '${HA_PRAEFECT_EXTERNAL_TOKEN:-}' },
+          # Por defecto 5m; en el laboratorio no quieres esperar tanto.
+          reconciliation: { scheduling_interval: '30s' },
+          database: {
+            host: 'pgbouncer', port: 6432, sslmode: 'disable',
+            user: 'praefect', password: '${HA_PRAEFECT_SQL_PASSWORD:-}',
+            dbname: 'praefect_production',
+            # LISTEN/NOTIFY no funciona en modo transaction: segunda entrada.
+            session_pooled: { host: 'pgbouncer', port: 6432, dbname: 'praefect_production_direct' }
+          },
+          virtual_storage: [{
+            name: 'cluster',
+            default_replication_factor: 3,
+            node: ['gitaly-1', 'gitaly-2', 'gitaly-3'].map { |n|
+              { storage: n, address: "tcp://#{n}:8075", token: '${HA_PRAEFECT_INTERNAL_TOKEN:-}' }
+            }
+          }]
+        }
+    volumes:
+      - praefect-config:/etc/gitlab
+      - praefect-data:/var/opt/gitlab
+    mem_limit: 512m
+    healthcheck:
+      test: bash -c '</dev/tcp/127.0.0.1/2305'
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 180s
+    networks:
+      - gitlab-network
+      - ha-network
+    profiles:
+      - ha
+
 # ============================================
 # Volúmenes persistentes
 # ============================================
@@ -544,6 +773,26 @@ volumes:
     name: bc-gitlab-ensayo-logs
   ensayo-data:
     name: bc-gitlab-ensayo-data
+  pg-1-data:
+    name: bc-gitlab-ha-pg-1-data
+  pg-2-data:
+    name: bc-gitlab-ha-pg-2-data
+  gitaly-1-config:
+    name: bc-gitlab-ha-gitaly-1-config
+  gitaly-1-data:
+    name: bc-gitlab-ha-gitaly-1-data
+  gitaly-2-config:
+    name: bc-gitlab-ha-gitaly-2-config
+  gitaly-2-data:
+    name: bc-gitlab-ha-gitaly-2-data
+  gitaly-3-config:
+    name: bc-gitlab-ha-gitaly-3-config
+  gitaly-3-data:
+    name: bc-gitlab-ha-gitaly-3-data
+  praefect-config:
+    name: bc-gitlab-ha-praefect-config
+  praefect-data:
+    name: bc-gitlab-ha-praefect-data
 
 # ============================================
 # Red interna
@@ -555,3 +804,8 @@ networks:
   ensayo-network:
     name: bc-gitlab-ensayo-network
     driver: bridge
+  # Solo PostgreSQL, PgBouncer y Praefect: sin salida a internet.
+  ha-network:
+    name: bc-gitlab-ha-network
+    driver: bridge
+    internal: true

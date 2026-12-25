@@ -8,6 +8,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 ## A
 
+**`accept-dataloss`** — Free. Orden de Praefect que declara buena una copia atrasada y la replica encima de las demás. Es firmar una pérdida: antes se intenta recuperar el nodo que tiene la copia al día (S23).
+
 **Agente de Kubernetes** (*GitLab Agent for Kubernetes*, `agentk`) — Free. Proceso que corre dentro de tu clúster y mantiene una conexión saliente con GitLab. Permite GitOps sin exponer el API server del clúster a internet. Sustituye al método legado de "clúster por certificado".
 
 **Alerta** (*alert management*) — Free. Registro en `Monitor → Alerts` de un proyecto, creado por una integración de alertas; pasa por `TRIGGERED`, `ACKNOWLEDGED` y `RESOLVED` y puede abrir una incidencia. Semana 21.
@@ -15,6 +17,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Alertmanager** — Agrupa, silencia y entrega las alertas de Prometheus. En el bootcamp, a la integración Prometheus de `infra/plataforma`, con el token en un archivo fuera de Git. Semana 21.
 
 **Alloy** — Agente de Grafana que sustituye a Promtail (*deprecated*): lee los logs de GitLab y los envía a Loki. Semana 21.
+
+**Almacenamiento virtual** (*virtual storage*) — Free. El que ofrece Praefect: un nombre para GitLab, varios discos por debajo (S23).
 
 **Alta disponibilidad** (*high availability*) — Arquitectura en la que la caída de un componente no tira el servicio. En GitLab implica al menos Gitaly replicado, PostgreSQL con réplica y un pooler de conexiones.
 
@@ -53,6 +57,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **CODEOWNERS** — Archivo que asigna dueños a rutas del repositorio; gana la última regla que coincide. En **Premium** GitLab lo muestra y puede exigir la aprobación del dueño; en CE no lo lee en absoluto. Aquí lo lee el script de auditoría `gobernanza` (S07), que en la S09 pasa a ser un job.
 
 **Conftest** — Ejecuta políticas en Rego contra archivos estructurados. En el componente `seguridad` contra el `Dockerfile`, y en `infra/entornos` contra la atestación del paquete (S20).
+
+**Conmutación** (*failover*) — El paso del trabajo de un nodo caído a otro. Automática en Gitaly Cluster; manual en el PostgreSQL de la S23.
 
 **Conventional Commits** — Convención de mensaje `tipo(ambito): resumen`. No es de GitLab, pero es lo que permite decidir la versión sin discutirla. El CHANGELOG lo genera GitLab a partir de otro trailer, `Changelog:` (S08).
 
@@ -99,6 +105,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Ejecutor Kubernetes** (*Kubernetes executor*) — Free. Ejecutor de GitLab Runner que crea un pod por job en un clúster y lo borra al terminar. En este bootcamp, el runner `k8s-app` en un clúster k3d, instalado con el chart oficial de Helm (Semana 16).
 
 ## F
+
+**Factor de replicación** (*replication factor*) — Free. Cuántas copias guarda Gitaly Cluster de cada repositorio.
 
 **Feature flag** — Free. Interruptor que activa o desactiva una funcionalidad en tiempo de ejecución sin desplegar. GitLab CE incluye el servicio completo, basado en Unleash.
 
@@ -168,6 +176,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Merge train** — **Premium**. Cola que prueba cada MR contra el resultado de fusionar los anteriores. En CE se mitiga exigiendo rebase antes de fusionar.
 
+**Movimiento de almacenamiento** (*repository storage move*) — Free. Operación de la API que cambia un repositorio de almacenamiento. Mientras dura, está en solo lectura (S23).
+
 **MTTR** (*mean time to recovery*) — Media del tiempo real de recuperación. Se mide; el RTO se decide (S22).
 
 ## O
@@ -181,6 +191,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Presupuesto de error** (*error budget*) — Lo que un SLO deja fallar en su ventana: `1 − objetivo`. Semana 21.
 
 **Puerta del despliegue** — Los jobs `verificar-firma` y `politica` de `infra/entornos`, delante de `desplegar`: solo se despliega lo firmado por `main`, del commit que se pide y con un SBOM que cumple la política (S20).
+
+**Punto único de fallo** (*single point of failure*, SPOF) — Componente cuya caída para el servicio sin que otro lo sustituya.
 
 **Push rule** — **Premium**. Regla de servidor que rechaza los pushes que incumplen una política: commits sin firmar, mensajes que no encajan con una expresión regular, archivos demasiado grandes, secretos. En CE se sustituye con un server hook `pre-receive`, que actúa en el mismo punto del recorrido.
 
@@ -212,6 +224,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Realm** — URL a la que el registry manda a pedir el token, en la cabecera del `401`. Sale de `external_url` y tiene que alcanzarla el cliente: dentro de un job del laboratorio, no lo hace (S13).
 
+**Reconciliación de Praefect** (*reconciliation*) — Free. Proceso que pone al día las copias atrasadas de un Gitaly Cluster.
+
 **Registry** (*Container Registry*) — Free. Registro de imágenes Docker integrado en cada proyecto, con políticas de limpieza por etiqueta y antigüedad.
 
 **Regla de grabación** (*recording rule*) — Expresión que Prometheus evalúa periódicamente y guarda como serie nueva; se prueba con `promtool test rules`. Semana 21.
@@ -219,6 +233,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Rekor** — Registro de transparencia público de Sigstore. Sin él, una firma no prueba cuándo se hizo: la rotación de clave lo compensa (S20).
 
 **Release** — Free. Página de GitLab asociada a un tag, con notas, hitos, enlaces a assets y evidencia. Borrarla no borra el tag; publicarla exige poder crear el tag.
+
+**Réplica síncrona** — La que el primario de PostgreSQL espera antes de confirmar. No pierde datos confirmados, y bloquea las escrituras si desaparece (S23).
 
 **Reutilización** (*replay*) — Subir un artefacto firmado y bueno en lugar de otro: el paquete de ayer como el de hoy. Lo para la regla que compara el commit del SBOM con el que se despliega (S20).
 
@@ -258,7 +274,11 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **SLO** (*service level objective*) — Objetivo numérico de calidad de servicio sobre un indicador medible. Sin número y sin ventana temporal no es un SLO, es una intención.
 
+**Slot de replicación** (*replication slot*) — Marca que impide al primario de PostgreSQL borrar el WAL que una réplica no ha leído.
+
 **SLSA** (*Supply-chain Levels for Software Artifacts*) — Niveles de integridad del build. La plataforma del bootcamp llega al 2: procedencia firmada por una plataforma alojada (S20).
+
+**Split-brain** — Dos nodos que se creen primarios a la vez. Se evita aislando el viejo antes de promover el nuevo.
 
 **Squash** — Free. Aplastar los commits de una rama en uno al fusionar. Lo crea el servidor, sin la firma del autor; su mensaje sale de `squash_commit_template` (S06).
 

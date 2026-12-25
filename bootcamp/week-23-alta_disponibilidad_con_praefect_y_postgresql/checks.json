@@ -1,0 +1,109 @@
+{
+  "semana": "23",
+  "titulo": "Alta disponibilidad con Praefect y PostgreSQL",
+  "checks": [
+    {
+      "id": "cluster-registrado",
+      "descripcion": "La instancia crea los repositorios nuevos en el almacenamiento cluster",
+      "api": "application/settings",
+      "token": "admin",
+      "jq": ".repository_storages_weighted | (.cluster // 0) > 0 and (.default // 0) == 0",
+      "pista": "2-practicas/02-mover-los-repositorios.md, paso 2"
+    },
+    {
+      "id": "app-en-el-cluster",
+      "descripcion": "El repositorio de app vive en el cluster",
+      "api": "projects/{proyecto}",
+      "token": "admin",
+      "jq": ".repository_storage == \"cluster\"",
+      "pista": "2-practicas/02-mover-los-repositorios.md, paso 3"
+    },
+    {
+      "id": "plataforma-en-el-cluster",
+      "descripcion": "El repositorio de infra/plataforma vive en el cluster",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma",
+      "token": "admin",
+      "jq": ".repository_storage == \"cluster\"",
+      "pista": "2-practicas/02-mover-los-repositorios.md, paso 5"
+    },
+    {
+      "id": "nada-en-default",
+      "descripcion": "No queda ningun proyecto en el almacenamiento default",
+      "api": "projects?repository_storage=default&per_page=1",
+      "token": "admin",
+      "jq": "length == 0",
+      "pista": "2-practicas/02-mover-los-repositorios.md, paso 5"
+    },
+    {
+      "id": "movimiento-terminado",
+      "descripcion": "El movimiento de app al cluster termino bien",
+      "api": "projects/{proyecto}/repository_storage_moves",
+      "token": "admin",
+      "jq": "any(.[]; .state == \"finished\" and .destination_storage_name == \"cluster\")",
+      "pista": "2-practicas/02-mover-los-repositorios.md, paso 3"
+    },
+    {
+      "id": "sin-commits-perdidos",
+      "descripcion": "La rama ensayo-ha conserva todos los commits escritos durante la caida",
+      "api": "projects/{proyecto}/repository/commits?ref_name=ensayo-ha&per_page=100",
+      "jq": "[.[].title | select(test(\"^chore: ensayo-ha [0-9]+$\")) | ltrimstr(\"chore: ensayo-ha \") | tonumber] | unique | length >= 40 and length == (max - min + 1)",
+      "pista": "2-practicas/03-matar-un-nodo.md, pasos 2 y 4"
+    },
+    {
+      "id": "incidencia-del-nodo",
+      "descripcion": "La incidencia de la caida del nodo esta cerrada",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/issues?issue_type=incident&labels=alta-disponibilidad&state=closed",
+      "jq": "length >= 1",
+      "pista": "2-practicas/03-matar-un-nodo.md, paso 7"
+    },
+    {
+      "id": "arquitectura-escrita",
+      "descripcion": "docs/alta-disponibilidad.md describe la arquitectura y los puntos unicos de fallo",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/docs%2Falta-disponibilidad.md?ref=main",
+      "jq": ".content | @base64d | test(\"(?m)^## Arquitectura\") and test(\"(?m)^## Puntos únicos de fallo\")",
+      "pista": "3-proyecto/README.md, paso 1"
+    },
+    {
+      "id": "procedimientos-escritos",
+      "descripcion": "docs/alta-disponibilidad.md tiene los procedimientos de los dos fallos",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/docs%2Falta-disponibilidad.md?ref=main",
+      "jq": ".content | @base64d | test(\"(?m)^## Procedimientos\") and test(\"dataloss\") and test(\"pg_promote\")",
+      "pista": "3-proyecto/README.md, paso 1"
+    },
+    {
+      "id": "ensayos-con-tiempos",
+      "descripcion": "docs/alta-disponibilidad.md registra dos ensayos con sus segundos",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/docs%2Falta-disponibilidad.md?ref=main",
+      "jq": ".content | @base64d | test(\"(?m)^## Ensayos\") and ([scan(\"(?m)^\\\\| *20[0-9]{2}-[0-9]{2}-[0-9]{2} *\\\\|.*[0-9]+ s\")] | length >= 2)",
+      "pista": "3-proyecto/README.md, paso 1"
+    },
+    {
+      "id": "decision-escrita",
+      "descripcion": "docs/alta-disponibilidad.md decide si la plataforma necesita alta disponibilidad",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/docs%2Falta-disponibilidad.md?ref=main",
+      "jq": ".content | @base64d | test(\"(?m)^## Decisión\")",
+      "pista": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "id": "recuperacion-al-dia",
+      "descripcion": "docs/recuperacion.md explica como restaurar con el cluster",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/docs%2Frecuperacion.md?ref=main",
+      "jq": ".content | @base64d | test(\"(?m)^## Con el cluster\")",
+      "pista": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "id": "estado-versionado",
+      "descripcion": "infra/plataforma versiona el script que comprueba el cluster",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/repository/files/ha%2Festado.sh?ref=main",
+      "jq": ".content | @base64d | test(\"dataloss\") and test(\"pg_stat_replication\")",
+      "pista": "2-practicas/04-la-base-que-decide.md, paso 7"
+    },
+    {
+      "id": "main-de-plataforma-verde",
+      "descripcion": "El ultimo pipeline de main en infra/plataforma esta en verde",
+      "api": "projects/{grupo}%2Finfra%2Fplataforma/pipelines?ref=main&source=push&per_page=1",
+      "jq": ".[0].status == \"success\"",
+      "pista": "3-proyecto/README.md, paso 4"
+    }
+  ]
+}

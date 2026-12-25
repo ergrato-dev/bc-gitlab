@@ -427,4 +427,20 @@ _Se añaden a medida que se publica cada semana._
 
 ---
 
+## Semana 23 — Alta disponibilidad con Praefect y PostgreSQL
+
+| Truco | Cómo |
+|---|---|
+| Un alias para no escribir la ruta de Praefect cada vez | `pf() { docker exec -u git praefect /opt/gitlab/embedded/bin/praefect -config /var/opt/gitlab/praefect/config.toml "$@"; }` |
+| Todo lo que puede estar mal en el cluster, de una vez | `pf check`: migraciones, nodos, base de datos y repositorios no disponibles |
+| Qué nodos van atrasados y por cuántos cambios | `pf dataloss -partially-unavailable` |
+| Comparar las tres copias de un proyecto por su contenido | `gitlab-rake "gitlab:praefect:replicas[<id>]"` |
+| Proyectos que siguen en un almacenamiento | `GET /projects?repository_storage=default` (administrador) |
+| La ruta `@hashed` de un proyecto sin calcular el SHA-256 | `select disk_path from project_repositories where project_id = <id>` en `gitlab-psql` |
+| Que un contenedor muerto no resucite solo | `docker kill`: Docker lo trata como parada manual y `restart: unless-stopped` no actúa |
+| Hacia qué PostgreSQL apunta PgBouncer ahora mismo | `show databases` en su consola, la base `pgbouncer` |
+| `invalid config: not set` en Gitaly al pasarlo a TCP | Omnibus deja de deducir `storage`: hay que escribirlo en `gitaly['configuration']` |
+
+---
+
 [← Volver a docs](README.md)
