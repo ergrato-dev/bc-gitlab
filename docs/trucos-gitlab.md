@@ -443,4 +443,20 @@ _Se añaden a medida que se publica cada semana._
 
 ---
 
+## Semana 24 — Terraform y estado remoto en GitLab
+
+| Truco | Cómo |
+|---|---|
+| Ver solo qué va a cambiar | `terraform plan \| grep -E '^  # \|^Plan'` |
+| Saber en un script si hay deriva | `terraform plan -detailed-exitcode`: 0 igual, 2 distinto, 1 error |
+| Adoptar varios recursos con un bloque | `import { for_each = toset([...]) }` |
+| Cambiar un nombre sin recrear | Un bloque `moved { from = … to = … }` |
+| Que un campo lo lleve otra persona | `lifecycle { ignore_changes = [...] }` |
+| Guardar un token sin salto de línea final | `jq -rj .token`: con salto, GitLab rechaza la variable enmascarada |
+| Una versión anterior del estado | `GET /projects/:id/terraform/state/:nombre/versions/:serie` |
+| Plan guardado que ya no vale | `Saved plan is stale`: pipeline nuevo, no reintentar el job |
+| Fecha lejana en una prueba de Rego | 2099 como mucho: `time.parse_ns` se desborda en 2262 |
+
+---
+
 [← Volver a docs](README.md)

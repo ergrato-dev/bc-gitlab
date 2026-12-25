@@ -40,7 +40,8 @@ plataforma-<tu-dominio>/          ← grupo raíz
 ├── infra/                        ← subgrupo (S03)
 │   ├── entornos/                 ← qué versión hay en cada entorno. Nace en la S11
 │   ├── plataforma/               ← política, OIDC y actualizaciones de la instancia. Nace en la S18
-│   └── terraform/                ← Terraform y estado remoto. Nace en la S24
+│   ├── terraform/                ← Terraform y estado remoto. Nace en la S24
+│   └── gitops/                   ← lo que corre en el cluster. Lo crea Terraform en la S24, se llena en la S25
 └── ci/
     ├── componentes/              ← componentes CI/CD publicados. Nace en la S12
     └── automatizacion/           ← scripts de API, webhooks, ChatOps. Nace en la S17
@@ -92,7 +93,7 @@ Ejemplo (dominio biblioteca): `calcularMulta(diasRetraso)`, `ejemplaresDisponibl
 | 21 | Prometheus + Grafana + Loki + `docs/slo.md` con 3 SLO + escaneo programado de los SBOM con alerta | La instancia tiene métricas, logs y umbrales declarados |
 | 22 | Backup automatizado, restauración probada, postmortem escrito | El desastre está ensayado y el MTTR medido |
 | 23 | Repositorios en Praefect + 3 Gitaly, base de Praefect replicada tras PgBouncer, `docs/alta-disponibilidad.md`, `ha/estado.sh` | La instancia sobrevive a la muerte de un nodo |
-| 24 | `infra/terraform` con estado en GitLab, un módulo propio, gate de Conftest | La plataforma se reconstruye desde código |
+| 24 | `infra/terraform` con estado en GitLab, un módulo propio, gate de Conftest y búsqueda nocturna de deriva; `infra/gitops` creado por Terraform | Los proyectos de `infra` y los ajustes de la instancia se gobiernan desde código |
 | 25 | Agente de Kubernetes en k3d, GitOps, canario, rollback automático | El clúster se sincroniza solo y despliega por fases |
 | 26 | Auditoría agregada, `v1.0.0` firmada, sitio de documentación, defensa | Plataforma completa, auditada y defendible |
 
@@ -148,7 +149,7 @@ Al terminar la Semana 26 tu plataforma tiene:
 - Cuatro escáneres de seguridad bloqueando la fusión y un gate de política como código
 - Métricas, logs y tres SLO con error budget declarado
 - Un backup automatizado, una restauración cronometrada y un postmortem escrito
-- Toda la plataforma declarada en Terraform, con el estado dentro de GitLab
+- Los proyectos de `infra` y los ajustes de la instancia declarados en Terraform, con el estado dentro de GitLab
 - Un clúster que se sincroniza solo desde Git y despliega por fases con reversión automática
 
 Eso no es un ejercicio. Es una plataforma.

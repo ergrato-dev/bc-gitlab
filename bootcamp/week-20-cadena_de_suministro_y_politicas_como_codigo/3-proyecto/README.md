@@ -14,10 +14,10 @@ Dejar en pie la **capa 20** de tu plataforma: `seguridad` `1.4.0` firmando en `m
 
 | Lo que creas esta semana | Se usa a partir de |
 |---|---|
-| Los jobs `politicas`, `sbom` y `firmar` de `seguridad` | S21 (el escaneo nocturno lee los SBOM guardados con `trivy sbom`, sin reconstruir imágenes), S24 (Terraform crea cada proyecto nuevo con su clave y sus variables protegidas), S26 (la `v1.0.0` sale firmada por el mismo job) |
+| Los jobs `politicas`, `sbom` y `firmar` de `seguridad` | S21 (el escaneo nocturno lee los SBOM guardados con `trivy sbom`, sin reconstruir imágenes), S24 (el token de Terraform sigue el mismo patrón de variable protegida), S26 (la `v1.0.0` sale firmada por el mismo job) |
 | La puerta de `infra/entornos` | S21 (un despliegue parado es una alerta), S25 (las imágenes que despliega el agente son las firmadas por digest), S26 (la auditoría final) |
 | `politicas/` con dueño y pruebas | S24 (el gate de Conftest sobre el plan de Terraform sigue el mismo modelo: regla, prueba, excepción con fecha) |
-| Las etiquetas `sha256-*` protegidas | S24 (Terraform declara las reglas de protección del registry) |
+| Las etiquetas `sha256-*` protegidas | S24 (Terraform protege los repositorios de imágenes; esta regla de etiquetas sigue por API, porque el recurso del *provider* falla en CE) |
 | `docs/seguridad.md` con firma y rotación | S22 (la clave de firma entra en el inventario de lo que hay que poder restaurar), S26 |
 
 Lo que esta semana deja a medias, a propósito: la firma no tiene marca de tiempo independiente (no hay Rekor), así que una clave robada firma "en el pasado" sin que se note. La rotación lo compensa, pero solo si alguien sabe que tiene que rotar. Y la puerta solo está en `infra/entornos`: un `docker run` de la imagen de `app` en cualquier otro sitio no comprueba nada. Que el clúster se niegue a arrancar lo que no está firmado es otro control, en otro sitio.

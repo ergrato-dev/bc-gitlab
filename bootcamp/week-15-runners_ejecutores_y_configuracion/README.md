@@ -101,7 +101,7 @@ La **capa 15** de tu plataforma: la ejecución está enrutada y la caché es com
 | Que solo las ramas protegidas lleguen a la máquina de despliegue | Runner `ref_protected` en el grupo `infra` | Entornos protegidos: Premium. Sustituto: el de esta semana más la rama protegida de la Semana 14 |
 | Ver las métricas del runner en un panel | `gitlab-runner list`, la API y los logs | `listen_address` y Prometheus (Semana 21) |
 | Construir imágenes sin privilegios | kaniko (Semana 13) | Igual: `dind` solo para lo que necesita un daemon |
-| Runners de instancia para todos los grupos | Desactivados en `app` e `infra/entornos` | Gobierno de la instancia (Semana 24) |
+| Runners de instancia para todos los grupos | Desactivados en `app` e `infra/entornos` | Una decisión de quien administra la instancia |
 
 ---
 

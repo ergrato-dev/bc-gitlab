@@ -10,6 +10,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **`accept-dataloss`** — Free. Orden de Praefect que declara buena una copia atrasada y la replica encima de las demás. Es firmar una pérdida: antes se intenta recuperar el nodo que tiene la copia al día (S23).
 
+**Adoptar** (*import*) — Decir a Terraform que un recurso existente es suyo, sin recrearlo.
+
 **Agente de Kubernetes** (*GitLab Agent for Kubernetes*, `agentk`) — Free. Proceso que corre dentro de tu clúster y mantiene una conexión saliente con GitLab. Permite GitOps sin exponer el API server del clúster a internet. Sustituye al método legado de "clúster por certificado".
 
 **Alerta** (*alert management*) — Free. Registro en `Monitor → Alerts` de un proyecto, creado por una integración de alertas; pasa por `TRIGGERED`, `ACKNOWLEDGED` y `RESOLVED` y puede abrir una incidencia. Semana 21.
@@ -24,6 +26,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Aprobación** (*approval*) — Free como botón y API, pero opcional: en CE no bloquea la fusión y el autor puede aprobar lo suyo. Las aprobaciones obligatorias son **Premium**; en CE lo que bloquea es un hilo sin resolver (S06), y desde la S07 un server hook exige `Approved-by:` y la auditoría por API comprueba quién aprobó.
 
+**Archivo de bloqueo** (`.terraform.lock.hcl`) — Versiones y huellas de los *providers* descargados. Se versiona.
+
 **Artefacto** (*artifact*) — Free. Archivo o directorio que un job produce y GitLab guarda. Se pasa a jobs posteriores y se puede descargar. No confundir con la caché: el artefacto es un **resultado**, la caché es una **optimización**.
 
 **Atestación** (*attestation*) — Afirmación firmada sobre un artefacto, en un sobre DSSE con una declaración in-toto dentro. La del paquete de `app` lleva su SBOM y la verifica `infra/entornos` antes de desplegar (S20).
@@ -33,6 +37,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 ## B
 
 **Base de metadatos del registry** (*container registry metadata database*) — Free. Base de PostgreSQL con las etiquetas y manifiestos de las imágenes. `gitlab-backup` solo la incluye con `backup_role` y sus claves (S22).
+
+**Bloqueo del estado** (*state lock*, **Free**) — Marca que impide que dos escrituras coincidan. Si queda huérfano, se quita con `force-unlock`.
 
 ## C
 
@@ -70,13 +76,19 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Cosign** — Firma y verifica imágenes y archivos, y crea atestaciones. En el bootcamp, con par de claves en variables protegidas y sin el Sigstore público (S20).
 
+**Cuenta de servicio** (*service account*, **Free**) — Usuario sin contraseña que solo actúa con tokens. Para automatismos.
+
 ## D
 
 **DAG** (*directed acyclic graph*) — Free. Pipeline en el que los jobs declaran sus dependencias con `needs` en vez de esperar a que termine la etapa entera. Es lo que convierte un pipeline en serie en uno paralelo.
 
+**Declarativo** — Describir el resultado y dejar que la herramienta calcule los pasos.
+
 **Dependency Proxy** — Free. Cache de imágenes de Docker Hub de cada grupo raíz, servida por tu propia instancia. Se usa con `${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/imagen:versión` (S13). Evita el rate limit de los pulls anónimos.
 
 **Dependency Scanning** — **Ultimate**. Escáner nativo de dependencias: su plantilla comprueba `$GITLAB_FEATURES` y en CE no crea ningún job. En CE, OSV-Scanner sobre el lockfile (S19).
+
+**Deriva** (*drift*) — Diferencia entre lo declarado y lo que existe.
 
 **Docker in Docker** (`dind`) — Un daemon de Docker como servicio de un job, en un contenedor privilegiado. Con `allowed_privileged_services` el privilegio se queda en el daemon y no llega al `script` (Semana 15).
 
@@ -93,6 +105,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Ensayo de desastre** (*DR drill*) — Ejecutar el plan de recuperación sin emergencia: de mesa, en una copia o sobre la instancia real, con el tiempo medido (S22).
 
 **Entorno** (*environment*) — Free. Destino con nombre al que se despliega (`staging`, `production`). Guarda el historial de despliegues y habilita la reversión. Los **entornos protegidos** son Premium.
+
+**Estado de Terraform** (*state*, **Free**) — La relación entre los nombres del código y los objetos reales, con sus valores. Puede contener secretos.
 
 **`extends` y `!reference`** — Free. Reutilizar claves de otro job: `extends` hereda con fusión profunda; `!reference [.job, clave]` copia una clave concreta, también de un archivo incluido, y sirve para componer listas (S12).
 
@@ -130,17 +144,23 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 ## H
 
+**HCL** — El lenguaje de los archivos `.tf`, común a Terraform y OpenTofu.
+
 **Hito** (*milestone*) — Free. Agrupación de issues y merge requests con fecha. En CE es el nivel de planificación más alto disponible.
 
 **Huella de Gitleaks** (*fingerprint*) — `<commit>:<archivo>:<regla>:<línea>`: lo que se apunta en `.gitleaksignore`, con el motivo en un comentario encima (S19).
 
 ## I
 
+**Idempotencia** — Que repetir una operación deje el mismo resultado que hacerla una vez.
+
 **Incidencia** (*incident*) — Free. Issue de tipo `incident` con línea de tiempo y alertas enlazadas. Las guardias (*on-call schedules*) y el escalado (*escalation policies*) son **Premium**. Semana 21.
 
 **Informe JUnit** (`artifacts:reports:junit`) — Free. Lleva los resultados de un job al *Test summary* de la merge request, comparados con la rama de destino. En CE, el canal por el que los hallazgos de seguridad llegan al revisor (S19).
 
 **`include`** — Free. Mete en el pipeline el YAML de otro archivo: del mismo proyecto, de otro, de una URL, una plantilla o un componente. Las listas definidas en los dos lados no se suman: gana la última (S12).
+
+**Infraestructura como código** (*infrastructure as code*, IaC) — La configuración escrita en archivos versionados, revisados y aplicados por una herramienta.
 
 **Input** (*CI/CD input*) — Free. Parámetro tipado que un archivo o un componente declara en `spec:inputs` y que se sustituye al crear el pipeline. Un input de pipeline se pasa por API, con `trigger:inputs` o con `git push -o ci.input=`, y no cuenta para la restricción de variables de pipeline (S12).
 
@@ -176,6 +196,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Merge train** — **Premium**. Cola que prueba cada MR contra el resultado de fusionar los anteriores. En CE se mitiga exigiendo rebase antes de fusionar.
 
+**Módulo** (*module*) — Conjunto de recursos con entradas y salidas, para repetir una forma sin copiarla.
+
 **Movimiento de almacenamiento** (*repository storage move*) — Free. Operación de la API que cambia un repositorio de almacenamiento. Mientras dura, está en solo lectura (S23).
 
 **MTTR** (*mean time to recovery*) — Media del tiempo real de recuperación. Se mide; el RTO se decide (S22).
@@ -184,11 +206,17 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Omnibus** — Free. El empaquetado que mete GitLab y todas sus dependencias en un solo paquete. Su configuración vive en `/etc/gitlab/gitlab.rb` y se aplica con `gitlab-ctl reconfigure`.
 
+**OpenTofu** — Bifurcación de Terraform con licencia libre. Mismas órdenes y mismo lenguaje.
+
 ## P
+
+**Plan** — Lista de cambios que Terraform haría. En JSON, una política puede leerlo.
 
 **Postmortem** — Documento posterior a un incidente con impacto, línea de tiempo, causa y acciones, sin culpables (S22).
 
 **Presupuesto de error** (*error budget*) — Lo que un SLO deja fallar en su ventana: `1 − objetivo`. Semana 21.
+
+**Provider** — Complemento que traduce los recursos a la API de un servicio.
 
 **Puerta del despliegue** — Los jobs `verificar-firma` y `politica` de `infra/entornos`, delante de `desplegar`: solo se despliega lo firmado por `main`, del commit que se pide y con un SBOM que cumple la política (S20).
 
@@ -225,6 +253,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Realm** — URL a la que el registry manda a pedir el token, en la cabecera del `401`. Sale de `external_url` y tiene que alcanzarla el cliente: dentro de un job del laboratorio, no lo hace (S13).
 
 **Reconciliación de Praefect** (*reconciliation*) — Free. Proceso que pone al día las copias atrasadas de un Gitaly Cluster.
+
+**Reemplazo** (*replace*) — Borrar y volver a crear un recurso porque un campo no se puede cambiar. En un proyecto, pierde su contenido.
 
 **Registry** (*Container Registry*) — Free. Registro de imágenes Docker integrado en cada proyecto, con políticas de limpieza por etiqueta y antigüedad.
 

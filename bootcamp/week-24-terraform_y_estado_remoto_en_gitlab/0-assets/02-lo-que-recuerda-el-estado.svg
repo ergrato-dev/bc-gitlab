@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Lo que recuerda el estado</title>
+  <desc id="desc">El código declara un nombre, el estado lo une con un número de proyecto y sus últimos valores, y la instancia tiene el proyecto real. Plan compara el código con la instancia usando el estado como índice.</desc>
+  <rect width="960" height="280" fill="#1F1F1F"/>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#FC6D26"/>
+    </marker>
+    <marker id="flecha-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8877CC"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+    <text x="480" y="30" fill="#FAFAFA" font-size="17" font-weight="600" text-anchor="middle">El estado une el nombre del código con el objeto real</text>
+    <rect x="40" y="90" width="260" height="74" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="170" y="112" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">código</text>
+    <text x="170" y="131" fill="#BBBBBB" font-size="12" text-anchor="middle">module.proyecto["gitops"]</text>
+    <text x="170" y="148" fill="#BBBBBB" font-size="12" text-anchor="middle">gitlab_project.este</text>
+    <line x1="300" y1="127" x2="346" y2="127" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="350" y="90" width="260" height="74" rx="8" fill="#2A2A2A" stroke="#8877CC" stroke-width="2"/>
+    <text x="480" y="112" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">estado</text>
+    <text x="480" y="131" fill="#BBBBBB" font-size="12" text-anchor="middle">id = 79</text>
+    <text x="480" y="148" fill="#BBBBBB" font-size="12" text-anchor="middle">últimos valores conocidos</text>
+    <line x1="610" y1="127" x2="656" y2="127" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="660" y="90" width="260" height="74" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="790" y="112" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">instancia</text>
+    <text x="790" y="131" fill="#BBBBBB" font-size="12" text-anchor="middle">proyecto 79</text>
+    <text x="790" y="148" fill="#BBBBBB" font-size="12" text-anchor="middle">infra/gitops</text>
+    <text x="480" y="205" fill="#BBBBBB" font-size="14" text-anchor="middle">Sin estado, plan propone crear lo que ya existe</text>
+    <text x="480" y="230" fill="#BBBBBB" font-size="14" text-anchor="middle">Con un valor cambiado a mano, plan propone devolverlo: eso es deriva</text>
+  </g>
+</svg>

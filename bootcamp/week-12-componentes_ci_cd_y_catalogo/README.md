@@ -102,7 +102,7 @@ La **capa 12** de tu plataforma: el YAML deja de duplicarse entre proyectos. Det
 | Exigir la aprobación del dueño en `ci/componentes` | `gobernanza` lo audita y deja rastro | Aprobaciones por CODEOWNERS: Premium |
 | Saber qué proyecto usa qué versión de un componente | Un bucle sobre `ci/lint` | Detalle de uso en el catálogo: Premium |
 | Que `infra/entornos` despliegue de verdad en el entorno que recibe | Lo registra en `registro.txt` | Entornos y despliegues (Semana 14) |
-| Que `ci/componentes` se cree desde código | Creado por API | `infra/terraform` (Semana 24) |
+| Que `ci/componentes` se cree desde código | Creado por API, y así sigue: en la Semana 24 `infra/terraform` gobierna los proyectos de `infra` | Ampliar el módulo a `ci`, por tu cuenta |
 
 ---
 

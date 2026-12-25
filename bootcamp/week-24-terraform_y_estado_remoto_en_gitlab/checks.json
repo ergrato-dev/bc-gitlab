@@ -1,0 +1,140 @@
+{
+  "semana": "24",
+  "titulo": "Terraform y estado remoto en GitLab",
+  "checks": [
+    {
+      "id": "terraform-cierra-main",
+      "descripcion": "infra/terraform no admite push directo a main",
+      "api": "projects/{grupo}%2Finfra%2Fterraform/protected_branches/main",
+      "jq": "([.push_access_levels[].access_level] | max) == 0 and (.allow_force_push | not)",
+      "pista": "2-practicas/02-el-modulo-proyecto.md, paso 4"
+    },
+    {
+      "id": "estado-en-gitlab",
+      "descripcion": "El estado vive en GitLab y no esta bloqueado",
+      "graphql": "query($grupo: ID!) { group(fullPath: $grupo) { projects(includeSubgroups: true, search: \"terraform\") { nodes { name terraformStates { nodes { name lockedAt latestVersion { serial } } } } } } }",
+      "jq": "any(.data.group.projects.nodes[] | select(.name == \"terraform\") | .terraformStates.nodes[]; .lockedAt == null and .latestVersion.serial >= 1)",
+      "pista": "2-practicas/01-el-estado-en-gitlab.md, paso 4"
+    },
+    {
+      "id": "sin-estado-en-git",
+      "descripcion": "Ningun estado ni plan esta en el repositorio",
+      "api": "projects/{grupo}%2Finfra%2Fterraform/repository/tree?recursive=true&per_page=100&ref=main",
+      "jq": "length > 0 and all(.[].name; test(\"\\\\.(tfstate|tfplan)\") | not)",
+      "pista": "2-practicas/01-el-estado-en-gitlab.md, paso 2"
+    },
+    {
+      "id": "version-bloqueada",
+      "descripcion": "El archivo de bloqueo fija el provider en la version de la instancia",
+      "api": "projects/{grupo}%2Finfra%2Fterraform/repository/files/.terraform.lock.hcl?ref=main",
+      "jq": ".content | @base64d | test(\"gitlabhq/gitlab\") and test(\"version += \\\"19\\\\.5\\\\.\")",
+      "pista": "2-practicas/01-el-estado-en-gitlab.md, paso 3"
+    },
+    {
+      "id": "modulo-propio",
+      "descripcion": "infra/terraform tiene su modulo de proyecto",
+      "api": "projects/{grupo}%2Finfra%2Fterraform/repository/tree?path=modules/proyecto&ref=main",
+      "jq": "[.[].name] as $n | all([\"main.tf\", \"variables.tf\", \"outputs.tf\"][]; . as $f | $n | index($f) != null)",
+      "pista": "2-practicas/02-el-modulo-proyecto.md, paso 1"
+    },
+    {
+      "id": "gitops-creado",
+      "descripcion": "infra/gitops nace privado y exige un pipeline en verde",
+      "api": "projects/{grupo}%2Finfra%2Fgitops",
+      "jq": ".visibility == \"private\" and .only_allow_merge_if_pipeline_succeeds and ((.description // \"\") | length >= 15)",
+      "pista": "2-practicas/02-el-modulo-proyecto.md, paso 5"
+    },
+    {
+      "id": "gitops-cierra-main",
+      "descripcion": "infra/gitops no admite push directo a main",
+      "api": "projects/{grupo}%2Finfra%2Fgitops/protected_branches/main",
+      "jq": "([.push_access_levels[].access_level] | max) == 0",
+      "pista": "2-practicas/02-el-modulo-proyecto.md, paso 5"
+    },
+    {
+      "id": "gitops-protege-imagenes",
+      "descripcion": "Solo Maintainer publica imagenes en infra/gitops",
+      "api": "projects/{grupo}%2Finfra%2Fgitops/registry/protection/repository/rules",
+      "jq": "any(.[]; .minimum_access_level_for_push == \"maintainer\")",
+      "pista": "2-practicas/02-el-modulo-proyecto.md, paso 5"
+    },
+    {
+      "id": "ramas-tf-protegidas",
+      "descripcion": "Las ramas tf/* estan protegidas y solo empuja Maintainer",
+      "api": "projects/{grupo}%2Finfra%2Fterraform/protected_branches/tf%2F%2A",
+      "jq": "([.push_access_levels[].access_level] | min) >= 40 or ([.push_access_levels[].access_level] | max) == 0",
+      "pista": "2-practicas/02-el-modulo-proyecto.md, paso 4"
+    },
+    {
+      "id": "token-protegido",
+      "descripcion": "El token de Terraform es una variable protegida y enmascarada",
+      "api": "projects/{grupo}%2Finfra%2Fterraform/variables/GITLAB_TOKEN",
+      "jq": ".protected and .masked",
+      "pista": "2-practicas/03-la-puerta-y-el-pipeline.md, paso 1"
+    },
+    {
+      "id": "politica-con-pruebas",
+      "descripcion": "La politica del plan tiene pruebas y archivo de excepciones",
+      "api": "projects/{grupo}%2Finfra%2Fterraform/repository/tree?path=politicas&ref=main",
+      "jq": "[.[].name] as $n | all([\"plan.rego\", \"plan_test.rego\", \"excepciones.yaml\"][]; . as $f | $n | index($f) != null)",
+      "pista": "2-practicas/03-la-puerta-y-el-pipeline.md, paso 2"
+    },
+    {
+      "id": "puerta-antes-de-aplicar",
+      "descripcion": "La politica bloquea y aplicar es manual",
+      "api": "projects/{grupo}%2Finfra%2Fterraform/ci/lint?include_jobs=true&dry_run=true",
+      "jq": "[.jobs[]] as $j | any($j[]; .name == \"politicas\" and (.allow_failure | not)) and any($j[]; .name == \"aplicar\" and .when == \"manual\")",
+      "pista": "2-practicas/03-la-puerta-y-el-pipeline.md, paso 3"
+    },
+    {
+      "id": "la-puerta-ha-parado-algo",
+      "descripcion": "La politica ha parado al menos un plan",
+      "api": "projects/{grupo}%2Finfra%2Fterraform/jobs?scope[]=failed&per_page=100",
+      "jq": "any(.[]; .name == \"politicas\")",
+      "pista": "2-practicas/03-la-puerta-y-el-pipeline.md, paso 5"
+    },
+    {
+      "id": "aplicado-desde-main",
+      "descripcion": "Un cambio se ha aplicado desde el pipeline de main",
+      "api": "projects/{grupo}%2Finfra%2Fterraform/jobs?scope[]=success&per_page=100",
+      "jq": "any(.[]; .name == \"aplicar\" and .ref == \"main\")",
+      "pista": "2-practicas/03-la-puerta-y-el-pipeline.md, paso 4"
+    },
+    {
+      "id": "deriva-programada",
+      "descripcion": "La deriva se busca en un pipeline programado",
+      "api": "projects/{grupo}%2Finfra%2Fterraform/pipeline_schedules",
+      "jq": "any(.[]; .active and (.ref | test(\"main$\")))",
+      "pista": "2-practicas/04-deriva-y-estado.md, paso 1"
+    },
+    {
+      "id": "deriva-detectada",
+      "descripcion": "La deriva se detecto y despues se corrigio",
+      "api": "projects/{grupo}%2Finfra%2Fterraform/jobs?per_page=100",
+      "jq": "[.[] | select(.name == \"deriva\")] as $d | any($d[]; .status == \"failed\") and (($d | max_by(.id) | .status) == \"success\")",
+      "pista": "2-practicas/04-deriva-y-estado.md, paso 2"
+    },
+    {
+      "id": "politica-aplicada",
+      "descripcion": "La instancia cumple la politica de la Semana 18",
+      "api": "application/settings",
+      "token": "admin",
+      "jq": "(.signup_enabled | not) and .admin_mode and .require_admin_two_factor_authentication and .deactivate_dormant_users and (.allow_runner_registration_token | not)",
+      "pista": "2-practicas/01-el-estado-en-gitlab.md, paso 4"
+    },
+    {
+      "id": "entornos-adoptado",
+      "descripcion": "infra/entornos esta adoptado por el modulo",
+      "api": "projects/{grupo}%2Finfra%2Fentornos/registry/protection/repository/rules",
+      "jq": "any(.[]; .minimum_access_level_for_push == \"maintainer\")",
+      "pista": "3-proyecto/README.md, paso 1"
+    },
+    {
+      "id": "manual-de-la-plataforma",
+      "descripcion": "El README de infra/terraform explica como se cambia y como se recupera",
+      "api": "projects/{grupo}%2Finfra%2Fterraform/repository/files/README.md?ref=main",
+      "jq": ".content | @base64d | test(\"(?m)^## Qué gobierna\") and test(\"(?m)^## Qué no gobierna\") and test(\"(?m)^## Cómo se cambia\") and test(\"(?m)^## Si el estado se pierde\")",
+      "pista": "3-proyecto/README.md, paso 2"
+    }
+  ]
+}

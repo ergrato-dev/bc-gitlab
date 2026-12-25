@@ -99,6 +99,10 @@ Aquí aprieta el disco, no la memoria: la práctica 04 copia los volúmenes ante
 
 El perfil arranca solo con las claves `HA_*` en `.env`, y GitLab no lo usa hasta `HA_ENABLED=true` ([práctica 01](../bootcamp/week-23-alta_disponibilidad_con_praefect_y_postgresql/2-practicas/01-levantar-el-cluster.md)).
 
+### Semana 24 — Terraform
+
+`base` + `ha`, sin contenedores nuevos en marcha. Terraform y Conftest corren en contenedores de un solo uso, en tu terminal y en el runner.
+
 ### Semana 25 — GitOps (~11 GB)
 
 `base` + `ha` + k3d + el agente + la app desplegada.

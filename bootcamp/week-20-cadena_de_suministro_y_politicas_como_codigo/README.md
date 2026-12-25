@@ -104,7 +104,7 @@ La **capa 20** de tu plataforma: solo se despliega lo firmado y con inventario. 
 | Exportar el inventario desde GitLab | El SBOM como artefacto y como atestación | La lista de dependencias y su exportación: Ultimate |
 | Que el clúster solo arranque imágenes firmadas | La firma está en el registry, por digest | Un control de admisión del clúster que la verifique. La Semana 25 despliega `app` en k3d por digest; la admisión queda fuera del bootcamp |
 | Revisar los SBOM sin reconstruir | Están guardados y firmados | `trivy sbom` programado, con las alertas de la Semana 21 |
-| Políticas de cumplimiento sobre todos los proyectos | Conftest en el componente y en `infra/entornos` | *Compliance frameworks*: Ultimate. Terraform crea cada proyecto con el componente (Semana 24) |
+| Políticas de cumplimiento sobre todos los proyectos | Conftest en el componente y en `infra/entornos` | *Compliance frameworks*: Ultimate. Terraform crea cada proyecto con un pipeline inicial (Semana 24) |
 
 ---
 

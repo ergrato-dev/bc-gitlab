@@ -189,6 +189,6 @@ Deja `HA_ENABLED=true` y los volúmenes hasta haber hecho un respaldo nuevo.
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Proyecto Semana 22](../../week-22-backup_recuperacion_y_respuesta_a_incidentes/3-proyecto/README.md) | **Proyecto Semana 23** | Proyecto Semana 24 |
+| [Proyecto Semana 22](../../week-22-backup_recuperacion_y_respuesta_a_incidentes/3-proyecto/README.md) | **Proyecto Semana 23** | [Proyecto Semana 24](../../week-24-terraform_y_estado_remoto_en_gitlab/3-proyecto/README.md) |
 
 [← Volver a la Semana 23](../README.md)

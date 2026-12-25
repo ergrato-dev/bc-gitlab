@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">El camino de un cambio</title>
+  <desc id="desc">Un cambio nace en una rama tf y pasa por validar, planificar y políticas en la merge request. Al fusionar en main se repiten y se añade aplicar, que es manual. Aplicar cambia la instancia y escribe el estado. Cada noche, el job deriva compara la instancia con el código.</desc>
+  <rect width="960" height="330" fill="#1F1F1F"/>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#FC6D26"/>
+    </marker>
+    <marker id="flecha-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8877CC"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+    <text x="480" y="30" fill="#FAFAFA" font-size="17" font-weight="600" text-anchor="middle">El plan se revisa, la política lo lee y una persona pulsa el botón</text>
+    <rect x="30" y="80" width="150" height="74" rx="8" fill="#2A2A2A" stroke="#8877CC" stroke-width="2"/>
+    <text x="105" y="102" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">rama tf/*</text>
+    <text x="105" y="121" fill="#BBBBBB" font-size="12" text-anchor="middle">solo Maintainer</text>
+    <text x="105" y="138" fill="#BBBBBB" font-size="12" text-anchor="middle">ve el token</text>
+    <line x1="180" y1="117" x2="216" y2="117" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="220" y="80" width="150" height="74" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="295" y="102" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">planificar</text>
+    <text x="295" y="121" fill="#BBBBBB" font-size="12" text-anchor="middle">plan.tfplan</text>
+    <text x="295" y="138" fill="#BBBBBB" font-size="12" text-anchor="middle">plan.json</text>
+    <line x1="370" y1="117" x2="406" y2="117" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="410" y="80" width="150" height="74" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="485" y="102" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">politicas</text>
+    <text x="485" y="121" fill="#BBBBBB" font-size="12" text-anchor="middle">Conftest</text>
+    <text x="485" y="138" fill="#BBBBBB" font-size="12" text-anchor="middle">bloquea</text>
+    <line x1="560" y1="117" x2="596" y2="117" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="600" y="80" width="150" height="74" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="675" y="102" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">aplicar</text>
+    <text x="675" y="121" fill="#BBBBBB" font-size="12" text-anchor="middle">manual, solo main</text>
+    <text x="675" y="138" fill="#BBBBBB" font-size="12" text-anchor="middle">el plan guardado</text>
+    <line x1="750" y1="117" x2="786" y2="117" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="790" y="80" width="140" height="74" rx="8" fill="#2A2A2A" stroke="#8877CC" stroke-width="2"/>
+    <text x="860" y="102" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">instancia</text>
+    <text x="860" y="121" fill="#BBBBBB" font-size="12" text-anchor="middle">proyectos</text>
+    <text x="860" y="138" fill="#BBBBBB" font-size="12" text-anchor="middle">ajustes</text>
+    <rect x="410" y="220" width="150" height="74" rx="8" fill="#2A2A2A" stroke="#8877CC" stroke-width="2"/>
+    <text x="485" y="242" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">estado</text>
+    <text x="485" y="261" fill="#BBBBBB" font-size="12" text-anchor="middle">cifrado, con</text>
+    <text x="485" y="278" fill="#BBBBBB" font-size="12" text-anchor="middle">versiones y bloqueo</text>
+    <line x1="660" y1="154" x2="560" y2="240" stroke="#8877CC" stroke-width="2" marker-end="url(#flecha-m)"/>
+    <line x1="410" y1="250" x2="300" y2="158" stroke="#8877CC" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#flecha-m)"/>
+    <rect x="600" y="220" width="150" height="74" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="675" y="242" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">deriva</text>
+    <text x="675" y="261" fill="#BBBBBB" font-size="12" text-anchor="middle">cada noche</text>
+    <text x="675" y="278" fill="#BBBBBB" font-size="12" text-anchor="middle">falla si difiere</text>
+    <line x1="860" y1="154" x2="754" y2="240" stroke="#8877CC" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#flecha-m)"/>
+  </g>
+</svg>

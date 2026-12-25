@@ -14,7 +14,7 @@ Dejar en pie la **capa 19** de tu plataforma: el componente `seguridad` publicad
 
 | Lo que creas esta semana | Se usa a partir de |
 |---|---|
-| El componente `seguridad` | S20 (Syft, Cosign y Conftest se añaden detrás de Trivy, sobre la misma imagen), S24 (la plataforma declarada en Terraform lo exige en cada proyecto nuevo), S26 (la auditoría final) |
+| El componente `seguridad` | S20 (Syft, Cosign y Conftest se añaden detrás de Trivy, sobre la misma imagen), S24 (cada proyecto nuevo nace con `gobernanza` y con Gitleaks; este componente se añade cuando hay imagen que escanear), S26 (la auditoría final) |
 | El input `tar` de `imagen` | S20 (el SBOM se genera del mismo tarball que escanea Trivy) |
 | Los archivos de excepción con dueño | S20 (las políticas de Conftest siguen el mismo modelo: archivo versionado, dueño, fecha) |
 | `docs/seguridad.md` | S20 (la política de qué se firma y qué se despliega), S21 (los plazos se miden con las fechas de los issues), S26 |

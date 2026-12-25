@@ -142,7 +142,7 @@ El índice con enlaces y el estado real de publicación está en [`bootcamp/READ
 | k3d | **5.9.0** (k3s `v1.35.10-k3s1`) | Kubernetes local (S16, S25) |
 | `kubectl` | **1.34-1.36** | Cliente de Kubernetes |
 | Helm | **3.22.1** | GitLab Runner y agente en el clúster |
-| Terraform | **1.9+** | La plataforma como código (S24) |
+| Terraform | **1.17.2** | La plataforma como código (S24), en contenedor, con el provider `gitlabhq/gitlab` 19.5.0 |
 | PostgreSQL · PgBouncer | **17.12 · 1.26.1** | La base de Praefect, replicada (S23). La de GitLab viene en su imagen |
 | Prometheus · Grafana · Loki | **3.16.0 · 13.3.3 · 3.7.10** | Observabilidad (S21) |
 | Keycloak | **26+** | OIDC para la instancia (S18) |

@@ -146,6 +146,6 @@ Lo que el script **no** puede comprobar es el estado de la réplica de PostgreSQ
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Semana 22 — Backup, recuperación y respuesta a incidentes](../week-22-backup_recuperacion_y_respuesta_a_incidentes/README.md) | **Semana 23** | Semana 24 — Terraform y estado remoto en GitLab |
+| [Semana 22 — Backup, recuperación y respuesta a incidentes](../week-22-backup_recuperacion_y_respuesta_a_incidentes/README.md) | **Semana 23** | [Semana 24 — Terraform y estado remoto en GitLab](../week-24-terraform_y_estado_remoto_en_gitlab/README.md) |
 
 [← Volver al inicio del bootcamp](../README.md)

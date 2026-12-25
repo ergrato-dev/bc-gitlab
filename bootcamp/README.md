@@ -65,7 +65,7 @@ La columna **Estado** dice la verdad sobre el repositorio: ✅ la semana está e
 
 | Semana | Tema | Estado |
 |:--:|---|:--:|
-| 24 | Terraform y estado remoto en GitLab | ⬜ |
+| [24](week-24-terraform_y_estado_remoto_en_gitlab/README.md) | [Terraform y estado remoto en GitLab](week-24-terraform_y_estado_remoto_en_gitlab/README.md) | ✅ |
 | 25 | GitOps con GitLab Agent y entrega progresiva | ⬜ |
 
 ### Fase 8 — Capstone (S26, 8 h)
