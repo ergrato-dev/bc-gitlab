@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 11** de tu plataforma: un DAG medido, un pipeline hijo de documentación, el primer proyecto de `infra` disparado desde `app` y leyendo su paquete con el job token, candados de despliegue, un pipeline programado que no despliega nada, el ADR-008 en la wiki y la alarma de caducidades ensayada.

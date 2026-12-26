@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 24** de tu plataforma: `infra/terraform` con `infra/entornos` adoptado por el camino completo, y un `README.md` que explique cómo se cambia la plataforma y cómo se recupera.

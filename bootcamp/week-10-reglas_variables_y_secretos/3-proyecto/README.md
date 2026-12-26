@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 10** de tu plataforma: reglas que evitan trabajo inútil, secretos protegidos y separados por entorno, una clave como variable de archivo, un inventario de secretos en el repositorio, el ADR-007 ampliado y `GOBERNANZA_TOKEN` rotado sin que nadie lo viera.

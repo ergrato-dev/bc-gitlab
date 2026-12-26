@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 4** de tu plataforma: la portada del proyecto —README, licencia, guía de contribución, descripción, temas y avatar—, la wiki con las dos primeras decisiones registradas, un snippet y dos insignias que sobreviven a un cambio de ruta, y los binarios guardados donde no envenenan la historia.

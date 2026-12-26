@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 12** de tu plataforma: `ci/componentes` publicado en el catálogo con dos versiones, documentado y protegido; `app` consumiéndolo con `@1`; `infra/entornos` recibiendo su entorno como input; y el ADR-009 en la wiki de `app`.

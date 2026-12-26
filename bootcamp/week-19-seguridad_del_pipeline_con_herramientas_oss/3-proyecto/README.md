@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 19** de tu plataforma: el componente `seguridad` publicado en `1.3.0`, `app` detrás de él con la imagen corregida, una merge request envenenada que no llegó a `main`, los archivos de excepción con dueño, y `docs/seguridad.md` con el umbral, los plazos, el proceso de excepciones y la lista de lo que queda abierto, cada cosa con su issue y su fecha.

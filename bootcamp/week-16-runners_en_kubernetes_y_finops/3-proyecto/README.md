@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 16** de tu plataforma: el runner de Kubernetes atendiendo a `app`, `docker-app` en pausa como vuelta atrás, la línea base versionada, los values del runner en `infra/entornos`, y `docs/finops.md`, que explica a quien llegue después cuánto cuesta la ejecución y por qué `concurrent` vale lo que vale.

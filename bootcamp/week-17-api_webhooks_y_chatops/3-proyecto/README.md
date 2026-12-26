@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 17** de tu plataforma: `ci/automatizacion` con su auditor diario y su token de solo lectura, el receptor de webhooks desplegado en `destino`, los webhooks firmados de `app` y `ci/automatizacion`, la red local de la instancia cerrada salvo `destino`, ChatOps funcionando, y un `README.md` que explica a quien llegue después cómo se rota cada secreto y cómo se recupera un aviso perdido.

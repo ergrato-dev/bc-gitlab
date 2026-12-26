@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 14** de tu plataforma: el destino con una clave por entorno; `infra/entornos` desplegando en `staging` y en `production`, con resource groups y un rollback hecho; `app` sin credenciales de entornos, con review apps y el flag `multa-progresiva`; la documentación en Pages solo para miembros; la frecuencia de despliegue medida con despliegues; y el ADR-011 en la wiki de `app`.

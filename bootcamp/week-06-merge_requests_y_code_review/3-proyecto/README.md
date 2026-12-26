@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 6** de tu plataforma: un proyecto configurado para revisar, una plantilla que traza cada merge request a su issue, una estrategia de fusión registrada en el ADR-004, tres merge requests revisadas y fusionadas, y un `CONTRIBUTING.md` que describe el flujo que de verdad sigues.

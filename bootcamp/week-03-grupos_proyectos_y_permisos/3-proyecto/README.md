@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 3** de tu plataforma: el árbol de namespaces sobre el que se van a apoyar veintitrés semanas, tres identidades con el mínimo privilegio que les permite trabajar, un acceso externo con techo y con fecha, y el script que comprueba todo lo anterior en diez segundos.

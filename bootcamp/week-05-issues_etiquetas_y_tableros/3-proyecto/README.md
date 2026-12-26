@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 5** de tu plataforma: una taxonomía de etiquetas en el grupo raíz, un backlog de 12 a 15 issues reales de tu dominio, el hito `v0.1.0` con fecha, plantillas que hacen que los issues nuevos nazcan bien clasificados, y un tablero cuyas columnas son el flujo de trabajo.

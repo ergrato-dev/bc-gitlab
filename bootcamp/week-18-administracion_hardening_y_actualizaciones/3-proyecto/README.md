@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 18** de tu plataforma: la política de cuentas aplicada, el login por Keycloak con altas en espera, los límites de peticiones y de rutas protegidas, los hooks cerrados a la red local, `docs/endurecimiento.md` y el informe del ensayo de actualización en `infra/plataforma`, el laboratorio en 19.5.9, y un `README.md` que explica cómo se entra cuando Keycloak cae, cómo se da de alta a alguien y cuál es la próxima actualización.

@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 21** de tu plataforma: `docs/slo.md` en `infra/plataforma` con los tres SLO, su política de presupuesto y los runbooks de cada alerta; el panel con el presupuesto restante de los tres; y una decisión tomada sobre el SLO que tu instancia ya incumple.

@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 20** de tu plataforma: `seguridad` `1.4.0` firmando en `main` de `app` y de `ci/componentes`, `infra/entornos` desplegando solo lo que verifica, una clave rotada de verdad, y `docs/seguridad.md` diciendo qué se firma, con qué clave, quién puede hacerlo, qué comprueba la puerta y cómo se rota.

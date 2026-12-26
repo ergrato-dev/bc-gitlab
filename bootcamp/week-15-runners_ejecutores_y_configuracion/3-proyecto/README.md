@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 15** de tu plataforma: tres runners en un proceso, enrutados por etiquetas y protección, con la caché en `cache-s3`, la plantilla de su configuración en `infra/entornos`, y el ADR-012 que explica a quien llegue después por qué la flota es así y cuánto ganó la caché compartida.

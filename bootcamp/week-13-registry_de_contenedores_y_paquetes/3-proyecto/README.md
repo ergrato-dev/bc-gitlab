@@ -4,6 +4,12 @@
 
 ---
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## 🎯 Objetivo
 
 Dejar en pie la **capa 13** de tu plataforma: el componente `imagen` publicado en `ci/componentes`; `app` subiendo su imagen y su paquete en cada commit de `main`, con limpieza y con el dependency proxy; `infra/entornos` descargando por SHA; la versión `v0.2.0` publicada; y el ADR-010 en la wiki de `app`.
