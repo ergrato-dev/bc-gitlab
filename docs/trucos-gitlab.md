@@ -459,4 +459,20 @@ _Se añaden a medida que se publica cada semana._
 
 ---
 
+## Semana 25 — GitOps con GitLab Agent y entrega progresiva
+
+| Truco | Cómo |
+|---|---|
+| Pasar un token al clúster sin verlo | `… \| jq -rj .token \| kubectl create secret generic x --from-file=token=/dev/stdin` |
+| Que Flux no espere al siguiente minuto | `kubectl -n flux-system annotate gitrepository gitops reconcile.fluxcd.io/requestedAt="$(date +%s)" --overwrite` |
+| Parar Flux para investigar | `spec.suspend: true` en su `Kustomization`, y acordarse de quitarlo |
+| Ver qué va a aplicar Flux | `kubectl kustomize apps/app` |
+| Que dos controladores no se peleen por un objeto | `kustomize.toolkit.fluxcd.io/ssa: IfNotPresent` en el manifiesto |
+| Instalar un chart sin `helm repo add` | `helm upgrade --install … --repo <url>` |
+| Que un canario sin imagen no espere diez minutos | `progressDeadlineSeconds` y `progressDeadlineAbort: true` |
+| Hablar con Kubernetes sin `kubectl` | `curl` con el token de `$KUBECONFIG` a `…/k8s-proxy/api/v1/…` |
+| Saber quién es dueño de un campo | `kubectl get … -o yaml --show-managed-fields` |
+
+---
+
 [← Volver a docs](README.md)

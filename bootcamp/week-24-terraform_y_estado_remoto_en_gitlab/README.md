@@ -98,7 +98,7 @@ La **capa 24** de tu plataforma: `infra/entornos` adoptado y el manual de `infra
 | Reglas para toda la organización | Conftest en el pipeline | *Security policies*: **Ultimate** |
 | Que nadie con rol Developer lea el estado | Pocos miembros en `infra/terraform`, contando los heredados del grupo | Roles a medida: **Ultimate** |
 | Reglas de etiquetas del registry | Siguen por API (Semana 20): el *provider* falla en CE | — |
-| Declarar lo que corre en Kubernetes | `infra/gitops`, vacío | El agente lo sincroniza (Semana 25) |
+| Declarar lo que corre en Kubernetes | `infra/gitops`, vacío | Flux lo sincroniza (Semana 25) |
 
 ---
 
@@ -146,6 +146,6 @@ Lo que el script **no** puede comprobar es que hayas leído el plan antes de apl
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Semana 23 — Alta disponibilidad con Praefect y PostgreSQL](../week-23-alta_disponibilidad_con_praefect_y_postgresql/README.md) | **Semana 24** | Semana 25 — GitOps con GitLab Agent y entrega progresiva |
+| [Semana 23 — Alta disponibilidad con Praefect y PostgreSQL](../week-23-alta_disponibilidad_con_praefect_y_postgresql/README.md) | **Semana 24** | [Semana 25 — GitOps con GitLab Agent y entrega progresiva](../week-25-gitops_con_gitlab_agent_y_entrega_progresiva/README.md) |
 
 [← Volver al inicio del bootcamp](../README.md)

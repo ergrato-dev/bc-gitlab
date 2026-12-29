@@ -155,6 +155,6 @@ En `Qué no gobierna` tienen que estar, como mínimo, `app`, los componentes, la
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Proyecto Semana 23](../../week-23-alta_disponibilidad_con_praefect_y_postgresql/3-proyecto/README.md) | **Proyecto Semana 24** | Proyecto Semana 25 |
+| [Proyecto Semana 23](../../week-23-alta_disponibilidad_con_praefect_y_postgresql/3-proyecto/README.md) | **Proyecto Semana 24** | [Proyecto Semana 25](../../week-25-gitops_con_gitlab_agent_y_entrega_progresiva/3-proyecto/README.md) |
 
 [← Volver a la Semana 24](../README.md)

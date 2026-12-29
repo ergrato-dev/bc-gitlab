@@ -12,7 +12,7 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Adoptar** (*import*) — Decir a Terraform que un recurso existente es suyo, sin recrearlo.
 
-**Agente de Kubernetes** (*GitLab Agent for Kubernetes*, `agentk`) — Free. Proceso que corre dentro de tu clúster y mantiene una conexión saliente con GitLab. Permite GitOps sin exponer el API server del clúster a internet. Sustituye al método legado de "clúster por certificado".
+**Agente de Kubernetes** (*GitLab Agent for Kubernetes*, `agentk`) — Free. Proceso que corre dentro de tu clúster y mantiene una conexión saliente con GitLab. Da a los pipelines y al panel de GitLab acceso al clúster sin exponer su API a internet. La sincronización la hace Flux (Semana 25). Sustituye al método legado de "clúster por certificado".
 
 **Alerta** (*alert management*) — Free. Registro en `Monitor → Alerts` de un proyecto, creado por una integración de alertas; pasa por `TRIGGERED`, `ACKNOWLEDGED` y `RESOLVED` y puede abrir una incidencia. Semana 21.
 
@@ -23,6 +23,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Almacenamiento virtual** (*virtual storage*) — Free. El que ofrece Praefect: un nombre para GitLab, varios discos por debajo (S23).
 
 **Alta disponibilidad** (*high availability*) — Arquitectura en la que la caída de un componente no tira el servicio. En GitLab implica al menos Gitaly replicado, PostgreSQL con réplica y un pooler de conexiones.
+
+**Análisis de un canario** (`AnalysisTemplate`, `AnalysisRun`) — La pregunta que Argo Rollouts hace a la versión nueva, y cada vez que se ha hecho. Dos respuestas malas y el canario se aborta. Semana 25.
 
 **Aprobación** (*approval*) — Free como botón y API, pero opcional: en CE no bloquea la fusión y el autor puede aprobar lo suyo. Las aprobaciones obligatorias son **Premium**; en CE lo que bloquea es un hilo sin resolver (S06), y desde la S07 un server hook exige `Approved-by:` y la auditoría por API comprueba quién aprobó.
 
@@ -45,6 +47,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Caché** (*cache*) — Free. Directorio que se restaura entre ejecuciones para no repetir trabajo (`.npm`, `.m2`). Su clave lleva el sufijo `-protected` o `-non_protected`, así que las ramas no protegidas no comparten caché con `main`. Si se pierde, el pipeline sigue funcionando: solo tarda más. Si un artefacto se pierde, el pipeline se rompe.
 
 **Caché distribuida** (*distributed cache*) — Free. Caché de runner en un almacén S3 en vez de en un volumen local; con `Shared = true` la ven todos los runners del bucket. En este bootcamp, SeaweedFS en el servicio `cache-s3` (Semana 15).
+
+**Canario** (*canary*) — Versión nueva que atiende a una parte pequeña del tráfico mientras se decide. Semana 25.
 
 **Catálogo CI/CD** (*CI/CD Catalog*) — Free. Índice de componentes publicados que otros proyectos pueden buscar y consumir por versión.
 
@@ -124,6 +128,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Feature flag** — Free. Interruptor que activa o desactiva una funcionalidad en tiempo de ejecución sin desplegar. GitLab CE incluye el servicio completo, basado en Unleash.
 
+**Flux** — Controladores que mantienen un clúster igual que un repositorio. GitLab lo recomienda desde que retiró, en la 17.0, la sincronización del propio agente. Semana 25.
+
 ## G
 
 **Gestor de runner** (*runner manager*) — Free. Cada proceso que presenta el token de un runner, identificado por su `system_id`. Un proceso puede ser el gestor de varios runners (Semana 15).
@@ -175,6 +181,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **kaniko** — Construye imágenes desde un `Dockerfile` en un contenedor sin privilegios y sin daemon. El original se archivó en junio de 2025; el bootcamp usa el fork mantenido `osscontainertools/kaniko` (S13).
 
 **k3d** — Herramienta que ejecuta k3s, una distribución ligera de Kubernetes, en contenedores de Docker. En este bootcamp, el clúster `bootcamp` en la red `bc-gitlab-network`: desde la Semana 16 ejecuta los jobs de `app`, y en la 25 recibe sus despliegues.
+
+**KAS** (*agent server for Kubernetes*) — Free. Parte de GitLab que recibe la conexión de los agentes y les pasa peticiones. Semana 25.
 
 **Keyless** — Free, solo en gitlab.com. Firma con un certificado de corta vida de Fulcio a partir del token OIDC del job. No funciona en una instancia propia sin un Sigstore propio (S20).
 
@@ -254,6 +262,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **Reconciliación de Praefect** (*reconciliation*) — Free. Proceso que pone al día las copias atrasadas de un Gitaly Cluster.
 
+**Reconciliación en Kubernetes** (*reconciliation*) — Comparar lo que hay con lo declarado y corregir la diferencia, una y otra vez. Semana 25.
+
 **Reemplazo** (*replace*) — Borrar y volver a crear un recurso porque un campo no se puede cambiar. En un proyecto, pierde su contenido.
 
 **Registry** (*Container Registry*) — Free. Registro de imágenes Docker integrado en cada proyecto, con políticas de limpieza por etiqueta y antigüedad.
@@ -269,6 +279,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Reutilización** (*replay*) — Subir un artefacto firmado y bueno en lugar de otro: el paquete de ayer como el de hoy. Lo para la regla que compara el commit del SBOM con el que se despliega (S20).
 
 **Review app** — Free. Entorno efímero que se despliega por cada merge request y se destruye al cerrarlo.
+
+**Rollout** (Argo Rollouts) — Recurso que sustituye al `Deployment` y añade pasos, pausas y análisis. Semana 25.
 
 **RPO** (*recovery point objective*) — Cuánto trabajo se acepta perder. No puede ser menor que el intervalo entre respaldos (S22).
 

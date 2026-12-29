@@ -103,9 +103,9 @@ El perfil arranca solo con las claves `HA_*` en `.env`, y GitLab no lo usa hasta
 
 `base` + `ha`, sin contenedores nuevos en marcha. Terraform y Conftest corren en contenedores de un solo uso, en tu terminal y en el runner.
 
-### Semana 25 — GitOps (~11 GB)
+### Semana 25 — GitOps (~6 GB en contenedores)
 
-`base` + `ha` + k3d + el agente + la app desplegada.
+`base` + `ha` + k3d + el agente, Flux, Argo Rollouts y cuatro pods de `app`. Medido el 2026-12-29 con todo en marcha: GitLab 3,6 GB, los dos nodos de k3d 1 GB y `ha` 1 GB. Cada job añade lo suyo.
 
 **Reutiliza el clúster de la Semana 16** en vez de crear uno nuevo, y ten observabilidad apagada.
 

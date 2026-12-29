@@ -156,6 +156,7 @@ El índice con enlaces y el estado real de publicación está en [`bootcamp/READ
 | `glab` | **1.50+** | CLI oficial de GitLab. La UI cambia; el CLI es estable |
 | `jq` | **1.7+** | Autograding y scripting de la API |
 | k3d | **5.9.0** (k3s `v1.35.10-k3s1`) | Kubernetes local (S16, S25) |
+| Agente de GitLab · Flux · Argo Rollouts | **19.5.0 · 2.10.2 · 1.11.0** | Túnel al clúster, sincronización desde Git y canario (S25) |
 | `kubectl` | **1.34-1.36** | Cliente de Kubernetes |
 | Helm | **3.22.1** | GitLab Runner y agente en el clúster |
 | Terraform | **1.17.2** | La plataforma como código (S24), en contenedor, con el provider `gitlabhq/gitlab` 19.5.0 |

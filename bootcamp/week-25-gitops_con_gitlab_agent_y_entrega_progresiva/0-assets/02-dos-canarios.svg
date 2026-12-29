@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 290" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Un canario bueno y uno malo</title>
+  <desc id="desc">Los dos empiezan con cuatro pods estables y ponen uno nuevo. En el bueno, el análisis recibe 2 y se pasa a dos pods y después a cuatro. En el malo, el análisis recibe null dos veces, se aborta y los cuatro pods vuelven a ser de la versión estable.</desc>
+  <rect width="960" height="290" fill="#1F1F1F"/>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#FC6D26"/></marker>
+    <marker id="flecha-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8877CC"/></marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+    <text x="480" y="30" fill="#FAFAFA" font-size="17" font-weight="600" text-anchor="middle">Mismo principio, distinto final: lo decide el valor, no el código 200</text>
+    <text x="30" y="95" fill="#FAFAFA" font-size="14" font-weight="600">Versión buena</text>
+    <rect x="190" y="80" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="216" y="80" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="242" y="80" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="268" y="80" width="20" height="20" rx="4" fill="#554488"/>
+    <text x="239" y="120" fill="#BBBBBB" font-size="12" text-anchor="middle">antes</text>
+    <line x1="296" y1="90" x2="339" y2="90" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="345" y="80" width="20" height="20" rx="4" fill="#FC6D26"/>
+    <rect x="371" y="80" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="397" y="80" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="423" y="80" width="20" height="20" rx="4" fill="#554488"/>
+    <text x="394" y="120" fill="#BBBBBB" font-size="12" text-anchor="middle">25 %</text>
+    <line x1="451" y1="90" x2="494" y2="90" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="500" y="80" width="20" height="20" rx="4" fill="#FC6D26"/>
+    <rect x="526" y="80" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="552" y="80" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="578" y="80" width="20" height="20" rx="4" fill="#554488"/>
+    <text x="549" y="120" fill="#BBBBBB" font-size="12" text-anchor="middle">análisis: 2, 2, 2, 2, 2</text>
+    <line x1="606" y1="90" x2="649" y2="90" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="655" y="80" width="20" height="20" rx="4" fill="#FC6D26"/>
+    <rect x="681" y="80" width="20" height="20" rx="4" fill="#FC6D26"/>
+    <rect x="707" y="80" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="733" y="80" width="20" height="20" rx="4" fill="#554488"/>
+    <text x="704" y="120" fill="#BBBBBB" font-size="12" text-anchor="middle">50 %, 30 s</text>
+    <line x1="761" y1="90" x2="804" y2="90" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="810" y="80" width="20" height="20" rx="4" fill="#FC6D26"/>
+    <rect x="836" y="80" width="20" height="20" rx="4" fill="#FC6D26"/>
+    <rect x="862" y="80" width="20" height="20" rx="4" fill="#FC6D26"/>
+    <rect x="888" y="80" width="20" height="20" rx="4" fill="#FC6D26"/>
+    <text x="859" y="120" fill="#BBBBBB" font-size="12" text-anchor="middle">100 %</text>
+    <text x="30" y="185" fill="#FAFAFA" font-size="14" font-weight="600">Versión mala</text>
+    <rect x="190" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="216" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="242" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="268" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <text x="239" y="210" fill="#BBBBBB" font-size="12" text-anchor="middle">antes</text>
+    <line x1="296" y1="180" x2="339" y2="180" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="345" y="170" width="20" height="20" rx="4" fill="#FC6D26"/>
+    <rect x="371" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="397" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="423" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <text x="394" y="210" fill="#BBBBBB" font-size="12" text-anchor="middle">25 %</text>
+    <line x1="451" y1="180" x2="494" y2="180" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="500" y="170" width="20" height="20" rx="4" fill="#FC6D26"/>
+    <rect x="526" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="552" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="578" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <text x="549" y="210" fill="#BBBBBB" font-size="12" text-anchor="middle">análisis: null, null</text>
+    <line x1="606" y1="180" x2="649" y2="180" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="655" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="681" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="707" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <rect x="733" y="170" width="20" height="20" rx="4" fill="#554488"/>
+    <text x="704" y="210" fill="#BBBBBB" font-size="12" text-anchor="middle">abortada</text>
+    <rect x="30" y="246" width="14" height="14" rx="3" fill="#554488"/>
+    <text x="52" y="258" fill="#BBBBBB" font-size="12">versión estable</text>
+    <rect x="170" y="246" width="14" height="14" rx="3" fill="#FC6D26"/>
+    <text x="192" y="258" fill="#BBBBBB" font-size="12">versión nueva</text>
+  </g>
+</svg>
