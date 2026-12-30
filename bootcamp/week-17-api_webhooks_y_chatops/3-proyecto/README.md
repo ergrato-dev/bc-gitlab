@@ -24,7 +24,7 @@ Dejar en pie la **capa 17** de tu plataforma: `ci/automatizacion` con su auditor
 | El token de grupo `auditor` | S18 (la política de tokens de la instancia), S26 (la auditoría final de las 25 capas parte de este auditor) |
 | El receptor y su canal | S21 (las integraciones de alertas se comparan con él) |
 | La lista de hosts permitidos | S18 (el endurecimiento de la instancia revisa esta lista) |
-| ChatOps | S26 (la defensa lo enseña en vivo); no sirve en la S22: sin GitLab no hay ChatOps |
+| ChatOps | S26 (una de las demos posibles de la defensa); no sirve en la S22: sin GitLab no hay ChatOps |
 
 Lo que esta semana deja a medias, a propósito: la deduplicación del receptor vive en memoria, y un aviso perdido solo vuelve si alguien lo reenvía. Para un canal informativo basta; la Semana 21 pone alertas sobre lo que el canal no puede ver.
 

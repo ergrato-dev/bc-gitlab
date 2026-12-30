@@ -66,6 +66,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 
 **CODEOWNERS** — Archivo que asigna dueños a rutas del repositorio; gana la última regla que coincide. En **Premium** GitLab lo muestra y puede exigir la aprobación del dueño; en CE no lo lee en absoluto. Aquí lo lee el script de auditoría `gobernanza` (S07), que en la S09 pasa a ser un job.
 
+**Comprobación superada** — La que falla porque una semana posterior cambió la decisión a propósito. Se anota quién la sustituye y no se arregla. Lo contrario es una comprobación caída. Semana 26.
+
 **Conftest** — Ejecuta políticas en Rego contra archivos estructurados. En el componente `seguridad` contra el `Dockerfile`, y en `infra/entornos` contra la atestación del paquete (S20).
 
 **Conmutación** (*failover*) — El paso del trabajo de un nodo caído a otro. Automática en Gitaly Cluster; manual en el PostgreSQL de la S23.
@@ -111,6 +113,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Entorno** (*environment*) — Free. Destino con nombre al que se despliega (`staging`, `production`). Guarda el historial de despliegues y habilita la reversión. Los **entornos protegidos** son Premium.
 
 **Estado de Terraform** (*state*, **Free**) — La relación entre los nombres del código y los objetos reales, con sus valores. Puede contener secretos.
+
+**Evidencia de una release** (*release evidence*) — Free. JSON que GitLab guarda al crearla, con sus hitos e issues en ese momento. No cambia aunque se editen las notas. Incluir informes de pruebas es Ultimate. Semana 26.
 
 **`extends` y `!reference`** — Free. Reutilizar claves de otro job: `extends` hereda con fusión profunda; `!reference [.job, clave]` copia una clave concreta, también de un archivo incluido, y sirve para componer listas (S12).
 
@@ -171,6 +175,10 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Input** (*CI/CD input*) — Free. Parámetro tipado que un archivo o un componente declara en `spec:inputs` y que se sustituye al crear el pipeline. Un input de pipeline se pasa por API, con `trigger:inputs` o con `git push -o ci.input=`, y no cuenta para la restricción de variables de pipeline (S12).
 
 **Integración de alertas** (*alert integration*) — Free: una Prometheus y una HTTP por proyecto; varias HTTP, **Premium**. URL y token propios. Semana 21.
+
+**Interfaz pública** — Lo que otros usan de tu software y prometes no romper sin subir MAYOR. La `1.0.0` la define. Semana 26.
+
+**Invariante** — Lo que tiene que ser cierto siempre en la plataforma. Se comprueba cada noche, con estado y fecha. Semana 26.
 
 ## J
 
@@ -279,6 +287,8 @@ Términos de toda la plataforma. Complementa —no sustituye— el glosario de c
 **Reutilización** (*replay*) — Subir un artefacto firmado y bueno en lugar de otro: el paquete de ayer como el de hoy. Lo para la regla que compara el commit del SBOM con el que se despliega (S20).
 
 **Review app** — Free. Entorno efímero que se despliega por cada merge request y se destruye al cerrarlo.
+
+**Riesgo aceptado** — Problema conocido que no se arregla, con motivo, responsable y fecha de revisión. Semana 26.
 
 **Rollout** (Argo Rollouts) — Recurso que sustituye al `Deployment` y añade pasos, pausas y análisis. Semana 25.
 

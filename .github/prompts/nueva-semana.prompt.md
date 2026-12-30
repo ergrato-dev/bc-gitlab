@@ -147,11 +147,8 @@ un flag.
 6. **Prerrequisitos concretos y encadenados** a semanas anteriores.
 7. **Marca el tier** de toda feature de pago, con su sustituto libre en CE.
 8. **Nunca un token con formato válido.** Nunca arte ASCII.
-9. **Absorbe de `bootcamp/_legado/`** lo que corresponda según la tabla de
-   `docs/decision-renombre-semanas.md`, reescribiéndolo al estándar actual, y
-   borra la carpeta de origen cuando quede consumida.
-10. **Marca la semana como ✅ y enlázala** en `bootcamp/README.md`.
-11. **Pasa los dos agentes de revisión** y los tres skills.
-12. **Deja `bash scripts/verificar-enlaces.sh` en verde** antes de cerrar.
+9. **Marca la semana como ✅ y enlázala** en `bootcamp/README.md`.
+10. **Pasa los dos agentes de revisión** y los tres skills.
+11. **Deja `bash scripts/verificar-enlaces.sh` en verde** antes de cerrar.
 
 $input

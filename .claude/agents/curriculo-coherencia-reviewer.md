@@ -39,9 +39,6 @@ semana.
 Ninguna carpeta `week-*` fuera de las tablas. Ningún número de semana repetido.
 Ningún hueco en la numeración de las semanas ya publicadas.
 
-`bootcamp/_legado/` no cuenta: es material en absorción, no forma parte de la
-malla.
-
 ### 4. Prerrequisitos
 
 **Es el fallo más común.** Una práctica de la semana 6 que asume ramas

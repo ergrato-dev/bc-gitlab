@@ -2,7 +2,7 @@
 
 26 semanas · 8 h/semana · 208 horas. Una sola instancia GitLab CE autohospedada, un solo proyecto que crece capa a capa.
 
-La columna **Estado** dice la verdad sobre el repositorio: ✅ la semana está escrita, ⬜ todavía no. El contenido se publica en orden, una semana por entrega.
+La columna **Estado** dice la verdad sobre el repositorio: ✅ la semana está escrita. Las 26 lo están.
 
 ---
 
@@ -72,7 +72,7 @@ La columna **Estado** dice la verdad sobre el repositorio: ✅ la semana está e
 
 | Semana | Tema | Estado |
 |:--:|---|:--:|
-| 26 | Capstone: plataforma GitLab completa | ⬜ |
+| [26](week-26-capstone_plataforma_gitlab_completa/README.md) | [Capstone: plataforma GitLab completa](week-26-capstone_plataforma_gitlab_completa/README.md) | ✅ |
 
 ---
 

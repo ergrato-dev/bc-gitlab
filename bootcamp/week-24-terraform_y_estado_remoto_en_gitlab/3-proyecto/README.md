@@ -23,7 +23,7 @@ Dejar en pie la **capa 24** de tu plataforma: `infra/terraform` con `infra/entor
 | `infra/terraform` | Desde hoy, todo proyecto nuevo nace ahí |
 | `infra/gitops` | S25 (guarda lo que corre en el cluster) |
 | El job `deriva` | S26 (la auditoría final empieza por un plan vacío) |
-| `politicas/plan.rego` | S26 (la defensa enseña un plan parado) |
+| `politicas/plan.rego` | S26 (un plan parado es una de las demos posibles de la defensa) |
 
 Se apoya en `docs/endurecimiento.md` de la Semana 18, en Conftest de la 20 y en el respaldo de la 22.
 

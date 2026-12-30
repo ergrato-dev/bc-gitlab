@@ -98,12 +98,6 @@ skill `sincronizar-trucos`, no este).
 `bootcamp/README.md` tiene que marcar la semana como ✅ y enlazarla. Una semana
 escrita que sigue en ⬜ es un fallo de cierre.
 
-### Restos del legado
-
-Si la semana absorbió contenido de `bootcamp/_legado/`, esa carpeta de origen
-debería estar ya borrada. Compruébalo contra la tabla de correspondencia de
-`docs/decision-renombre-semanas.md`.
-
 ## Salida
 
 Lista de problemas, uno por línea, con ruta y qué falta. Sin prosa.

@@ -84,19 +84,9 @@ week-XX-tema/
   errores. Los enlaces desde `bootcamp/week-NN/README.md` a la raíz son
   `../../README.md` (2 niveles).
 
-## Contenido heredado
-
-`bootcamp/_legado/` tiene las 13 semanas de la malla antigua (6 h/semana, 5
-archivos de teoría). Es **material de partida, no contenido publicable**: cada
-semana nueva toma lo que le sirve, lo reescribe al estándar actual y borra lo que
-consumió. La correspondencia antigua → nueva está en
-[`docs/decision-renombre-semanas.md`](docs/decision-renombre-semanas.md). Cuando
-`_legado/` quede vacío, bórralo junto con su exclusión en
-`scripts/verificar-enlaces.sh`.
-
 ## Ritmo de trabajo
 
-Una semana por tanda, de la 01 a la 26. La tanda termina con
+Las 26 semanas están publicadas. Un cambio de contenido va por tandas de una semana. La tanda termina con
 `bash scripts/verificar-enlaces.sh` en verde y un commit:
 
 ```

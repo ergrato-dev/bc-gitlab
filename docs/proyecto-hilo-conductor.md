@@ -44,7 +44,7 @@ plataforma-<tu-dominio>/          ← grupo raíz
 │   └── gitops/                   ← lo que corre en el cluster. Lo crea Terraform en la S24, se llena en la S25
 └── ci/
     ├── componentes/              ← componentes CI/CD publicados. Nace en la S12
-    └── automatizacion/           ← scripts de API, webhooks, ChatOps. Nace en la S17
+    └── automatizacion/           ← scripts de API, webhooks, ChatOps. Nace en la S17; audita las capas y publica el sitio desde la S26
 ```
 
 `app/` es el que más se toca y el que apuntas en `~/.bc-gitlab`. Los demás proyectos aparecen cuando la semana que los necesita llega; no los crees antes.
@@ -139,7 +139,7 @@ Los comandos exactos están en las prácticas de la Semana 01. Aquí solo se dec
 Al terminar la Semana 26 tu plataforma tiene:
 
 - Una instancia GitLab CE en alta disponibilidad, con Gitaly replicado y PostgreSQL con réplica
-- Un grupo con cuatro proyectos, roles reales y permisos probados
+- Un grupo con siete proyectos, roles reales y permisos probados
 - Historia de commits firmados y convencionales, legible de principio a fin
 - Issues y merge requests enlazados, con etiquetas y hitos que significan algo
 - Pipelines en DAG, con componentes propios publicados en el catálogo y consumidos por otros proyectos
@@ -151,6 +151,7 @@ Al terminar la Semana 26 tu plataforma tiene:
 - Un backup automatizado, una restauración cronometrada y un postmortem escrito
 - Los proyectos de `infra` y los ajustes de la instancia declarados en Terraform, con el estado dentro de GitLab
 - Un clúster que se sincroniza solo desde Git y despliega por fases con reversión automática
+- Una `v1.0.0` firmada, una auditoría cada noche y un sitio que dice cómo está todo hoy
 
 Eso no es un ejercicio. Es una plataforma.
 

@@ -136,7 +136,6 @@ bc-gitlab/
 │   └── skills/                  # Verificaciones previas al cierre
 └── bootcamp/
     ├── README.md                # Índice con el estado real de publicación
-    ├── _legado/                 # Las 13 semanas antiguas, en absorción. Desaparece al final
     └── week-NN-tema/            # Una carpeta por semana
 ```
 
@@ -522,7 +521,6 @@ GitLab publica una versión menor al mes. Antes de escribir sobre una feature re
 - [ ] Navegación anterior/siguiente correcta
 - [ ] Las tres tablas maestras siguen coincidiendo
 - [ ] `bootcamp/README.md` marca la semana como ✅ y la enlaza
-- [ ] Se ha borrado de `bootcamp/_legado/` lo que esta semana absorbió
 - [ ] `bash scripts/verificar-enlaces.sh` en verde
 - [ ] Los dos agentes de revisión pasados
 

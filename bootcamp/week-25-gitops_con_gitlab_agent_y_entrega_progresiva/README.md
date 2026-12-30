@@ -147,6 +147,6 @@ Lo que el script **no** puede comprobar es que entiendas por qué el canario se 
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Semana 24 — Terraform y estado remoto en GitLab](../week-24-terraform_y_estado_remoto_en_gitlab/README.md) | **Semana 25** | Semana 26 — Proyecto final |
+| [Semana 24 — Terraform y estado remoto en GitLab](../week-24-terraform_y_estado_remoto_en_gitlab/README.md) | **Semana 25** | [Semana 26 — Capstone: plataforma GitLab completa](../week-26-capstone_plataforma_gitlab_completa/README.md) |
 
 [← Volver al inicio del bootcamp](../README.md)

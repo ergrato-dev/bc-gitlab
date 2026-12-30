@@ -12,7 +12,7 @@ Por eso el laboratorio está partido en **perfiles de Docker Compose**. Cada sem
 |---|---|---|:--:|---|
 | `base` | GitLab CE, GitLab Runner, cache de registry, `destino` (desde S14, 128 MB), `cache-s3` (desde S15, 256 MB) | Todas | ~5 GB | ✅ en `docker-compose.yml` |
 | `observabilidad` | Prometheus, Alertmanager, Grafana, Loki, Alloy | 21 | +1,2 GB medidos | ✅ en `docker-compose.yml` |
-| `sso` | Keycloak 26.8.2 (`localhost:8180`), proveedor OIDC de GitLab | 18, 26 | +0,6 GB | ✅ en `docker-compose.yml` |
+| `sso` | Keycloak 26.8.2 (`localhost:8180`), proveedor OIDC de GitLab | 18 (26, opcional) | +0,6 GB | ✅ en `docker-compose.yml` |
 | `ensayo` | Un segundo GitLab CE desechable (`gitlab-ensayo`, `localhost:8889`) en la versión de `ENSAYO_VERSION`, con su propia red | 18 (práctica 04), 22 (práctica 03) | ~4 GB, **sustituye** a `base` | ✅ en `docker-compose.yml` |
 | `ha` | Praefect, 3 Gitaly, PostgreSQL primario y réplica, PgBouncer | 23 en adelante | +1 GB medido | ✅ en `docker-compose.yml` |
 
@@ -108,6 +108,10 @@ El perfil arranca solo con las claves `HA_*` en `.env`, y GitLab no lo usa hasta
 `base` + `ha` + k3d + el agente, Flux, Argo Rollouts y cuatro pods de `app`. Medido el 2026-12-29 con todo en marcha: GitLab 3,6 GB, los dos nodos de k3d 1 GB y `ha` 1 GB. Cada job añade lo suyo.
 
 **Reutiliza el clúster de la Semana 16** en vez de crear uno nuevo, y ten observabilidad apagada.
+
+### Semana 26 — Capstone
+
+Lo mismo que la 25: `base` + `ha` + k3d. No hace falta levantar `observabilidad` ni `sso`: sus comprobaciones leen los repositorios y los ajustes, no los servicios. Si los enseñas en la defensa, para antes el clúster.
 
 ---
 

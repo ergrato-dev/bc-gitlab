@@ -172,6 +172,6 @@ En la última tabla tienen que estar, como mínimo, los tres secretos y el propi
 
 | Anterior | Actual | Siguiente |
 |---|---|---|
-| [Proyecto Semana 24](../../week-24-terraform_y_estado_remoto_en_gitlab/3-proyecto/README.md) | **Proyecto Semana 25** | Proyecto Semana 26 |
+| [Proyecto Semana 24](../../week-24-terraform_y_estado_remoto_en_gitlab/3-proyecto/README.md) | **Proyecto Semana 25** | [Proyecto final](../../week-26-capstone_plataforma_gitlab_completa/3-proyecto/README.md) |
 
 [← Volver a la Semana 25](../README.md)

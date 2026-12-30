@@ -43,12 +43,8 @@ while IFS= read -r f; do
   done < <(printf '%s\n' "$content" | grep -oE '\]\([^)]+\)' | sed -E 's/^\]\(//;s/\)$//')
 # .claude/ y .github/prompts/ contienen plantillas con rutas de ejemplo
 # (`[texto](ruta)`, `../0-assets/NN-nombre.svg`) que no resuelven por diseño.
-# bootcamp/_legado/ es el contenido de las 13 semanas antiguas, en espera de ser
-# absorbido semana a semana; sus enlaces a la raíz ya no resuelven desde ahí.
-# Desaparece cuando se cierre la última semana: entonces borra esta exclusión.
 done < <(find . -iname "*.md" -not -path "./.git/*" -not -path "*/node_modules/*" \
-           -not -path "./.claude/*" -not -path "./.github/prompts/*" \
-           -not -path "./bootcamp/_legado/*")
+           -not -path "./.claude/*" -not -path "./.github/prompts/*")
 
 echo "== 3. Navegación anterior/siguiente en README de cada semana =="
 while IFS= read -r rm; do
@@ -65,7 +61,7 @@ while IFS= read -r svg; do
     echo "SVG HUERFANO (no enlazado desde ningún .md): $svg"
     fail=1
   fi
-done < <(find bootcamp assets -iname "*.svg" -not -path "*/_legado/*" 2>/dev/null)
+done < <(find bootcamp assets -iname "*.svg" 2>/dev/null)
 
 echo "== 5. checks.json válido =="
 while IFS= read -r cj; do

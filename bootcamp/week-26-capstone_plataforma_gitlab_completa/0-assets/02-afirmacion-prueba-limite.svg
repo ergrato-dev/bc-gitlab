@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Una afirmación que se sostiene</title>
+  <desc id="desc">Tres partes: la afirmación dice qué sostienes, la prueba dice dónde se ve y el límite dice cuándo deja de ser cierto. Sin prueba es una opinión. Sin límite, un folleto.</desc>
+  <rect width="960" height="250" fill="#1F1F1F"/>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#FC6D26"/></marker>
+    <marker id="flecha-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8877CC"/></marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+    <text x="480" y="34" fill="#FAFAFA" font-size="17" font-weight="600" text-anchor="middle">Una afirmación que se sostiene</text>
+    <rect x="40" y="64" width="260" height="80" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="170" y="91" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Afirmación</text>
+    <text x="170" y="111" fill="#BBBBBB" font-size="12" text-anchor="middle">«Una versión mala no llega</text>
+    <text x="170" y="128" fill="#BBBBBB" font-size="12" text-anchor="middle">a todos los usuarios»</text>
+    <line x1="300" y1="104" x2="346" y2="104" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="350" y="64" width="260" height="80" rx="8" fill="#2A2A2A" stroke="#FC6D26" stroke-width="2"/>
+    <text x="480" y="91" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Prueba</text>
+    <text x="480" y="111" fill="#BBBBBB" font-size="12" text-anchor="middle">El despliegue fallido de k3d</text>
+    <text x="480" y="128" fill="#BBBBBB" font-size="12" text-anchor="middle">y la MR revert:</text>
+    <line x1="610" y1="104" x2="656" y2="104" stroke="#FC6D26" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="660" y="64" width="260" height="80" rx="8" fill="#2A2A2A" stroke="#8877CC" stroke-width="2"/>
+    <text x="790" y="91" fill="#FAFAFA" font-size="14" font-weight="600" text-anchor="middle">Límite</text>
+    <text x="790" y="111" fill="#BBBBBB" font-size="12" text-anchor="middle">Solo si el análisis pregunta</text>
+    <text x="790" y="128" fill="#BBBBBB" font-size="12" text-anchor="middle">por lo que se ha roto</text>
+    <text x="480" y="186" fill="#BBBBBB" font-size="13" text-anchor="middle">Sin prueba es una opinión.</text>
+    <text x="790" y="186" fill="#BBBBBB" font-size="13" text-anchor="middle">Sin límite, un folleto.</text>
+    <text x="480" y="224" fill="#FAFAFA" font-size="13" text-anchor="middle">El límite lo dices tú, antes de que te lo pregunten.</text>
+  </g>
+</svg>

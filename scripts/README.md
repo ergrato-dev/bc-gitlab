@@ -77,9 +77,6 @@ enlazados desde algún `.md`, y `checks.json` parseable.
 
 Tiene que salir en verde antes de cerrar cualquier cambio.
 
-`bootcamp/_legado/` está excluido a propósito mientras se absorbe. Cuando quede
-vacío, borra también esas dos exclusiones del script.
-
 ### Auto-commit
 
 ```bash

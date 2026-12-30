@@ -138,7 +138,7 @@ La **capa 10** de tu plataforma: cero secretos en el YAML, cero pipelines que no
 ```
 
 > [!NOTE]
-> Desde la [Semana 14](../week-14-entornos_review_apps_y_feature_flags/README.md), `despliegue-a-produccion-manual`, `deploy-token-por-entorno` y `clave-ssh-como-archivo` fallan **a propósito**: los despliegues de `staging` y `production` se mudan de `app` a `infra/entornos`, y con ellos sus jobs y sus credenciales. Si repasas esta semana después de la 14, esos fallos son el estado correcto.
+> Desde la [Semana 14](../week-14-entornos_review_apps_y_feature_flags/README.md), `despliegue-a-produccion-manual`, `deploy-token-por-entorno`, `clave-ssh-como-archivo` y `secretos-protegidos` fallan **a propósito**: los despliegues de `staging` y `production` se mudan de `app` a `infra/entornos`, y con ellos sus jobs y sus credenciales. Las variables de las review apps, que sí quedan en `app`, no van protegidas porque corren en ramas sin proteger. Si repasas esta semana después de la 14, esos fallos son el estado correcto.
 
 Las 18 comprobaciones tienen que pasar.
 

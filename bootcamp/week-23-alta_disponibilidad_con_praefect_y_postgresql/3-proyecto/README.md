@@ -22,7 +22,7 @@ Dejar en pie la **capa 23** de tu plataforma: `docs/alta-disponibilidad.md` con 
 |---|---|
 | El almacenamiento `cluster` | Todas: tus proyectos viven ahí. El perfil `ha` pasa a levantarse junto a `base` |
 | `ha/estado.sh` | S26 (la auditoría lo ejecuta) |
-| `docs/alta-disponibilidad.md` | S26 (la defensa empieza por la decisión) |
+| `docs/alta-disponibilidad.md` | S26 (la defensa explica la decisión) |
 | El apartado nuevo de `docs/recuperacion.md` | El próximo ensayo de restauración |
 
 Se apoya en la Semana 22 para lo que la réplica no cubre, y en `docs/slo.md` de la 21 para decidir.

@@ -475,4 +475,20 @@ _Se añaden a medida que se publica cada semana._
 
 ---
 
+## Semana 26 — Capstone: plataforma GitLab completa
+
+| Truco | Cómo |
+|---|---|
+| El resultado de las 25 semanas en 25 líneas | `tail -qn1 ~/bc-s26/auditoria/*.txt \| nl` |
+| Saber si un tag lleva firma, sin clonar | `GET /projects/:id/repository/tags/:tag/signature`: `404` si no la tiene |
+| La última release sin saber su nombre | `GET /projects/:id/releases/permalink/latest` |
+| El digest de una etiqueta sin `docker pull` | `GET /projects/:id/registry/repositories/:repo/tags/:tag` |
+| Todos los tokens personales vivos | `GET /personal_access_tokens?state=active` (administrador) |
+| Que un job corra aunque el anterior falle | `when: always` en su `rules`, con `needs` |
+| Que una regla con fecha se pueda probar | Pasar `ahora` como parámetro, no llamar a `Date.now()` dentro |
+| Que Trivy no se rinda con una red lenta | `TRIVY_TIMEOUT=30m` como variable de grupo |
+| Medir cuánto dura un corte | `T=$(date +%s); until <orden>; do sleep 1; done; echo $(( $(date +%s) - T ))` |
+
+---
+
 [← Volver a docs](README.md)
