@@ -82,7 +82,7 @@ Esto elimina el riesgo que hundía la propuesta senior —la licencia de 30 día
 
 ### Contenido anterior
 
-Las 13 semanas originales vivieron en `bootcamp/_legado/` mientras se absorbían. La carpeta se eliminó al cerrar la Semana 26 (diciembre de 2026); el contenido antiguo queda en el historial de Git.
+Las 13 semanas originales vivieron en `bootcamp/_legado/` mientras se absorbían. Se eliminaron al cerrar la Semana 26 (diciembre de 2026), también del historial de Git.
 
 Correspondencia aproximada:
 
